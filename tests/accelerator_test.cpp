@@ -616,6 +616,82 @@ TEST(AcceleratorLaunchpadStateMachine, OnlyALoneMetaTapTriggers)
     EXPECT_FALSE(machine.canHandleLaunchpad());
 }
 
+TEST_F(AcceleratorTest, ApplianceBlocksDesktopActionsButRetainsVolume)
+{
+    CommandContext context;
+    context.windowManager = &manager;
+    context.windowCycle = cycle.get();
+    context.session = &session;
+    context.delegate = &delegate;
+    context.appliance = true;
+
+    AcceleratorController appliance(configuration.get(), context,
+                                    [] { return false; });
+
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::ToggleAppList));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::CycleForwardMru));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::CycleBackwardMru));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::ToggleMaximized));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::WindowMinimize));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::HideApplication));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::HideOtherApplications));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::ToggleFullscreen));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::WindowCycleSnapLeft));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::WindowCycleSnapRight));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::MoveActiveWindowBetweenDisplays));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::ToggleOverview));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::ToggleShowDesktop));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksActivateDeskLeft));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksActivateDeskRight));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksMoveActiveItemLeft));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksMoveActiveItemRight));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksNewDesk));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksRemoveCurrentDesk));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksToggleAssignToAllDesks));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksActivate0));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksActivate1));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksActivate2));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksActivate3));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksActivate4));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksActivate5));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksActivate6));
+    EXPECT_FALSE(appliance.performActionWithoutKey(
+            AcceleratorAction::DesksActivate7));
+
+    EXPECT_TRUE(appliance.performActionWithoutKey(
+            AcceleratorAction::VolumeUp));
+    ASSERT_EQ(delegate.levels.size(), 1u);
+    EXPECT_EQ(delegate.levels.front(), "volume-up");
+    EXPECT_EQ(delegate.appListToggles, 0);
+}
+
 TEST_F(AcceleratorTest, ALoneMetaOpensTheLaunchpadAndMetaChordsDoNot)
 {
     wm::Window *window = makeWindow(base::Rect(100, 100, 300, 200));

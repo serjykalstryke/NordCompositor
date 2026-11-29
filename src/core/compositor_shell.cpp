@@ -435,6 +435,7 @@ void CompositorShell::initAccelerators()
     context.session = &m_sessionController;
     context.screenSaver = &m_screenSaver;
     context.delegate = m_acceleratorDelegate.get();
+    context.appliance = m_options.appliance;
     m_acceleratorController = std::make_unique<accelerators::AcceleratorController>(
             m_acceleratorConfiguration.get(), context, [this] {
                 return !m_seat.pressedKeys().empty();
@@ -461,7 +462,7 @@ void CompositorShell::initAccelerators()
             m_seat.xkbTracker());
     m_acceleratorService->registerService();
 
-    if (!m_options.login) {
+    if (!m_options.login && !m_options.appliance) {
         m_hotCorners = std::make_unique<accelerators::HotCornerController>(
                 &m_seat, [this](accelerators::AcceleratorAction action) {
                     return m_acceleratorController->performActionWithoutKey(action);
@@ -580,7 +581,7 @@ bool CompositorShell::init()
     initComputerControl();
     initAccelerators();
 
-    if (!m_options.login) {
+    if (!m_options.login && !m_options.appliance) {
         m_gestureHandler = std::make_unique<wm::WmGestureHandler>(
                 m_windowManager.desks(),
                 [this] {
@@ -595,7 +596,7 @@ bool CompositorShell::init()
         });
         m_inputManager.setGestureFilter(m_gestureHandler.get());
     }
-    if (!m_options.noDrm && !m_options.login)
+    if (!m_options.noDrm && !m_options.login && !m_options.appliance)
         m_deskPreferences = std::make_unique<wm::DeskPreferences>(m_windowManager.desks());
 
     m_powerButton = std::make_unique<session::PowerButton>(&m_sessionController,
@@ -725,10 +726,18 @@ void CompositorShell::initShell()
     });
     auto *osd = m_shell->addComponent(std::make_unique<shell::Osd>(
             m_shell.get(), shell::createSessionOsdLevels(environment.bus)));
-    auto dock = std::make_unique<shell::Dock>(environment.bus, m_shell->tasks(), m_shell->launcher(),
-                                              preferencesFile("shell"));
-    shell::Dock *dockService = dock.get();
-    auto *dockWindow = m_shell->addComponent(std::make_unique<shell::DockWindow>(m_shell.get(), std::move(dock)));
+    shell::Dock *dockService = nullptr;
+    shell::DockWindow *dockWindow = nullptr;
+
+    if (!m_options.appliance) {
+        auto dock = std::make_unique<shell::Dock>(
+                environment.bus, m_shell->tasks(), m_shell->launcher(),
+                preferencesFile("shell"));
+        dockService = dock.get();
+        dockWindow = m_shell->addComponent(
+                std::make_unique<shell::DockWindow>(
+                        m_shell.get(), std::move(dock)));
+    }
     auto *clipboard = m_shell->addComponent(std::make_unique<shell::ClipboardPicker>(
             m_shell.get(), std::make_unique<shell::ClipboardHistory>(environment.bus, *m_seat.selection())));
     m_shell->addComponent(std::make_unique<shell::NotRespondingSheets>(m_shell.get()));
@@ -739,16 +748,19 @@ void CompositorShell::initShell()
             m_shell.get(), std::make_unique<shell::Notifications>(
                                     environment.bus, m_shell->applications(), &m_shell->tasks(),
                                     shell::Notifications::Files::defaults(), &m_shell->launcher())));
-    auto launchpad = std::make_unique<shell::Launchpad>(environment.bus, m_shell->tasks(), m_shell->launcher(),
-                                                        dockService, preferencesFile("shell"));
-    shell::Launchpad *launchpadService = launchpad.get();
-    m_shell->addComponent(std::make_unique<shell::LaunchpadWindow>(m_shell.get(), std::move(launchpad),
-                                                                   dockService, wallpaper));
-    dockService->applications().hideLaunchpad = [launchpadService] { launchpadService->hide(); };
-    dockService->applications().toggleLaunchpad = [launchpadService] { launchpadService->toggle(); };
-    dockService->minimizedWindows().hideLaunchpad = [launchpadService] { launchpadService->hide(); };
-    if (m_acceleratorDelegate)
-        m_acceleratorDelegate->launchpadToggle = [launchpadService] { launchpadService->toggle(); };
+    shell::Launchpad *launchpadService = nullptr;
+    if (dockService) {
+        auto launchpad = std::make_unique<shell::Launchpad>(environment.bus, m_shell->tasks(), m_shell->launcher(),
+                                                            dockService, preferencesFile("shell"));
+        launchpadService = launchpad.get();
+        m_shell->addComponent(std::make_unique<shell::LaunchpadWindow>(m_shell.get(), std::move(launchpad),
+                                                                       dockService, wallpaper));
+        dockService->applications().hideLaunchpad = [launchpadService] { launchpadService->hide(); };
+        dockService->applications().toggleLaunchpad = [launchpadService] { launchpadService->toggle(); };
+        dockService->minimizedWindows().hideLaunchpad = [launchpadService] { launchpadService->hide(); };
+        if (m_acceleratorDelegate)
+            m_acceleratorDelegate->launchpadToggle = [launchpadService] { launchpadService->toggle(); };
+    }
     auto menuBar = std::make_unique<shell::MenuBar>(
             environment.bus, environment.bus ? base::dbus::Connection::system(mainLoop()) : nullptr,
             &m_shell->tasks(), preferencesFile("shell"));
@@ -787,12 +799,14 @@ void CompositorShell::initShell()
     bar->addPanels(notifications);
     if (!m_options.noDrm) {
         osd->registerService();
-        dockService->registerService();
+        if (dockService)
+            dockService->registerService();
         clipboard->history().registerService();
         screenshot->registerService();
         secrets->start();
         notifications->registerServices();
-        launchpadService->registerService();
+        if (launchpadService)
+            launchpadService->registerService();
         menuBarService->registerServices();
     }
 }
@@ -811,6 +825,8 @@ shell::ScreenCaptureServices CompositorShell::screenCaptureServices(shell::DockW
         return m_globals ? m_globals->privileged()->createCaptureConnection() : -1;
     };
     services.dock = [dockWindow]() -> std::optional<shell::CaptureDock> {
+        if (!dockWindow)
+            return std::nullopt;
         shell::ShellWindow *window = dockWindow->window();
         if (!window || !window->wmWindow())
             return std::nullopt;

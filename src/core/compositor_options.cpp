@@ -33,6 +33,7 @@ std::optional<CompositorOptions> CompositorOptions::parse(int argc, char **argv)
                       "over.",
                       "path"});
     parser.addOption({"login", "Start the internal login screen for greetd session handoff."});
+    parser.addOption({"appliance", "Disable desktop navigation and multitasking."});
     parser.addOption({"ready-fd", "Session startup notification file descriptor.", "fd"});
     parser.addOption({"clipboard-client",
                       "Executable permitted to manage clipboard contents; may be repeated.", "path"});
@@ -112,6 +113,7 @@ std::optional<CompositorOptions> CompositorOptions::parse(int argc, char **argv)
     options.wmDemoScript = parser.isSet("wm-demo-script");
     options.shellControlSocket = parser.value("shell-control-socket");
     options.login = parser.isSet("login");
+    options.appliance = parser.isSet("appliance");
     options.clipboardClients = parser.values("clipboard-client");
     options.captureClients = parser.values("capture-client");
     options.computerControlClients = parser.values("computer-control-client");

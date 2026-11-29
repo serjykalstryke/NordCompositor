@@ -145,6 +145,42 @@ bool AcceleratorController::canPerformAction(AcceleratorAction action,
     if (restriction != Restriction::None)
         return restriction == Restriction::PreventProcessingAndPropagation;
 
+    if (m_context.appliance) {
+        switch (action) {
+        case AcceleratorAction::ToggleAppList:
+        case AcceleratorAction::CycleForwardMru:
+        case AcceleratorAction::CycleBackwardMru:
+        case AcceleratorAction::ToggleMaximized:
+        case AcceleratorAction::WindowMinimize:
+        case AcceleratorAction::HideApplication:
+        case AcceleratorAction::HideOtherApplications:
+        case AcceleratorAction::ToggleFullscreen:
+        case AcceleratorAction::WindowCycleSnapLeft:
+        case AcceleratorAction::WindowCycleSnapRight:
+        case AcceleratorAction::MoveActiveWindowBetweenDisplays:
+        case AcceleratorAction::ToggleOverview:
+        case AcceleratorAction::ToggleShowDesktop:
+        case AcceleratorAction::DesksActivateDeskLeft:
+        case AcceleratorAction::DesksActivateDeskRight:
+        case AcceleratorAction::DesksMoveActiveItemLeft:
+        case AcceleratorAction::DesksMoveActiveItemRight:
+        case AcceleratorAction::DesksNewDesk:
+        case AcceleratorAction::DesksRemoveCurrentDesk:
+        case AcceleratorAction::DesksToggleAssignToAllDesks:
+        case AcceleratorAction::DesksActivate0:
+        case AcceleratorAction::DesksActivate1:
+        case AcceleratorAction::DesksActivate2:
+        case AcceleratorAction::DesksActivate3:
+        case AcceleratorAction::DesksActivate4:
+        case AcceleratorAction::DesksActivate5:
+        case AcceleratorAction::DesksActivate6:
+        case AcceleratorAction::DesksActivate7:
+            return false;
+        default:
+            break;
+        }
+    }
+
     // False gives the focused window a chance at the key instead.
     switch (action) {
     case AcceleratorAction::CycleBackwardMru:

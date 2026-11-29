@@ -31,6 +31,7 @@ struct CommandContext {
     session::SessionController *session = nullptr;
     session::ScreenSaverService *screenSaver = nullptr;
     AcceleratorDelegate *delegate = nullptr;
+    bool appliance = false;
 };
 
 namespace commands {
