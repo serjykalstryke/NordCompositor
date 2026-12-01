@@ -12,6 +12,7 @@
 
 #include <cstdarg>
 #include <cstdio>
+#include <cstdlib>
 #include <map>
 
 #include "base/event_loop.h"
@@ -66,11 +67,25 @@ Server::Server()
     displayServerMap().emplace(m_display.get(), this);
     m_serialTracker = std::make_unique<SerialTracker>(m_display.get());
     m_clientTracker = std::make_unique<ClientTracker>(m_display.get());
+
+    m_executionClients =
+        std::make_unique<ExecutionClients>(
+            m_display.get()
+        );
+
+    m_executionControl =
+        std::make_unique<ExecutionControl>(
+            m_display.get(), *m_executionClients
+        );
 }
 
 Server::~Server()
 {
     stop();
+
+
+    m_executionControl.reset();
+    m_executionClients.reset();
 
     if (m_display) {
         displayServerMap().erase(m_display.get());
@@ -103,6 +118,19 @@ bool Server::addSocket(const std::string& name)
             return false;
         }
         m_socketName = name;
+    }
+
+    // The public display socket has already been acquired.
+    // Its lock allows us to replace a stale companion socket.
+    if (const char* runtime = std::getenv("XDG_RUNTIME_DIR")) {
+        const std::string controlPath =
+            std::string(runtime) + "/" + m_socketName
+            + "-execution.control";
+
+        if (!m_executionControl->listen(controlPath, true)) {
+            CF_WARNING(cfWayland)
+                << "Execution registration channel unavailable";
+        }
     }
 
     CF_INFO(cfWayland) << "Listening on Wayland socket" << m_socketName.c_str();

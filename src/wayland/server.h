@@ -16,6 +16,8 @@
 #include <string>
 
 #include "client_tracker.h"
+#include "execution_clients.h"
+#include "execution_control.h"
 #include "scoped_wl.h"
 #include "serial_tracker.h"
 
@@ -99,6 +101,16 @@ public:
         return it == m_cursorScales.end() ? clientScale(client) : it->second;
     }
 
+    ExecutionClients* executionClients()
+    {
+        return m_executionClients.get();
+    }
+
+    ExecutionControl* executionControl()
+    {
+        return m_executionControl.get();
+    }
+
     SerialTracker* serialTracker() { return m_serialTracker.get(); }
     int trackedClientCount() const { return m_clientTracker->trackedClientCount(); }
 
@@ -114,6 +126,8 @@ private:
     std::unique_ptr<SerialTracker> m_serialTracker;
     ScopedWlDisplay m_display;
     std::unique_ptr<ClientTracker> m_clientTracker;
+    std::unique_ptr<ExecutionClients> m_executionClients;
+    std::unique_ptr<ExecutionControl> m_executionControl;
 
     std::set<wl_client*> m_hiddenSurfaceClients;
     std::map<wl_client*, double> m_clientScales;

@@ -151,7 +151,9 @@ public:
     std::optional<int32_t> touchId() const { return m_touchId; }
     void startExternal(compositor::Surface* origin, std::shared_ptr<clipboard::DataSource> source,
                        uint32_t actions);
-    std::shared_ptr<DragOffer> createOffer(bool legacy);
+    std::shared_ptr<DragOffer> createOffer(
+        bool legacy, uint32_t allowedActions = 7
+    );
     void motion(Timestamp timestamp, const base::PointF& location);
     void button(Timestamp timestamp, uint32_t button, bool pressed);
     bool key(uint32_t code, bool pressed);

@@ -7,6 +7,9 @@
 #include "wayland/protocols/wl_data_device_manager.h"
 
 #include <algorithm>
+#include <fcntl.h>
+#include <string_view>
+#include "wayland/server.h"
 #include <memory>
 #include <unistd.h>
 #include <wayland-server-protocol.h>
@@ -127,6 +130,236 @@ void sourceActions(wl_client*, wl_resource* resource, uint32_t actions)
 const struct wl_data_source_interface sourceImplementation = {sourceOffer, destroyResource,
                                                               sourceActions};
 
+
+// The destination receives an inert URI during hover.
+// Only a real drop can initiate authorization.
+class MediatedDrop :
+    public std::enable_shared_from_this<MediatedDrop>
+{
+public:
+    MediatedDrop(
+        wl_resource* device,
+        std::weak_ptr<bool> lifetime,
+        std::shared_ptr<input::DragOffer> drag
+    )
+        : m_device(device)
+        , m_lifetime(std::move(lifetime))
+        , m_drag(drag)
+        , m_token(std::to_string(++s_nextToken))
+    {
+    }
+
+    ~MediatedDrop()
+    {
+        clearWatch();
+    }
+
+    bool pending() const { return m_pending; }
+
+    void prepare()
+    {
+        auto drag = m_drag.lock();
+
+        if (!drag)
+            return;
+
+        int descriptors[2];
+
+        if (pipe2(descriptors, O_CLOEXEC) != 0)
+            return;
+
+        m_prepared = send(
+            "NORD-FILE-PREPARE-1", descriptors[0]
+        );
+
+        close(descriptors[0]);
+
+        if (m_prepared)
+            drag->receive("text/uri-list", descriptors[1]);
+        else
+            close(descriptors[1]);
+    }
+
+    void receive(int fd)
+    {
+        if (m_prepared && !m_cancelled)
+            send("NORD-FILE-URI-1", fd);
+
+        close(fd);
+    }
+
+    bool commit()
+    {
+        if (!m_prepared || m_done || m_pending)
+            return false;
+
+        int descriptors[2];
+
+        if (pipe2(
+                descriptors,
+                O_CLOEXEC | O_NONBLOCK
+            ) != 0)
+            return false;
+
+        m_ack = descriptors[0];
+
+        auto* display = wl_client_get_display(
+            wl_resource_get_client(m_device)
+        );
+
+        m_watch = wl_event_loop_add_fd(
+            wl_display_get_event_loop(display),
+            m_ack, WL_EVENT_READABLE,
+            &MediatedDrop::acknowledged,
+            this
+        );
+
+        if (!m_watch) {
+            close(descriptors[1]);
+            clearWatch();
+            return false;
+        }
+
+        m_pending = send(
+            "NORD-FILE-COMMIT-1", descriptors[1]
+        );
+
+        close(descriptors[1]);
+
+        if (!m_pending)
+            clearWatch();
+
+        return m_pending;
+    }
+
+    void cancel(bool notify)
+    {
+        if (m_done)
+            return;
+
+        const bool wasPending = m_pending;
+
+        m_done = true;
+        m_cancelled = true;
+        m_pending = false;
+
+        if (m_prepared)
+            send("NORD-FILE-CANCEL-1");
+
+        clearWatch();
+
+        if (notify && wasPending && usable()) {
+            wl_data_device_send_leave(m_device);
+            wl_client_flush(
+                wl_resource_get_client(m_device)
+            );
+        }
+
+        if (wasPending) {
+            if (auto drag = m_drag.lock())
+                drag->invalidate();
+        }
+    }
+
+private:
+    bool usable() const
+    {
+        return !m_lifetime.expired()
+            && !isClientDestroyed(
+                wl_resource_get_client(m_device)
+            );
+    }
+
+    bool send(
+        const std::string& command,
+        int descriptor = -1
+    )
+    {
+        if (!usable())
+            return false;
+
+        auto* client = wl_resource_get_client(m_device);
+
+        auto* server = Server::serverForDisplay(
+            wl_client_get_display(client)
+        );
+
+        return server && server->executionControl()
+            && server->executionControl()->sendFileDrop(
+                client,
+                command + " " + m_token,
+                descriptor
+            );
+    }
+
+    void clearWatch()
+    {
+        if (m_watch) {
+            wl_event_source_remove(m_watch);
+            m_watch = nullptr;
+        }
+
+        if (m_ack >= 0) {
+            close(m_ack);
+            m_ack = -1;
+        }
+    }
+
+    static int acknowledged(
+        int fd, uint32_t, void* data
+    )
+    {
+        auto self =
+            static_cast<MediatedDrop*>(data)->shared_from_this();
+
+        char result = 0;
+
+        const bool allowed =
+            read(fd, &result, 1) == 1
+            && result == '1';
+
+        self->clearWatch();
+
+        self->m_done = true;
+        self->m_pending = false;
+        self->m_cancelled = !allowed;
+
+        if (self->usable()) {
+            if (allowed)
+                wl_data_device_send_drop(self->m_device);
+
+            wl_data_device_send_leave(self->m_device);
+
+            wl_client_flush(
+                wl_resource_get_client(self->m_device)
+            );
+        }
+
+        if (!allowed) {
+            if (auto drag = self->m_drag.lock())
+                drag->invalidate();
+        }
+
+        return 0;
+    }
+
+    inline static uint64_t s_nextToken = 0;
+
+    wl_resource* m_device;
+    std::weak_ptr<bool> m_lifetime;
+    std::weak_ptr<input::DragOffer> m_drag;
+
+    std::string m_token;
+
+    int m_ack = -1;
+    wl_event_source* m_watch = nullptr;
+
+    bool m_prepared = false;
+    bool m_pending = false;
+    bool m_done = false;
+    bool m_cancelled = false;
+};
+
 struct OfferResource {
     OfferResource(clipboard::SelectionController* controller, std::weak_ptr<bool> device)
         : offer(std::make_shared<clipboard::DataOffer>(controller))
@@ -142,6 +375,9 @@ struct OfferResource {
 
     ~OfferResource()
     {
+        if (mediated)
+            mediated->cancel(true);
+
         actionConnection.reset();
         if (drag) {
             if (drag->legacy() && drag->state() == input::DragOffer::State::Dropped)
@@ -154,6 +390,7 @@ struct OfferResource {
     std::shared_ptr<clipboard::DataOffer> offer;
     std::shared_ptr<input::DragOffer> drag;
     std::weak_ptr<bool> device;
+    std::shared_ptr<MediatedDrop> mediated;
 };
 
 void offerAccept(wl_client*, wl_resource* resource, uint32_t, const char* mime)
@@ -165,6 +402,10 @@ void offerAccept(wl_client*, wl_resource* resource, uint32_t, const char* mime)
                                    "offer already finished");
             return;
         }
+        if (offer->mediated && mime
+            && std::string_view(mime) != "text/uri-list")
+            mime = nullptr;
+
         offer->drag->accept(mime);
     }
 }
@@ -182,6 +423,28 @@ void offerReceive(wl_client*, wl_resource* resource, const char* mime, int fd)
                                "offer already finished");
         return;
     }
+    if (offer->mediated) {
+        if (std::string_view(mime) == "text/uri-list")
+            offer->mediated->receive(fd);
+        else
+            close(fd);
+
+        return;
+    }
+
+    auto* client = wl_resource_get_client(resource);
+
+    auto* server = Server::serverForDisplay(
+        wl_client_get_display(client)
+    );
+
+    if (server && server->executionClients()
+        && server->executionClients()->identity(client)
+        && std::string_view(mime) == "text/uri-list") {
+        close(fd);
+        return;
+    }
+
     if (offer->drag)
         offer->drag->receive(mime, fd);
     else
@@ -258,6 +521,16 @@ public:
         dragConnections.push_back(drag->left.connect([this] {
             if (dragOffer) {
                 dragOffer.reset();
+
+                if (activeMediation) {
+                    if (activeMediation->pending()) {
+                        pendingDrop = std::move(activeMediation);
+                        return;
+                    }
+
+                    activeMediation->cancel(false);
+                    activeMediation.reset();
+                }
                 if (!isClientDestroyed(wl_resource_get_client(resource))) {
                     wl_data_device_send_leave(resource);
                     wl_client_flush(wl_resource_get_client(resource));
@@ -266,6 +539,15 @@ public:
         }));
         dragConnections.push_back(drag->dropped.connect([this](input::DragOffer* offer) {
             if (dragOffer.get() == offer && !isClientDestroyed(wl_resource_get_client(resource))) {
+                if (activeMediation) {
+                    if (offer->acceptedMime() != "text/uri-list"
+                        || offer->action() != 1
+                        || !activeMediation->commit())
+                        offer->invalidate();
+
+                    return;
+                }
+
                 wl_data_device_send_drop(resource);
                 wl_client_flush(wl_resource_get_client(resource));
             }
@@ -281,6 +563,13 @@ public:
     ~DeviceResource()
     {
         dragConnections.clear();
+
+        if (activeMediation)
+            activeMediation->cancel(false);
+
+        if (pendingDrop)
+            pendingDrop->cancel(false);
+
         lifetime.reset();
         for (auto& weak : offers) {
             if (auto offer = weak.lock())
@@ -302,12 +591,32 @@ public:
             wl_resource_get_client(surfaceResource) != client)
             return;
         auto* drag = seat->seat->drag();
+        if (pendingDrop) {
+            pendingDrop->cancel(true);
+            pendingDrop.reset();
+        }
+
         if (!drag->hasSource()) {
             auto* origin = getSurfaceResource(drag->origin());
             if (!origin || wl_resource_get_client(origin) != client)
                 return;
         }
-        dragOffer = drag->createOffer(wl_resource_get_version(resource) < 3);
+        auto* server = Server::serverForDisplay(
+            wl_client_get_display(client)
+        );
+
+        const bool resourceDrop =
+            server && server->executionClients()
+            && server->executionClients()->identity(client).has_value()
+            && drag->source()
+            && drag->source()->supports("text/uri-list");
+
+        dragOffer = drag->createOffer(
+            wl_resource_get_version(resource) < 3,
+            resourceDrop
+                ? WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY
+                : 7u
+        );
         std::erase_if(offers, [](const auto& offer) {
             return offer.expired();
         });
@@ -322,10 +631,21 @@ public:
                 return;
             }
             auto data = std::make_unique<OfferResource>(dragOffer, lifetime);
+
+            if (resourceDrop) {
+                activeMediation = std::make_shared<MediatedDrop>(
+                    resource, lifetime, dragOffer
+                );
+
+                data->mediated = activeMediation;
+                activeMediation->prepare();
+            }
             setImplementation(offer, &offerImplementation, std::move(data));
             wl_data_device_send_data_offer(resource, offer);
-            for (const auto& mime : dragOffer->formats())
-                wl_data_offer_send_offer(offer, mime.c_str());
+            for (const auto& mime : dragOffer->formats()) {
+                if (!resourceDrop || mime == "text/uri-list")
+                    wl_data_offer_send_offer(offer, mime.c_str());
+            }
             if (wl_resource_get_version(offer) >= 3) {
                 wl_data_offer_send_source_actions(offer, dragOffer->sourceActions());
                 wl_data_offer_send_action(offer, dragOffer->action());
@@ -373,6 +693,8 @@ public:
     WaylandSeat* seat;
     bool ownsDrag = false;
     std::shared_ptr<input::DragOffer> dragOffer;
+    std::shared_ptr<MediatedDrop> activeMediation;
+    std::shared_ptr<MediatedDrop> pendingDrop;
     std::vector<std::weak_ptr<input::DragOffer>> offers;
     std::vector<std::weak_ptr<clipboard::DataOffer>> selectionOffers;
     std::vector<base::Subscription> dragConnections;

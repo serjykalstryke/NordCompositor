@@ -249,6 +249,10 @@ set_target_properties(cutefish-display-ipc PROPERTIES POSITION_INDEPENDENT_CODE 
 
 add_library(cutefish-wayland STATIC
     src/wayland/client_tracker.cpp
+    src/wayland/execution_clients.cpp
+    src/wayland/execution_clients.h
+    src/wayland/execution_control.cpp
+    src/wayland/execution_control.h
     src/wayland/client_tracker.h
     src/wayland/scoped_wl.h
     src/wayland/resource_reference.h
@@ -1015,4 +1019,28 @@ include(src/shell/components.cmake)
 
 if(BUILD_TESTING)
     add_subdirectory(tests)
+
+    add_executable(nord-execution-clients-test
+        tests/execution_clients_test.cpp
+        src/wayland/execution_clients.cpp
+        src/wayland/execution_control.cpp
+    )
+
+    target_include_directories(
+        nord-execution-clients-test PRIVATE src
+    )
+
+    target_link_libraries(
+        nord-execution-clients-test
+        PRIVATE PkgConfig::WaylandServer
+    )
+
+    target_compile_features(
+        nord-execution-clients-test PRIVATE cxx_std_20
+    )
+
+    add_test(
+        NAME nord_execution_clients
+        COMMAND nord-execution-clients-test
+    )
 endif()

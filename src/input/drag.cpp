@@ -298,11 +298,15 @@ void DragController::setCursor(CursorShape shape)
         m_seat->setCursorOverride(shape);
 }
 
-std::shared_ptr<DragOffer> DragController::createOffer(bool legacy)
+std::shared_ptr<DragOffer> DragController::createOffer(
+    bool legacy, uint32_t allowedActions
+)
 {
     if (!active() || !m_target)
         return nullptr;
-    auto offer = std::make_shared<DragOffer>(m_source, m_actions, legacy);
+    auto offer = std::make_shared<DragOffer>(
+        m_source, m_actions & allowedActions, legacy
+    );
     m_offers.push_back(offer);
     std::erase_if(m_offerConnections, [](const auto &connection) {
         return connection.first.expired();
