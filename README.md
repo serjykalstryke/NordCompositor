@@ -1,45 +1,150 @@
-# Cutefish Compositor
+# Nord Compositor
 
-The Cutefish Wayland compositor, with window management, the desktop shell,
-the lock screen and Xwayland in one process. Its Wayland server and window
-management are designed after Chromium's Exo and Ash.
+**Window management, graphical composition and desktop infrastructure for NordOS.**
 
-<img src="screenshots/desktop.jpg" alt="Cutefish desktop" width="1080">
+Nord Compositor is the Wayland-based graphical environment
+being developed for Nord Software operating systems.
 
-## Dependencies
+It provides the foundation for the NordOS desktop and the
+dedicated writing environment of TypewriterOS.
 
-cutefish-toolkit, the cutefish-framework clients and libwayland 1.23 or newer.
-At runtime it needs `adwaita-icon-theme` and `xwayland`. Tests also need
-`libgtest-dev`.
+## Responsibilities
 
-## Build
+- Graphical surface composition.
+- Window management.
+- Display and input integration.
+- Desktop shell infrastructure.
+- Session locking.
+- Xwayland integration.
+- Application-specific appliance modes.
+- Execution-aware graphical resource mediation.
 
-```bash
-mkdir build
-cd build
-cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr ..
-make
-sudo make install
-```
+The current implementation combines window management,
+desktop shell, lock screen and compositor responsibilities.
 
-Pass `-DBUILD_TESTING=ON` to build the tests.
+Its Wayland server and window-management architecture
+originated in Cutefish Compositor.
 
-## Open-source references
+## NordOS integration
 
-Parts of the compositor were written with an open-source project as their
-reference:
+Nord Compositor participates in NordOS's separation of
+user content, application execution and kernel-facing
+resources.
 
-- `src/input/pointer_acceleration.cpp`: pointer acceleration curves,
-  reimplemented from [IOHIDFamily](https://github.com/apple-oss-distributions/IOHIDFamily)
-  (Apple Public Source License 2.0): `IOHIDParametricAcceleration`'s
-  parametric curve. Its curve table is the `HIDAccelCurves` table of
-  IOHIDFamily's generic HID pointer, converted from 16.16 fixed point, so
-  the file is under the APSL 2.0; see [LICENSE.apsl](LICENSE.apsl).
+Recent development includes registration of isolated
+application executions and mediation of file drops through
+the Nord User API.
+
+The compositor defers authorized file transfers until the
+appropriate application-resource approval is obtained.
+
+It is one participant in NordOS's resource mediation
+architecture, not a replacement for all operating-system
+security boundaries.
+
+## TypewriterOS integration
+
+Nord Compositor supports a single-application appliance mode.
+
+TypewriterOS uses this infrastructure to provide a dedicated
+Nord Write environment rather than a conventional desktop.
+
+The compositor remains independently maintained so that
+appliance behavior does not require a separate compositor
+codebase.
+
+## Desktop design direction
+
+The target NordOS desktop follows the Nord SoftGlass design
+language and Human Interface Guidelines.
+
+Planned desktop experiences include:
+
+- A full-height left-side dock.
+- Nord Grid.
+- Nord Launcher.
+- Nord HUD.
+- Task-oriented Nord Spaces.
+- A floating System Status Pill.
+- Integrated screensavers and session transitions.
+- Consistent window management and tiling controls.
+
+These describe the intended desktop architecture.
+The complete NordOS shell migration remains under development.
+
+## Development status
+
+Nord-specific development includes:
+
+- Single-application appliance mode.
+- Versioned compositor packaging.
+- Execution-aware Wayland resource mediation.
+- Integration with NordOS and TypewriterOS.
+
+The documented December 2026 native system upgrade recorded
+six passing compositor tests.
+
+The current build retains transitional Cutefish toolkit
+dependencies and internal protocol identifiers.
+
+These will be migrated deliberately while preserving the
+working graphical environment.
+
+## Building
+
+The current implementation requires C++20, CMake 3.22
+or newer, the compatible toolkit and framework dependencies,
+Wayland 1.23 or newer, and wayland-protocols 1.39 or newer.
+
+Additional dependencies include libseat, DRM, GBM, EGL,
+GLES, libinput, libudev, xkbcommon and text-rendering libraries.
+
+The inherited runtime uses Xwayland and adwaita-icon-theme.
+
+Build against the matching development environment:
+
+    cmake -S . -B build
+    cmake --build build
+
+Enable and run tests:
+
+    cmake -S . -B build -DBUILD_TESTING=ON
+    cmake --build build
+    ctest --test-dir build --output-on-failure
+
+Use staged installations or the appropriate NordOS packaging
+workflow. Avoid replacing the compositor of an active session
+with an unvalidated development build.
+
+## Related projects
+
+- [NordOS](https://github.com/serjykalstryke/NordOS)
+- [Nord Toolkit](https://github.com/serjykalstryke/NordToolkit)
+- [Nord Framework](https://github.com/serjykalstryke/NordFramework)
+- [TypewriterOS](https://github.com/serjykalstryke/TypewriterOS)
+
+## History and attribution
+
+Nord Compositor originated from
+[Cutefish Compositor](https://github.com/cutefishos/cutefish-compositor).
+
+Its Wayland server and window-management design draw from
+Chromium's Exo and Ash.
+
+The pointer acceleration implementation in
+src/input/pointer_acceleration.cpp uses parametric acceleration
+curves reimplemented from Apple's IOHIDFamily. Its curve table
+is derived from the IOHIDFamily generic HID pointer table,
+converted from 16.16 fixed point.
 
 ## License
 
-BSD-3-Clause; see [LICENSE](LICENSE). Files that follow Chromium's code keep
-its notice in [LICENSE.chromium](LICENSE.chromium), code from sommelier
-in [LICENSE.sommelier](LICENSE.sommelier), and
-`src/input/pointer_acceleration.cpp` is under the APSL 2.0
-([LICENSE.apsl](LICENSE.apsl)).
+BSD-3-Clause. See [LICENSE](LICENSE).
+
+Additional applicable notices:
+
+- [Chromium license](LICENSE.chromium)
+- [Sommelier license](LICENSE.sommelier)
+- [Apple Public Source License 2.0](LICENSE.apsl)
+
+The pointer acceleration implementation is subject to APSL 2.0.
