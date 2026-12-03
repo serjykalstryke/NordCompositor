@@ -19,8 +19,8 @@
 
 namespace {
 
-namespace base = cutefish::base;
-namespace dbus = cutefish::base::dbus;
+namespace base = nord::base;
+namespace dbus = nord::base::dbus;
 
 struct Output {
     wl_output *proxy = nullptr;

@@ -24,7 +24,7 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr int kBarHeight = 32;
 

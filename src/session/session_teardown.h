@@ -17,16 +17,16 @@
 
 #include "session/session_controller.h"
 
-namespace cutefish::input {
+namespace nord::input {
 class Seat;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 class WindowCycleController;
 class WindowManager;
 }
 
-namespace cutefish::session {
+namespace nord::session {
 
 // A grab, a popup grab, a drag and a cursor surface outlive the hit test that
 // granted them, so none may survive into a blocked session.

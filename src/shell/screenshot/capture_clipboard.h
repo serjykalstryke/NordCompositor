@@ -10,11 +10,11 @@
 #include "base/thread_pool.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::clipboard {
+namespace nord::clipboard {
 class SelectionController;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // The selection is offered at once and encoded on a worker; a reader that asks
 // before that waits for it.

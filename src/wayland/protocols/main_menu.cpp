@@ -22,7 +22,7 @@
 #include "wayland/serial_tracker.h"
 #include "wayland/server_util.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 
 constexpr uint32_t kMainMenuVersion = 1;

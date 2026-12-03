@@ -14,7 +14,7 @@
 
 #include "scene/node.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 class Decoration;
 class Theme;

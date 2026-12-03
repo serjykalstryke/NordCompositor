@@ -12,12 +12,12 @@
 #include "base/signal.h"
 #include "shell/menubar/menu_bar_panels.h"
 
-namespace cutefish::networkmanager {
+namespace nord::networkmanager {
 class Client;
 class Handler;
 } // namespace cutefish::networkmanager
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class WirelessStatus
 {

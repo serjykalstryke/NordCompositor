@@ -24,7 +24,7 @@
 #include "backend/drm/drm_device_api.h"
 #include "render/color_transform.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 class DrmCursor
 {

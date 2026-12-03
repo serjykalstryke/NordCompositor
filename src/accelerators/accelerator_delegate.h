@@ -7,7 +7,7 @@
 
 #include <functional>
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 class AcceleratorDelegate
 {

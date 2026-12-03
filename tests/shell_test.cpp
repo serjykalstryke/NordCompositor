@@ -46,7 +46,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 
@@ -834,13 +834,15 @@ public:
     uint32_t dragUpdate(const ui::DragEvent &event) override
     {
         DropView::dragUpdate(event);
-        return ui::dropActions(ui::CopyAction | ui::MoveAction, ui::CopyAction);
+        return (event.modifiers & ui::ShiftModifier)
+                ? ui::MoveAction : ui::CopyAction;
     }
     uint32_t drop(const ui::DragEvent &event) override
     {
         DropView::drop(event);
-        picked = event.offer->action();
-        return ui::takenDropAction(ui::dropActions(ui::CopyAction | ui::MoveAction, ui::CopyAction), picked);
+        picked = (event.modifiers & ui::ShiftModifier)
+                ? ui::MoveAction : ui::CopyAction;
+        return picked;
     }
 
     uint32_t picked = ui::NoAction;

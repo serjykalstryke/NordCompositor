@@ -7,7 +7,7 @@
 
 #include "fake_native_display_delegate.h"
 
-namespace cutefish::test {
+namespace nord::test {
 
 void FakeNativeDisplayDelegate::queryHardware(QueryCallback callback)
 {

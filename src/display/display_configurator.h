@@ -15,7 +15,7 @@
 #include "display/display_configuration_validator.h"
 #include "display/native_display_delegate.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 class DisplayConfigurator
 {

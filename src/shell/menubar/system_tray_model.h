@@ -13,7 +13,7 @@
 #include "shell/common/list_model.h"
 #include "shell/menubar/status_notifier_item.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class StatusNotifierWatcher;
 class TaskManager;

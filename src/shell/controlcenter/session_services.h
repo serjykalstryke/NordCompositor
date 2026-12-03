@@ -9,7 +9,7 @@
 
 #include "shell/controlcenter/control_center_services.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class NotificationSettings;
 class Shell;

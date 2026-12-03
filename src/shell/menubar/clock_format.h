@@ -7,7 +7,7 @@
 
 #include <string>
 
-namespace cutefish::shell::clock_format {
+namespace nord::shell::clock_format {
 
 std::string pattern(const std::string &localeName, bool twentyFourHour);
 

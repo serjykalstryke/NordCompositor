@@ -11,7 +11,7 @@
 #include "scene/node.h"
 #include "base/geometry.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 class Scene
 {

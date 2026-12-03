@@ -32,11 +32,11 @@
 #include "wm/window_observer.h"
 
 
-namespace cutefish::wm {
+namespace nord::wm {
 class WindowManager;
 }
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 
 class SurfaceAssociation;
 class SelectionBridge;

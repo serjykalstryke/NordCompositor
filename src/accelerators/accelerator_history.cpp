@@ -7,7 +7,7 @@
 
 #include "accelerators/accelerator_history.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 AcceleratorHistory::AcceleratorHistory() = default;
 

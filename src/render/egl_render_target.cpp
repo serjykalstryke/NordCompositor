@@ -11,7 +11,7 @@
 #include "render/egl_context.h"
 #include "base/region.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 EglRenderTarget::EglRenderTarget(EGLDisplay display, EGLSurface surface, gbm_surface *gbmSurface,
                                  const base::Size &size)

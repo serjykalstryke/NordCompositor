@@ -13,7 +13,7 @@
 #include "base/event_loop.h"
 #include "core/main_loop.h"
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 
 // Created disabled; disabled means not watched at all, since epoll reports a hang-up whatever events
 // are asked for. Destroy it before its descriptor is closed: epoll keeps watching a closed descriptor

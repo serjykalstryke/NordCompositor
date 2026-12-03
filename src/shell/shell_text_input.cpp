@@ -11,7 +11,7 @@
 #include "shell/shell_window.h"
 #include "ui/embedded_window.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace {
 

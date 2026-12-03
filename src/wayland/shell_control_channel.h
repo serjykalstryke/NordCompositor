@@ -8,11 +8,11 @@
 #include <functional>
 #include <string>
 
-namespace cutefish::base {
+namespace nord::base {
 class EventLoop;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 // A SOCK_STREAM UNIX socket over which the session passes, by SCM_RIGHTS, one end of each
 // socketpair it gives a privileged client; it carries file descriptors and nothing else.

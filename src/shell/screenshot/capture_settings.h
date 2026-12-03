@@ -11,7 +11,7 @@
 #include "base/signal.h"
 #include "base/thread_pool.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Read on the file thread; the defaults stand until isReady().
 class CaptureSettings

@@ -7,7 +7,7 @@
 
 #include <vector>
 
-namespace cutefish::input {
+namespace nord::input {
 
 // Logical pixels per inch of mouse travel at a hand speed in inches per second.
 // `speed` is the settings slider, -1 to 1, with a step per table entry; 0 is the default.

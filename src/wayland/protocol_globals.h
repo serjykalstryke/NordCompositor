@@ -12,7 +12,7 @@
 
 #include "base/signal.h"
 
-namespace cutefish {
+namespace nord {
 
 namespace compositor {
 class Compositor;

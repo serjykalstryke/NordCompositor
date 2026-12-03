@@ -33,13 +33,13 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 
-using cutefish::wm::ResizeEdge;
-using cutefish::wm::ShellSurface;
-using cutefish::wm::WindowStateType;
+using nord::wm::ResizeEdge;
+using nord::wm::ShellSurface;
+using nord::wm::WindowStateType;
 
 void xdg_positioner_destroy(wl_client*, wl_resource* resource)
 {

@@ -13,7 +13,7 @@
 #include "core/preferences.h"
 #include "input/dbus_export.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 namespace {
 
 constexpr auto service = "org.cutefish.HotCorners1";

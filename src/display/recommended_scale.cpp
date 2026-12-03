@@ -9,7 +9,7 @@
 
 #include <array>
 
-namespace cutefish::display {
+namespace nord::display {
 namespace {
 
 struct Threshold {

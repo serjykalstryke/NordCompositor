@@ -13,12 +13,12 @@
 #include "ui/text_field.h"
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Icon;
 class Label;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class LaunchpadSearchField final : public ui::View
 {

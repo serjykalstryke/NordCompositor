@@ -6,7 +6,7 @@
 
 #include "ui/theme.h"
 
-namespace cutefish::toolkit {
+namespace nord::toolkit {
 
 namespace {
 

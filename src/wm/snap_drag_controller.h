@@ -15,11 +15,11 @@
 #include "base/timer.h"
 #include "wm/window_snap.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 class SnapPreviewNode;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 class WindowManager;

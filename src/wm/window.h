@@ -19,15 +19,15 @@
 #include "wm/types.h"
 #include "wm/window_frame.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Surface;
 }
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class WindowManager;
 class WindowObserver;

@@ -14,15 +14,15 @@
 
 #include "base/signal.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class MenuModel;
 }
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Menu;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class MenuPopup
 {

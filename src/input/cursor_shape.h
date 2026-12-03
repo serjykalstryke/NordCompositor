@@ -4,7 +4,7 @@
 
 #pragma once
 
-namespace cutefish::input {
+namespace nord::input {
 
 // Hidden is internal, never a protocol shape.
 enum class CursorShape {

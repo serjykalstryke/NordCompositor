@@ -11,7 +11,7 @@
 #include <EGL/eglext.h>
 #include "base/geometry.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 template <typename T> class ScopedValue
 {

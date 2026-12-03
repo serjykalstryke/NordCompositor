@@ -16,7 +16,7 @@
 #include <string>
 #include <string_view>
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 enum Modifier : uint32_t {
     NoModifier = 0,
@@ -129,8 +129,8 @@ bool isFunctionKeysym(uint32_t keysym);
 
 namespace std {
 template<>
-struct hash<cutefish::accelerators::Accelerator> {
-    size_t operator()(const cutefish::accelerators::Accelerator &accelerator) const
+struct hash<nord::accelerators::Accelerator> {
+    size_t operator()(const nord::accelerators::Accelerator &accelerator) const
     {
         return accelerator.hash();
     }

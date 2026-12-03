@@ -29,9 +29,9 @@
 #include "ui/menu.h"
 #include "ui/theme.h"
 
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace {
 
@@ -267,7 +267,6 @@ void DockWindow::popupMenu(DockIcon *icon, std::unique_ptr<ui::Menu> menu)
                              : direction == DockSettings::Right ? ui::BubbleShape::Edge::Right
                                                                 : ui::BubbleShape::Edge::Bottom,
                      centre);
-    m_menu->setArrowSize(kMenuArrowWidth, kMenuArrowLength);
     m_menu->setContinuousCorners(true);
     if (const Shell::Output *output = m_shell->output({})) {
         base::Rect area = m_shell->workArea(*output);

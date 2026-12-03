@@ -16,7 +16,7 @@
 #include "compositor/surface.h"
 #include "wayland/protocols/wl_output.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 
 struct Feedback {

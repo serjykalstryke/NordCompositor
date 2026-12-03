@@ -14,11 +14,11 @@
 #include "base/geometry.h"
 #include "wm/types.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 class WindowAnimation;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 class WMEvent;

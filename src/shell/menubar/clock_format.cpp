@@ -12,7 +12,7 @@
 
 #include "base/strings.h"
 
-namespace cutefish::shell::clock_format {
+namespace nord::shell::clock_format {
 
 static std::string bestPattern(icu::DateTimePatternGenerator *generator, const char *skeleton)
 {

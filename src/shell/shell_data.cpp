@@ -6,7 +6,7 @@
 
 #include <cmath>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static std::string &dataDirectory()
 {

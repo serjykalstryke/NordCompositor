@@ -6,7 +6,7 @@
 
 #include <unistd.h>
 
-namespace cutefish {
+namespace nord {
 
 std::vector<std::string> childEnvironment()
 {

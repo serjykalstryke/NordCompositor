@@ -15,7 +15,7 @@
 
 #include "backend/drm/drm_properties.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 struct DrmPlane {
     uint32_t id = 0;

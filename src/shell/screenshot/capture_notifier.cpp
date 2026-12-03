@@ -13,9 +13,9 @@
 #include "base/process.h"
 #include "base/url.h"
 
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace dbus = base::dbus;
 
@@ -60,11 +60,18 @@ CaptureNotifier::CaptureNotifier(dbus::Connection *bus)
 
 CaptureNotifier::~CaptureNotifier() = default;
 
-std::string CaptureNotifier::soundFile(const std::string &event)
+std::string CaptureNotifier::soundFile(
+        const std::string &event,
+        const std::string &dataDirectory)
 {
-    std::vector<std::string> roots = {base::paths::dataHome()};
-    for (const std::string &directory : base::paths::dataDirectories())
-        roots.push_back(directory);
+    std::vector<std::string> roots;
+    if (!dataDirectory.empty()) {
+        roots.push_back(dataDirectory);
+    } else {
+        roots.push_back(base::paths::dataHome());
+        for (const std::string &directory : base::paths::dataDirectories())
+            roots.push_back(directory);
+    }
     for (const std::string &root : roots) {
         for (const char *variant : {"/stereo/", "/"}) {
             for (const char *extension : {".oga", ".ogg", ".wav"}) {
@@ -80,7 +87,7 @@ std::string CaptureNotifier::soundFile(const std::string &event)
 
 void CaptureNotifier::playShutter()
 {
-    const std::string file = soundFile("screen-capture");
+    const std::string file = soundFile("screen-capture", soundDataDirectory);
     if (file.empty())
         return;
     if (playSound) {

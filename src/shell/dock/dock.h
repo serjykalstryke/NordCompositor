@@ -18,7 +18,7 @@
 #include "shell/dock/minimized_windows.h"
 #include "shell/dock/trash_monitor.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Exports org.cutefish.Dock at /Dock, through which Settings changes the dock's
 // settings.

@@ -17,7 +17,7 @@
 #include "toolkit/toolkit_host.h"
 #include "ui/application.h"
 
-namespace cutefish {
+namespace nord {
 namespace {
 
 using namespace std::chrono_literals;

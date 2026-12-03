@@ -19,24 +19,24 @@
 #include "ui/bitmap.h"
 #include "ui/geometry.h"
 
-namespace cutefish::appearance {
+namespace nord::appearance {
 class Appearance;
 }
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class CaptureSource;
 }
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 class WallpaperNode;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 class Window;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // A new picture replaces the old one only once it is decoded and, on the primary
 // output, judged for the bar, so the picture, the gradient and the bar's contents

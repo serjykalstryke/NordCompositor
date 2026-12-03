@@ -13,7 +13,7 @@
 
 #include "core/logging.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 

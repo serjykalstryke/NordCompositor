@@ -15,7 +15,7 @@
 #include "base/timer.h"
 #include "core/main_loop.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 // Holds an amdgpu device at its peak stable pstate: under CPU load the SMU
 // otherwise gives the power budget to the CPU and frames are missed.

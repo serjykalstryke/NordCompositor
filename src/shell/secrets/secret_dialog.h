@@ -12,12 +12,12 @@
 
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class DialogButton;
 class Label;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Shell;
 class ShellWindow;

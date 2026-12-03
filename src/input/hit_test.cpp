@@ -16,7 +16,7 @@
 #include "scene/node.h"
 #include "scene/surface_node.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 // The input region is an integer region, so the fractional part of a pointer
 // location is dropped for the containment test only; the location handed to the

@@ -17,9 +17,9 @@
 #include "base/strings.h"
 #include "core/main_loop.h"
 
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Completing the file moves its index to the front, which reads it once more.
 static constexpr std::chrono::milliseconds kFinishTimeout {30000};

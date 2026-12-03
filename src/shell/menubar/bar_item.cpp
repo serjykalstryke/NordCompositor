@@ -11,7 +11,7 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 ui::Color BarContext::textColor() const
 {

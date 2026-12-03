@@ -23,7 +23,7 @@
 #include "core/main_loop.h"
 #include "shell/common/task_manager.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 using Properties = std::map<std::string, std::string>;
 

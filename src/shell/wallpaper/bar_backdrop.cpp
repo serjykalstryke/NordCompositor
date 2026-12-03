@@ -11,7 +11,7 @@
 
 #include "ui/bitmap.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Width the strip is averaged at; the detail thresholds hold for it.
 static constexpr int kSampleWidth = 256;

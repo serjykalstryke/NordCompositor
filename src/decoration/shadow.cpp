@@ -21,7 +21,7 @@
 #include "render/shape_mask.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 namespace {
 

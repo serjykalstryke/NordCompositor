@@ -41,7 +41,7 @@
 #include "xwayland_shell.h"
 #include "xwm.h"
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 
 namespace {
 

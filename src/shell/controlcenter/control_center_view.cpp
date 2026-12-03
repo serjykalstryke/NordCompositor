@@ -17,9 +17,9 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 ControlCenterView::ControlCenterView(ControlCenterServices &services)
     : m_services(services)

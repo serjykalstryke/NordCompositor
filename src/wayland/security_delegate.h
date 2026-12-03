@@ -11,7 +11,7 @@
 
 struct wl_client;
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class SecurityDelegate
 {

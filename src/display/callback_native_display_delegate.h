@@ -11,7 +11,7 @@
 
 #include "display/native_display_delegate.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 class CallbackNativeDisplayDelegate : public NativeDisplayDelegate
 {

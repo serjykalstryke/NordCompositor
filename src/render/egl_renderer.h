@@ -34,7 +34,7 @@
 struct gbm_device;
 struct gbm_surface;
 
-namespace cutefish::render {
+namespace nord::render {
 
 // DRM/KMS lives entirely outside it.
 class EglRenderer : public Renderer, public DmaBufDevice

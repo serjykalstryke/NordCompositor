@@ -13,7 +13,7 @@
 #include "base/signal.h"
 #include "wm/activation.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 class WindowManager;

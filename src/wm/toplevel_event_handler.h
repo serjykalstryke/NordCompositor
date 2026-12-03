@@ -16,7 +16,7 @@
 #include "base/signal.h"
 #include "wm/window_snap.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class SnapDragController;
 class Window;

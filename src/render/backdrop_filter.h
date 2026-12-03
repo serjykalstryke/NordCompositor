@@ -14,7 +14,7 @@
 #include "render/shape_mask.h"
 #include "base/geometry.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 class BackdropFilter
 {

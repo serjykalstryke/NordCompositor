@@ -15,7 +15,7 @@
 
 #include "backend/drm/drm_plane.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 struct PlaneRequest {
     uint32_t format = 0;

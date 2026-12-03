@@ -17,11 +17,11 @@
 #include "shell/clipboard/clipboard_store.h"
 #include "shell/common/list_model.h"
 
-namespace cutefish::clipboard {
+namespace nord::clipboard {
 class SelectionController;
 } // namespace cutefish::clipboard
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ClipboardHistoryModel : public ListModelSignals
 {

@@ -19,7 +19,7 @@
 
 #include "clipboard/stored_source.h"
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 namespace {
 constexpr uint32_t chunkSize = 64 * 1024;
 constexpr size_t transferLimit = 64;

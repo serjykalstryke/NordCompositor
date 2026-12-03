@@ -13,7 +13,7 @@
 #include "base/timer.h"
 #include "core/main_loop.h"
 
-namespace cutefish::test {
+namespace nord::test {
 
 // Runs the main loop until done() holds or the timeout passes; returns done().
 bool runUntil(const std::function<bool()>& done,

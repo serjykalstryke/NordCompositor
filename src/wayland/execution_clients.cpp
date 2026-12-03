@@ -10,7 +10,7 @@
 #include <unistd.h>
 #include <utility>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 struct ExecutionClients::Endpoint {
     ExecutionClients* owner;

@@ -9,7 +9,7 @@
 #include "core/logging.h"
 #include "render_shaders.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 namespace {
 

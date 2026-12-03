@@ -7,7 +7,7 @@
 #include "base/hash.h"
 #include "base/strings.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 namespace {
 

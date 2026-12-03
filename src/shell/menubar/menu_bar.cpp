@@ -14,7 +14,7 @@
 #include "shell/common/file_thread.h"
 #include "shell/menubar/clock_format.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace dbus = base::dbus;
 

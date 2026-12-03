@@ -14,12 +14,12 @@
 #include "ui/image.h"
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Animation;
 class ThemeIcon;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class CountBadge;
 class DockWindow;

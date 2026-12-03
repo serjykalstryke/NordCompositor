@@ -8,7 +8,7 @@
 
 #include "wayland/execution_clients.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 // Host-only registration channel.
 //

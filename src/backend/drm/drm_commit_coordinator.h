@@ -15,7 +15,7 @@
 
 #include "backend/drm/drm_device_api.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 enum class DrmCommitStatus {
     Success,

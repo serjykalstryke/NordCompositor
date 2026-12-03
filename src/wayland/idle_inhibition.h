@@ -9,11 +9,11 @@
 #include "base/signal.h"
 #include "base/weak_ptr.h"
 
-namespace cutefish::input {
+namespace nord::input {
 class InputManager;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 // Wayland inhibitors and the org.freedesktop.ScreenSaver service share this count.
 class IdleInhibition

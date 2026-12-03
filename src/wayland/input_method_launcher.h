@@ -15,12 +15,12 @@
 #include "base/timer.h"
 #include "core/process_environment.h"
 
-namespace cutefish::base {
+namespace nord::base {
 class EventLoop;
 class Process;
 } // namespace cutefish::base
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 // Its connection is the only one allowed to act as the input method.
 class InputMethodLauncher

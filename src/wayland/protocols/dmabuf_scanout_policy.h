@@ -6,12 +6,12 @@
 #include "base/signal.h"
 #include "wm/window_observer.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 class Window;
 class WindowManager;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class DmaBufFeedbackManager;
 

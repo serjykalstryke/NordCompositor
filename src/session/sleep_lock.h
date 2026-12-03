@@ -8,7 +8,7 @@
 #include "base/timer.h"
 #include "session/session_state.h"
 
-namespace cutefish::session {
+namespace nord::session {
 class SessionController;
 
 // A logind delay inhibitor holds sleep back until the lock is on every output, so

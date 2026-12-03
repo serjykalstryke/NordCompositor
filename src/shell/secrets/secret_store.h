@@ -14,7 +14,7 @@
 
 #include "base/dbus.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Items carry connection-uuid, setting-name and setting-key, the attributes other
 // NetworkManager agents use. Callbacks never run once the store is gone.

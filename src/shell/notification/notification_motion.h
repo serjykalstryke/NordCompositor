@@ -11,7 +11,7 @@
 
 #include "ui/frame_client.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 inline constexpr std::chrono::milliseconds kMotionDuration {380};
 double motionEasing(double progress);

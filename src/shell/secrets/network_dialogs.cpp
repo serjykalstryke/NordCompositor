@@ -15,10 +15,10 @@
 #include "ui/dialog_window.h"
 #include "ui/text_field.h"
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using nord::i18n::format;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static bool printable(const std::string &text)
 {

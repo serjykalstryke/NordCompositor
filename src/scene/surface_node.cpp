@@ -5,7 +5,7 @@
 #include "scene/surface_node.h"
 #include "base/region.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 SurfaceNode::SurfaceNode(std::string name)
     : Node(std::move(name))

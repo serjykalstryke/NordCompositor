@@ -12,7 +12,7 @@
 #include "wm/dock_layout_manager.h"
 #include "wm/window_manager.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 namespace {
 

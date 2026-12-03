@@ -14,7 +14,7 @@
 
 #include "shell/common/list_model.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Reaches a new list through removes, moves and inserts, so views keep the
 // items of rows that stay.

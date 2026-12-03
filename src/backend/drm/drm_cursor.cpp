@@ -14,7 +14,7 @@
 
 #include "core/logging.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 DrmCursor::DrmCursor(DrmDeviceApi* device, uint32_t crtcId, const base::Size& size,
                      std::array<Buffer, 2> buffers)

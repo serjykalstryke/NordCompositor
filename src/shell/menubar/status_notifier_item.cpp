@@ -10,7 +10,7 @@
 #include "shell/common/task_manager.h"
 #include "shell/menubar/dbus_menu.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace dbus = base::dbus;
 

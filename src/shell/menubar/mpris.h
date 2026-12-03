@@ -15,7 +15,7 @@
 #include "shell/common/pending_calls.h"
 #include "shell/common/sender_filter.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class MprisPlayer
 {

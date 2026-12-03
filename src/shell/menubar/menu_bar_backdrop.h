@@ -9,7 +9,7 @@
 #include "shell/wallpaper/bar_backdrop.h"
 #include "ui/geometry.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Wallpaper;
 

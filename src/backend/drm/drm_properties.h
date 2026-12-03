@@ -11,7 +11,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 // Property ids are per-object and driver-assigned, so every atomic property has
 // to be looked up by name before it can be set.

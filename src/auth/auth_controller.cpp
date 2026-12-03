@@ -16,7 +16,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-namespace cutefish::auth {
+namespace nord::auth {
 
 namespace {
 

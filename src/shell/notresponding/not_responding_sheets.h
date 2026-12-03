@@ -18,17 +18,17 @@
 #include "ui/view.h"
 #include "wm/window_observer.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class DialogButton;
 class Label;
 class ThemeIcon;
 } // namespace cutefish::ui
 
-namespace cutefish::wm {
+namespace nord::wm {
 class Window;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ShellWindow;
 

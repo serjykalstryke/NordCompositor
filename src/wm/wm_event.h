@@ -10,7 +10,7 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 enum class WMEventType {
     // The request may not be granted.

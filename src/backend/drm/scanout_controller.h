@@ -27,7 +27,7 @@
 #include "render/sync_fence.h"
 #include "scene/overlay_candidate.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 struct PlaneContent {
     uint32_t planeId = 0;

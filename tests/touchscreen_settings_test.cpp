@@ -9,8 +9,8 @@
 #include "base/event_loop.h"
 #include "input_test_util.h"
 
-using cutefish::base::EventLoop;
-using cutefish::input::TouchscreenSettings;
+using nord::base::EventLoop;
+using nord::input::TouchscreenSettings;
 using input_test::RemoteObject;
 using input_test::TemporaryDirectory;
 using Names = std::vector<std::string>;

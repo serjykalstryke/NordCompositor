@@ -61,7 +61,7 @@
 #include "wm/window_modality_controller.h"
 #include "wm/window_state.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 

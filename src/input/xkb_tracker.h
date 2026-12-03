@@ -17,7 +17,7 @@
 
 #include "input/types.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 // The evdev key that types a keysym, with the modifier keys to hold for it.
 struct KeyStroke {

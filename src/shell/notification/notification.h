@@ -12,7 +12,7 @@
 
 #include "base/json.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 struct Notification {
     uint32_t id = 0;

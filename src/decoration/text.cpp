@@ -27,7 +27,7 @@
 #include <unicode/uscript.h>
 #include <unicode/utf16.h>
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 namespace {
 
 constexpr int kMaxTitleLength = 4096;

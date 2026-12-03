@@ -27,7 +27,7 @@
 #include "render/renderer.h"
 #include "scene/surface_node.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 namespace {
 

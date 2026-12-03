@@ -12,7 +12,7 @@
 
 #include "render/egl_context.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 GpuTimer::Mark::Mark(std::shared_ptr<std::vector<unsigned int>> pool, unsigned int query)
     : m_pool(std::move(pool))

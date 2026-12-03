@@ -20,7 +20,7 @@
 #include "base/geometry.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 class WindowAnimation;
 

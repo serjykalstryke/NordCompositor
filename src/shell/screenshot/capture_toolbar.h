@@ -16,17 +16,17 @@
 #include "ui/geometry.h"
 #include "ui/view.h"
 
-namespace cutefish::audio {
+namespace nord::audio {
 class AudioModel;
 }
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Label;
 class Menu;
 class Window;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class CaptureOverlay;
 class CaptureTooltip;

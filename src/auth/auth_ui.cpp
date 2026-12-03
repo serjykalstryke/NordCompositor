@@ -25,7 +25,7 @@
 #include <unistd.h>
 #include <xkbcommon/xkbcommon.h>
 
-namespace cutefish::auth {
+namespace nord::auth {
 namespace {
 class AuthNode final : public scene::Node
 {

@@ -23,15 +23,15 @@
 #include "input/seat_observer.h"
 #include "input/types.h"
 
-namespace cutefish::display {
+namespace nord::display {
 class DisplayManager;
 }
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 
 class EventSink;
 struct RelativeMotion;

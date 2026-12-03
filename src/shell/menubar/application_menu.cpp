@@ -14,9 +14,9 @@
 #include "shell/menubar/dbus_menu.h"
 #include "shell/menubar/gtk_menu.h"
 
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 ApplicationMenu::ApplicationMenu(base::dbus::Connection *bus, TaskWindows &windows, TaskManager &tasks,
                                  AppMenuRegistrar *registrar)

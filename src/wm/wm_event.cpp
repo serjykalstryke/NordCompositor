@@ -4,7 +4,7 @@
 
 #include "wm/wm_event.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 WMEvent::WMEvent(WMEventType type)
     : m_type(type)

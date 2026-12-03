@@ -10,12 +10,12 @@
 
 #include "surface_association.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 class PrivilegedClients;
 class Server;
 } // namespace cutefish::wayland
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 
 class XwaylandShell
 {

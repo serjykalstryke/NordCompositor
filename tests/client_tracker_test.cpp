@@ -15,7 +15,7 @@
 #include <algorithm>
 #include <vector>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 
 class ClientTrackerTest : public testing::Test

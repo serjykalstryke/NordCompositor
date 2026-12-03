@@ -11,7 +11,7 @@
 #include <set>
 #include <unordered_set>
 
-namespace cutefish::display {
+namespace nord::display {
 
 bool DisplayMode::isValid() const
 {

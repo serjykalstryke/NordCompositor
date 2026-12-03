@@ -43,7 +43,7 @@
 #include <xdg-shell-client-protocol.h>
 #include <xdg-toplevel-drag-v1-client-protocol.h>
 
-namespace cutefish::testing {
+namespace nord::testing {
 
 // A global missing here fails AdvertisedGlobalsAreKnown and cannot be fuzzed.
 inline const std::map<std::string, const wl_interface *> &knownInterfaces()

@@ -18,11 +18,11 @@
 #include "shell/menubar/menu_bar_app_menus.h"
 #include "shell/menubar/menu_bar_panels.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Menu;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ClockItem;
 class DeviceUsage;

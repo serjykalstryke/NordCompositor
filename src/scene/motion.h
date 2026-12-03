@@ -5,7 +5,7 @@
 #ifndef CUTEFISH_SCENE_MOTION_H_
 #define CUTEFISH_SCENE_MOTION_H_
 
-namespace cutefish::scene::motion {
+namespace nord::scene::motion {
 
 // `response` is the undamped period in seconds; dampingRatio 1 is critically damped.
 struct SpringParameters {

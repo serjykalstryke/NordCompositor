@@ -12,7 +12,7 @@
 #include "base/dbus.h"
 #include "base/signal.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Counts from com.canonical.Unity.LauncherEntry's Update signal, shown while
 // count-visible is true and the count is above zero.

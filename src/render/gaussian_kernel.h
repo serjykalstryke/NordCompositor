@@ -9,7 +9,7 @@
 #include "render/gl_program.h"
 #include "base/geometry.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 // `sigma` and `reach` are in texels; `stepX` and `stepY` are one texel in
 // texture coordinates. `program` must be in use.

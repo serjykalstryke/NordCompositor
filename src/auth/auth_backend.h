@@ -11,7 +11,7 @@
 
 #include <string>
 
-namespace cutefish::auth {
+namespace nord::auth {
 
 class AuthBackend
 {

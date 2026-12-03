@@ -10,7 +10,7 @@
 #include "base/settings.h"
 #include "base/signal.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 class DBusExport;
 

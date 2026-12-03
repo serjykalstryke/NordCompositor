@@ -12,7 +12,7 @@
 #include <filesystem>
 #include <system_error>
 
-namespace cutefish::cursor {
+namespace nord::cursor {
 Preferences::Preferences(Cursor &cursor)
     : m_cursor(cursor)
     , m_settings(preferencesFile("services"))

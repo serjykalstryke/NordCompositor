@@ -12,7 +12,7 @@
 #include "ui/cell_layout.h"
 #include "ui/window.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static double windowScale(const ui::View *view)
 {

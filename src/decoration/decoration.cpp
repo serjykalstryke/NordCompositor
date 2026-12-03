@@ -22,7 +22,7 @@
 #include "wm/window_state.h"
 #include "wm/window_visual_controller.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 namespace {
 

@@ -20,12 +20,12 @@
 #include "ui/view.h"
 #include "ui/window.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Label;
 class ScrollView;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ClearButton;
 class PillButton;

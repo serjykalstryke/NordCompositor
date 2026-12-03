@@ -13,7 +13,7 @@
 
 #include <wayland-server-core.h>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 

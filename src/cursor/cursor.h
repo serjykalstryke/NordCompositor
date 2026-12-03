@@ -13,11 +13,11 @@
 #include "render/cursor_sink.h"
 #include "scene/node.h"
 
-namespace cutefish::input {
+namespace nord::input {
 class Seat;
 }
 
-namespace cutefish::cursor {
+namespace nord::cursor {
 
 class Cursor final : public input::SeatObserver
 {

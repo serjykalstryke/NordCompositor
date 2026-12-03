@@ -15,7 +15,7 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 // libinput timestamps come from CLOCK_MONOTONIC, which is what steady_clock
 // reads on Linux, so the two are directly comparable.

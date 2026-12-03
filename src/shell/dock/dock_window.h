@@ -27,22 +27,22 @@
 #include "ui/geometry.h"
 #include "shell/shell.h"
 
-namespace cutefish::base::dbus {
+namespace nord::base::dbus {
 class Connection;
 }
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class MenuModel;
 }
 
-namespace cutefish::ui {
+namespace nord::ui {
 class DropOffer;
 class Menu;
 struct PointerEvent;
 class View;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Dock;
 class DockIcon;

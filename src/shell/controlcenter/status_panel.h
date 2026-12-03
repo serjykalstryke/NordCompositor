@@ -15,7 +15,7 @@
 #include "shell/controlcenter/control_center_services.h"
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Animation;
 class BusyIndicator;
 class Icon;
@@ -24,7 +24,7 @@ class ScrollView;
 class Switch;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class LevelSlider;
 class PanelRowList;

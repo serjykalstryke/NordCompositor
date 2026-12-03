@@ -13,7 +13,7 @@
 #include "clipboard/selection.h"
 #include "input/touch_delegate.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class SerialTracker;
 

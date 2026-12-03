@@ -7,7 +7,7 @@
 #ifndef CUTEFISH_SESSION_SESSION_STATE_H_
 #define CUTEFISH_SESSION_SESSION_STATE_H_
 
-namespace cutefish::session {
+namespace nord::session {
 
 enum class SessionState {
     Active,

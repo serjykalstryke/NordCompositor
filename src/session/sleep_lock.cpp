@@ -7,7 +7,7 @@
 #include "session/session_controller.h"
 #include "base/logging.h"
 
-namespace cutefish::session {
+namespace nord::session {
 
 namespace {
 

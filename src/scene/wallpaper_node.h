@@ -11,7 +11,7 @@
 #include "scene/node.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 class WallpaperNode final : public Node
 {

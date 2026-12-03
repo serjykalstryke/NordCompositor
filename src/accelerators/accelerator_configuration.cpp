@@ -14,7 +14,7 @@
 #include "core/logging.h"
 #include "core/preferences.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 namespace {
 

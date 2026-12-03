@@ -13,7 +13,7 @@
 #include "base/locale.h"
 #include "base/strings.h"
 
-namespace cutefish::switcher {
+namespace nord::switcher {
 
 namespace {
 

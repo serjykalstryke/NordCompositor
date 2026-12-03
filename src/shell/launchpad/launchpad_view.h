@@ -19,12 +19,12 @@
 #include "ui/scroller.h"
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Label;
 class Menu;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ApplicationBadges;
 class Launchpad;

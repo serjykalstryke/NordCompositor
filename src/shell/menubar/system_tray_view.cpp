@@ -19,7 +19,7 @@
 #include "ui/painter.h"
 #include "ui/window.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr std::chrono::milliseconds kMenuWait {250};
 static constexpr double kMenuGap = 6;

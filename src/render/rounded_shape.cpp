@@ -4,7 +4,7 @@
 
 #include "render/rounded_shape.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 namespace {
 bool s_continuousCorners = true;

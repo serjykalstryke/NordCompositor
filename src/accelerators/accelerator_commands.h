@@ -10,18 +10,18 @@
 
 #include "accelerators/accelerator_actions.h"
 
-namespace cutefish::session {
+namespace nord::session {
 class ScreenSaverService;
 class SessionController;
 } // namespace cutefish::session
 
-namespace cutefish::wm {
+namespace nord::wm {
 class Window;
 class WindowCycleController;
 class WindowManager;
 } // namespace cutefish::wm
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 class AcceleratorDelegate;
 

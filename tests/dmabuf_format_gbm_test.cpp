@@ -19,7 +19,7 @@
 #include "render/egl_renderer.h"
 #include "base/geometry.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 

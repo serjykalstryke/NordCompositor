@@ -9,7 +9,7 @@
 
 #include <xf86drm.h>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 bool isDesktopOutput(const ConnectorInfo& connector)
 {

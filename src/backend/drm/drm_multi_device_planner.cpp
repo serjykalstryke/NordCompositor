@@ -11,7 +11,7 @@
 #include <map>
 #include <set>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 DrmMultiDeviceResult
 DrmMultiDeviceCommitCoordinator::run(const std::vector<DrmDeviceTransaction> &devices,

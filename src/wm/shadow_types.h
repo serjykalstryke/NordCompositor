@@ -9,7 +9,7 @@
 #ifndef CUTEFISH_WM_SHADOW_TYPES_H_
 #define CUTEFISH_WM_SHADOW_TYPES_H_
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 enum class ShadowElevation {
     None,

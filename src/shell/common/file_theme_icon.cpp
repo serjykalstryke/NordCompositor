@@ -11,7 +11,7 @@
 #include "ui/painter.h"
 #include "ui/theme.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace {
 

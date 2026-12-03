@@ -14,11 +14,11 @@
 #include "base/signal.h"
 #include "compositor/menu_model.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Bitmap;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 struct TaskWindow {
     uint64_t id = 0;

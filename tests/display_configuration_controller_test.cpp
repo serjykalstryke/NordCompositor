@@ -16,7 +16,7 @@
 #include "fake_native_display_delegate.h"
 #include "loop_test_util.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 

@@ -12,7 +12,7 @@
 #include "base/event_loop.h"
 #include "core/main_loop.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 using namespace std::chrono_literals;
 using base::dbus::ObjectPath;

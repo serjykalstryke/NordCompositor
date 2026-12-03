@@ -7,7 +7,7 @@
 
 #include "base/signal.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Each signal follows the change: the model already holds the new rows.
 struct ListModelSignals {

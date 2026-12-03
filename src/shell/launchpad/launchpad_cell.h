@@ -15,12 +15,12 @@
 #include "ui/bitmap.h"
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Label;
 class ThemeIcon;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class CountBadge;
 class LaunchpadView;

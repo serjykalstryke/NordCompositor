@@ -17,7 +17,7 @@
 #include "ui/theme.h"
 #include "toolkit/compositor_colors.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr const char *kFallbackIcon = "preferences-desktop-notification";
 static constexpr int kBodyLines = 4;

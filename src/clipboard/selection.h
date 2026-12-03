@@ -16,7 +16,7 @@
 #include "base/signal.h"
 #include "base/weak_ptr.h"
 
-namespace cutefish::clipboard {
+namespace nord::clipboard {
 
 // send() always consumes the supplied fd.
 class DataSource

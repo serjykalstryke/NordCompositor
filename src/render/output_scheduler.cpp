@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <stdexcept>
 
-namespace cutefish::render {
+namespace nord::render {
 
 OutputScheduler::OutputScheduler(Duration period, std::function<Time()> now)
     : m_period(period)

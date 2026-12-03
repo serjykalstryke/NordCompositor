@@ -9,7 +9,7 @@
 #include "cutefish/networkmanager/handler.h"
 #include "cutefish/networkmanager/wifi_utils.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace dbus = base::dbus;
 namespace nm = networkmanager;

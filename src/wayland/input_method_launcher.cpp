@@ -13,7 +13,7 @@
 #include "core/logging.h"
 #include "core/main_loop.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 constexpr int kMaxFailures = 5;
 constexpr int64_t kStableUptimeMs = 60000;

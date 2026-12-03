@@ -16,16 +16,16 @@
 #include "base/signal.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::render {
+namespace nord::render {
 class Renderer;
 }
 
-namespace cutefish::scene {
+namespace nord::scene {
 class ColorNode;
 class Node;
 } // namespace cutefish::scene
 
-namespace cutefish::session {
+namespace nord::session {
 
 struct SecureOutput {
     std::string name;

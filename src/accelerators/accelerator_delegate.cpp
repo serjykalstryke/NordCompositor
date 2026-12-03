@@ -6,7 +6,7 @@
 
 #include "base/dbus.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 namespace {
 

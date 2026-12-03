@@ -23,7 +23,7 @@
 #include "wm/shadow_types.h"
 #include "wm/types.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 // Frame layout uses logical pixels; the exterior hairline uses physical pixels.
 struct Metrics {

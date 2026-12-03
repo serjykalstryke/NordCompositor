@@ -9,7 +9,7 @@
 #include <cmath>
 #include <numeric>
 
-namespace cutefish::wm::overview {
+namespace nord::wm::overview {
 
 namespace {
 

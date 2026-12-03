@@ -45,7 +45,7 @@
 #include "wayland/protocols/wl_compositor.h"
 #include "wayland/server.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 
@@ -450,7 +450,7 @@ protected:
     template<class Predicate>
     bool waitFor(Predicate predicate, int timeoutMs = 5000)
     {
-        return cutefish::test::runUntil(predicate, std::chrono::milliseconds(timeoutMs));
+        return nord::test::runUntil(predicate, std::chrono::milliseconds(timeoutMs));
     }
 
     bool runClient(TestClient& client, TestClient::Body body, uint32_t bindVersion = 4)
@@ -463,7 +463,7 @@ protected:
         return ok && !client.result.failed;
     }
 
-    cutefish::test::TemporaryDirectory m_runtimeDir;
+    nord::test::TemporaryDirectory m_runtimeDir;
     std::optional<std::string> m_previousRuntime;
     scene::Scene m_scene;
     FakeDmaBufDevice m_device;

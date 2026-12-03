@@ -14,7 +14,7 @@
 #include "render/renderer.h"
 #include "base/region.h"
 
-namespace cutefish::testsupport {
+namespace nord::testsupport {
 
 class FakeTexture : public render::Texture
 {

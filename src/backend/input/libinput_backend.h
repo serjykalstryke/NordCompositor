@@ -23,11 +23,11 @@ struct libinput_event;
 struct libinput_device;
 struct udev;
 
-namespace cutefish::input {
+namespace nord::input {
 class InputManager;
 }
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 class Session;
 class TouchpadContacts;

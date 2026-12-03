@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace cutefish::input {
+namespace nord::input {
 
 namespace {
 

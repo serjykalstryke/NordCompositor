@@ -9,7 +9,7 @@
 #include <cstdlib>
 #include <numbers>
 
-namespace cutefish::scene::motion {
+namespace nord::scene::motion {
 
 namespace {
 

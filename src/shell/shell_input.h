@@ -15,17 +15,17 @@
 #include "base/timer.h"
 #include "ui/event.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Surface;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 class Keyboard;
 class Pointer;
 class Touch;
 } // namespace cutefish::input
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Shell;
 class ShellWindow;
@@ -44,7 +44,7 @@ public:
     ShellWindow *pointerWindow() const { return m_pointerWindow; }
     ShellWindow *keyboardWindow() const { return m_keyboardWindow; }
 
-    uint32_t modifiers() const;
+    uint32_t modifiers(bool physical = false) const;
 
     void cursorShapeChanged(ShellWindow *window);
     void windowDestroying(ShellWindow *window);

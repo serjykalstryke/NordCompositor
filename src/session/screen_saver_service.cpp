@@ -8,7 +8,7 @@
 #include "base/logging.h"
 #include <algorithm>
 
-namespace cutefish::session {
+namespace nord::session {
 
 namespace {
 

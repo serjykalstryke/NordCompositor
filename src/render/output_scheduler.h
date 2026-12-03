@@ -13,7 +13,7 @@
 #include <functional>
 #include <optional>
 
-namespace cutefish::render {
+namespace nord::render {
 
 class OutputScheduler
 {

@@ -7,11 +7,11 @@
 
 #include <memory>
 
-namespace cutefish::base {
+namespace nord::base {
 class EventLoop;
 } // namespace cutefish::base
 
-namespace cutefish::core {
+namespace nord::core {
 
 // Made before anything that uses it and destroyed after. A second one stands in
 // for the first while it exists.

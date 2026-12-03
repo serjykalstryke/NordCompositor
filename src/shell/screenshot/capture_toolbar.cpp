@@ -29,12 +29,12 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-using cutefish::i18n::tr;
-using cutefish::i18n::trc;
-using cutefish::i18n::trn;
-using cutefish::i18n::trNoop;
+using nord::i18n::tr;
+using nord::i18n::trc;
+using nord::i18n::trn;
+using nord::i18n::trNoop;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr double kRadius = 18;
 static constexpr double kButtonWidth = 40;

@@ -22,7 +22,7 @@
 #include "shell/common/pending_calls.h"
 #include "shell/common/sender_filter.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Every menu group is subscribed as soon as it is linked, so the whole tree
 // stays current; untrusted sizes are capped.

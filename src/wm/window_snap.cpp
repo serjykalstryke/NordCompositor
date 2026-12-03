@@ -4,7 +4,7 @@
 
 #include "wm/window_snap.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 namespace {
 

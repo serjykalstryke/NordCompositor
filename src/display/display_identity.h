@@ -8,7 +8,7 @@
 #include <set>
 #include <vector>
 
-namespace cutefish::display {
+namespace nord::display {
 
 class DisplayIdentity
 {

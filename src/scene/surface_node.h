@@ -19,7 +19,7 @@
 #include "base/transform.h"
 #include "ui/path.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 // Unlike TextureNode it owns its texture.
 class SurfaceNode : public Node

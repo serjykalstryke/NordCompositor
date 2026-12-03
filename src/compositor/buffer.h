@@ -19,7 +19,7 @@
 #include "render/sync_fence.h"
 #include "render/texture.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 class ShmPool;
 

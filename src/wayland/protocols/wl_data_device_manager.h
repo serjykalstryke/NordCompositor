@@ -10,11 +10,11 @@
 #include <memory>
 #include <wayland-server-core.h>
 
-namespace cutefish::clipboard {
+namespace nord::clipboard {
 class DataSource;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 struct WaylandSeat;
 constexpr uint32_t kWlDataDeviceManagerVersion = 3;

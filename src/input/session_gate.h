@@ -10,15 +10,15 @@
 #ifndef CUTEFISH_INPUT_SESSION_GATE_H_
 #define CUTEFISH_INPUT_SESSION_GATE_H_
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Surface;
 }
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 
 class EventSink;
 

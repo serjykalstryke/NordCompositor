@@ -14,7 +14,7 @@
 #include "wayland/server_util.h"
 #include "xwayland-keyboard-grab-unstable-v1-server-protocol.h"
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 namespace {
 
 // The protocol has no events: the grab stays inert rather than failing when

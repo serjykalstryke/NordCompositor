@@ -10,7 +10,7 @@
 #include "ui/painter.h"
 #include "ui/theme.h"
 
-namespace cutefish::shell::panel {
+namespace nord::shell::panel {
 
 static ui::Color rgba(double red, double green, double blue, double alpha)
 {

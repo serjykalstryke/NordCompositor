@@ -12,7 +12,7 @@
 
 #include "render/renderer.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 // Premultiplied RGBA8888, which is what the renderer's texture path blends.
 class Image

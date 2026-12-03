@@ -15,12 +15,12 @@
 #include "ui/geometry.h"
 #include "ui/image.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Bitmap;
 class Painter;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Wallpaper;
 

@@ -14,7 +14,7 @@
 #include "clipboard/selection.h"
 #include "clipboard/stored_source.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static const char kPngType[] = "image/png";
 

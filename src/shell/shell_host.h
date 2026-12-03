@@ -11,11 +11,11 @@
 
 #include "ui/embedded_host.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 class InputMethodRelay;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Shell;
 class ShellDrag;

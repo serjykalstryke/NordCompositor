@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "shell/shell.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Dock;
 class Launchpad;

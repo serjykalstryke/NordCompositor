@@ -14,19 +14,19 @@
 #include "session/secure_container.h"
 #include "session/session_state.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Surface;
 }
 
-namespace cutefish::display {
+namespace nord::display {
 struct AppliedConfiguration;
 }
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 }
 
-namespace cutefish::session {
+namespace nord::session {
 
 class SecureContainer;
 

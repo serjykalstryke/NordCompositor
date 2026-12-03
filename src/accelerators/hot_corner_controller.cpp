@@ -14,7 +14,7 @@
 #include "input/seat.h"
 #include "input/xkb_tracker.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 namespace {
 
 bool onAnyOutput(const std::vector<base::Rect> &outputs, const base::Point &point)

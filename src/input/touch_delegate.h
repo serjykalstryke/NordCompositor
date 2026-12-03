@@ -14,11 +14,11 @@
 #include "input/types.h"
 #include "base/geometry.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Surface;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 
 class Touch;
 

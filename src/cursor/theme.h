@@ -12,7 +12,7 @@
 #include "input/cursor_shape.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::cursor {
+namespace nord::cursor {
 
 struct Frame {
     // Argb32Premultiplied.

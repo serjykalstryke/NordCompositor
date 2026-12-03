@@ -11,7 +11,7 @@
 #include "base/region.h"
 struct gbm_surface;
 
-namespace cutefish::render {
+namespace nord::render {
 
 class EglSwapState
 {

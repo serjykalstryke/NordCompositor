@@ -17,7 +17,7 @@
 #include "base/timer.h"
 #include "compositor/menu_model.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class AppMenuRegistrar;
 class TaskManager;

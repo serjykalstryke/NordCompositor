@@ -19,7 +19,7 @@
 #include "shell_test_util.h"
 #include "temporary_directory.h"
 
-using namespace cutefish;
+using namespace nord;
 using shell::ClipboardEntry;
 using shell::ClipboardPayload;
 using shell::ClipboardStore;

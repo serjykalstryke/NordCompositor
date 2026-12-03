@@ -8,7 +8,7 @@
 #include "shell/common/file_thread.h"
 #include "shell/common/task_manager.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace dbus = base::dbus;
 

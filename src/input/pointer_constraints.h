@@ -18,7 +18,7 @@
 #include "base/region.h"
 #include "base/signal.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 class PointerConstraintDelegate;
 class Seat;

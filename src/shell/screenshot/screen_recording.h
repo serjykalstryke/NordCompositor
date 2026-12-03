@@ -15,11 +15,11 @@
 #include "base/signal.h"
 #include "base/timer.h"
 
-namespace cutefish::base {
+namespace nord::base {
 class Process;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // "started" on its output once the first frame is in; "stop" or the end of its
 // input ends it.

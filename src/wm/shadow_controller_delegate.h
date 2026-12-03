@@ -11,7 +11,7 @@
 
 #include "wm/shadow_types.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 

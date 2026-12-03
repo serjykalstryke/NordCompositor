@@ -10,7 +10,7 @@
 #include "display/display_types.h"
 #include "session/secure_container.h"
 
-namespace cutefish::session {
+namespace nord::session {
 
 const char *toString(SessionState state)
 {

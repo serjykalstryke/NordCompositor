@@ -41,24 +41,24 @@ int createSignalFd()
 
 int main(int argc, char *argv[])
 {
-    cutefish::core::applyMallocPolicy();
+    nord::core::applyMallocPolicy();
     signal(SIGPIPE, SIG_IGN);
     // Set now, not only once the embedded toolkit sets it for the lock screen.
-    cutefish::base::Locale::setProcessLocale();
-    cutefish::i18n::setDomain("cutefish-compositor");
-    const cutefish::ScopedFd signalFdOwner(createSignalFd());
+    nord::base::Locale::setProcessLocale();
+    nord::i18n::setDomain("cutefish-compositor");
+    const nord::ScopedFd signalFdOwner(createSignalFd());
     const int signalFd = signalFdOwner.get();
     // Outlives the shell, whose objects may watch, time or post on it.
-    const cutefish::core::MainLoop mainLoop;
+    const nord::core::MainLoop mainLoop;
 
-    const auto options = cutefish::core::CompositorOptions::parse(argc, argv);
+    const auto options = nord::core::CompositorOptions::parse(argc, argv);
     if (!options)
         return 1;
     if (!options->logRules.empty())
-        cutefish::core::setLoggingRules(options->logRules);
-    cutefish::scene::motion::setDurationScale(options->animationDurationScale);
+        nord::core::setLoggingRules(options->logRules);
+    nord::scene::motion::setDurationScale(options->animationDurationScale);
 
-    auto shell = std::make_unique<cutefish::core::CompositorShell>(*options);
+    auto shell = std::make_unique<nord::core::CompositorShell>(*options);
     if (!shell->init())
         return 1;
 

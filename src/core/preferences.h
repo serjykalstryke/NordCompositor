@@ -8,7 +8,7 @@
 #include <string>
 #include <string_view>
 
-namespace cutefish {
+namespace nord {
 
 std::string preferencesDirectory();
 

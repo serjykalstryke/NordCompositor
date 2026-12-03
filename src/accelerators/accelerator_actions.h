@@ -15,7 +15,7 @@
 #include <string>
 #include <string_view>
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 // Persisted and exposed over D-Bus by name, never by value, so the order here
 // is free to change.

@@ -6,7 +6,7 @@
 
 #include "base/logging.h"
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 
 namespace {
 

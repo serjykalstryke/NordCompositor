@@ -12,7 +12,7 @@
 #include "cutefish/networkmanager/variants.h"
 #include "shell/secrets/secret_store.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 using base::dbus::ObjectPath;
 using base::dbus::Variant;

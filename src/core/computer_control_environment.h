@@ -9,7 +9,7 @@
 
 #include "computer_control/controller.h"
 
-namespace cutefish {
+namespace nord {
 
 namespace computer_control {
 class PermissionConsent;

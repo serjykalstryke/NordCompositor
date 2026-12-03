@@ -14,7 +14,7 @@
 #include "wm/window_modality_controller.h"
 #include "wm/window_state.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 Activation::Activation(WindowManager *manager)
     : m_manager(manager)

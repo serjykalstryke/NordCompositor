@@ -21,9 +21,9 @@
 #include "ui/window.h"
 #include "toolkit/compositor_colors.h"
 
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Twice the icon, whatever the scale.
 static constexpr int kThumbnailPixels = ClipboardPickerView::kIconSize * 2;

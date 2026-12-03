@@ -13,7 +13,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_modality_controller.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 namespace {
 

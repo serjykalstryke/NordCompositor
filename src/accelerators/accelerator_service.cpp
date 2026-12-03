@@ -17,7 +17,7 @@
 #include "input/dbus_export.h"
 #include "input/xkb_tracker.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 namespace {
 

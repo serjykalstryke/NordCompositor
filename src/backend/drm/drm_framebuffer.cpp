@@ -19,7 +19,7 @@
 #include "backend/drm/drm_multi_device_planner.h"
 #include "core/logging.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 namespace {
 

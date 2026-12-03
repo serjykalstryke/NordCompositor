@@ -17,7 +17,7 @@
 #include "base/geometry.h"
 #include "compositor/output_scale.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 class DisplayId
 {
@@ -272,9 +272,9 @@ struct ConfigurationResult {
 } // namespace cutefish::display
 
 template<>
-struct std::hash<cutefish::display::DisplayId>
+struct std::hash<nord::display::DisplayId>
 {
-    size_t operator()(const cutefish::display::DisplayId &id) const noexcept
+    size_t operator()(const nord::display::DisplayId &id) const noexcept
     {
         return std::hash<std::string>()(id.value());
     }

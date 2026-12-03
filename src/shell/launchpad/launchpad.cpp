@@ -10,7 +10,7 @@
 #include "shell/common/task_manager.h"
 #include "shell/dock/dock.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static const base::LogCategory cfLaunchpad("cutefish.shell.launchpad");
 

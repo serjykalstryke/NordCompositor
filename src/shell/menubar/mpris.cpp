@@ -8,7 +8,7 @@
 
 #include "base/strings.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace dbus = base::dbus;
 

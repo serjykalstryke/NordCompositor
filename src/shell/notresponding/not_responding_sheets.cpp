@@ -24,10 +24,10 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using nord::i18n::format;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr double kIconSize = 48;
 static constexpr double kRowSpacing = 14;

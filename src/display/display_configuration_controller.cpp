@@ -13,7 +13,7 @@
 #include "base/uuid.h"
 #include "core/main_loop.h"
 
-namespace cutefish::display {
+namespace nord::display {
 namespace {
 
 const DisplaySnapshot *snapshotForId(const HardwareSnapshot &hardware, const DisplayId &id)

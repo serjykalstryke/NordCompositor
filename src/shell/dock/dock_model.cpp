@@ -18,9 +18,9 @@
 #include "shell/common/task_windows.h"
 #include "shell/common/text_match.h"
 
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace pinned_applications {
 

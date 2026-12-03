@@ -16,7 +16,7 @@
 #include "core/main_loop.h"
 #include "loop_test_util.h"
 
-namespace cutefish::test {
+namespace nord::test {
 
 class DBusTestClient
 {

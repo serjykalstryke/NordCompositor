@@ -17,11 +17,11 @@
 #include "wm/window_frame.h"
 #include "wm/window_observer.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 class Window;
 }
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 class DecorationNode;
 

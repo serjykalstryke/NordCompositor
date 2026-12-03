@@ -8,7 +8,7 @@
 
 #include "wm/placement.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 namespace {
 

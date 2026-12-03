@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 struct DockMetrics {
     static constexpr int kBaseIconSize = 54;

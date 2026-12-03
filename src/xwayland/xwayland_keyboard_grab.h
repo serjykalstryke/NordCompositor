@@ -6,15 +6,15 @@
 
 #include <wayland-server-core.h>
 
-namespace cutefish::input {
+namespace nord::input {
 class Seat;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 class PrivilegedClients;
 }
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 
 // For Xwayland alone: an X11 client that grabs the keyboard inhibits the compositor's shortcuts while
 // its window has focus.

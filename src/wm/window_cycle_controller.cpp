@@ -25,7 +25,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 WindowCycleController::WindowCycleController(WindowManager *manager, MruWindowTracker *mruTracker)
     : m_manager(manager)

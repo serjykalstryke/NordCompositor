@@ -9,7 +9,7 @@
 
 #include "render/rounded_shape.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 namespace {
 

@@ -9,7 +9,7 @@
 #include <string>
 #include <string_view>
 
-namespace cutefish::render {
+namespace nord::render {
 
 class GlProgram
 {

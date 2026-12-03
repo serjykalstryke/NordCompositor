@@ -12,7 +12,7 @@
 
 #include "core/logging.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 AcceleratorManager::AcceleratorManager() = default;
 

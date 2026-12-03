@@ -27,9 +27,9 @@
 #include "ui/text_field.h"
 #include "ui/window.h"
 
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
-namespace cutefish::auth {
+namespace nord::auth {
 
 namespace {
 
@@ -1279,7 +1279,11 @@ protected:
     {
         const ui::SizeF label = m_label->sizeHint();
         const double width = std::max(geometry().width, std::min(std::ceil(label.width), m_availableWidth));
-        m_label->setGeometry({centeredStart(geometry().width, width), centeredStart(geometry().height, label.height),
+        const auto ink = m_label->inkBoundingRect();
+        const double inkCentre =
+                m_label->baselineOffset() + ink.y + ink.height / 2;
+        const double y = geometry().height / 2 - inkCentre;
+        m_label->setGeometry({centeredStart(geometry().width, width), y,
                               width, label.height});
     }
 

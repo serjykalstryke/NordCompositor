@@ -11,7 +11,7 @@
 #include "compositor/surface.h"
 #include "wm/window.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 bool WmShadowControllerDelegate::shouldShowShadowForWindow(const Window *window)
 {

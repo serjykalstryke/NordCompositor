@@ -7,7 +7,7 @@
 #include "render/egl_context.h"
 #include "render/sync_fence.h"
 
-namespace cutefish::render {
+namespace nord::render {
 class EglFence
 {
 public:

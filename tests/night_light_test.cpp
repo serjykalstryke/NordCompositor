@@ -8,7 +8,7 @@
 
 #include "display/night_light.h"
 
-using namespace cutefish;
+using namespace nord;
 using namespace std::chrono_literals;
 
 namespace {

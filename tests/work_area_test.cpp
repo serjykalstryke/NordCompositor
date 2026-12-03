@@ -8,8 +8,8 @@
 #include "wm/stacking.h"
 #include "wm/work_area.h"
 
-using namespace cutefish;
-using namespace cutefish::wm;
+using namespace nord;
+using namespace nord::wm;
 
 namespace {
 

@@ -15,7 +15,7 @@
 #include "base/timer.h"
 #include "shell/notification/notification.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class NotificationBanners;
 class NotificationCard;

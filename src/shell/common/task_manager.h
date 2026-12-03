@@ -16,7 +16,7 @@
 #include "shell/common/applications.h"
 #include "shell/common/process_info.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class TaskWindows;
 

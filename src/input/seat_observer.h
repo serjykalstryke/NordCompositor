@@ -8,11 +8,11 @@
 #ifndef CUTEFISH_INPUT_SEAT_OBSERVER_H_
 #define CUTEFISH_INPUT_SEAT_OBSERVER_H_
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Surface;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 
 class SeatObserver
 {

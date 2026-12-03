@@ -20,7 +20,7 @@
 #include <string_view>
 #include <sys/stat.h>
 
-namespace cutefish::session {
+namespace nord::session {
 
 namespace {
 

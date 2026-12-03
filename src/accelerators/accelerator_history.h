@@ -12,7 +12,7 @@
 
 #include "accelerators/accelerator.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 class AcceleratorHistory
 {

@@ -21,10 +21,10 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-using cutefish::i18n::tr;
-using cutefish::i18n::trNoop;
+using nord::i18n::tr;
+using nord::i18n::trNoop;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 using namespace status_panel;
 

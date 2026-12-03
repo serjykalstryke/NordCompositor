@@ -11,7 +11,7 @@
 
 #include <algorithm>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 std::vector<std::string> DrmPlane::requiredProperties()
 {

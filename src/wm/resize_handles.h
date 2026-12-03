@@ -9,11 +9,11 @@
 #include "render/rounded_shape.h"
 #include "wm/types.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 struct WindowVisualStyle;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 

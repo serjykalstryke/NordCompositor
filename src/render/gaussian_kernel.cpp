@@ -8,7 +8,7 @@
 #include <cmath>
 #include "base/geometry.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 void setGaussianKernel(const GlProgram &program, float sigma, float stepX, float stepY, int reach)
 {

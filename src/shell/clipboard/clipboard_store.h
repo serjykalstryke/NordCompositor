@@ -16,7 +16,7 @@
 #include "base/signal.h"
 #include "base/thread_pool.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // What one copy held: each kept type with its bytes, in the order kept.
 using ClipboardPayload = std::vector<std::pair<std::string, std::string>>;

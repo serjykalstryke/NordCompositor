@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 bool ExclusiveZones::set(const void* token, ScreenEdge edge, int thickness,
                          const std::string& outputName, bool yieldsToMaximized)

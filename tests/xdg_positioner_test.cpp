@@ -11,10 +11,10 @@
 #include "base/geometry.h"
 #include "wayland/protocols/xdg_positioner.h"
 
-using cutefish::base::Point;
-using cutefish::base::Rect;
-using cutefish::base::Size;
-using cutefish::wayland::WaylandPositioner;
+using nord::base::Point;
+using nord::base::Rect;
+using nord::base::Size;
+using nord::wayland::WaylandPositioner;
 
 namespace {
 

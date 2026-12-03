@@ -15,11 +15,11 @@
 #include "shell/shell.h"
 #include "shell/menubar/menu_bar_panels.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Window;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ControlCenterPager;
 class ControlCenterView;

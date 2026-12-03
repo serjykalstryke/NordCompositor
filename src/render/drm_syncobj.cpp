@@ -11,7 +11,7 @@
 
 #include "core/logging.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 namespace {
 

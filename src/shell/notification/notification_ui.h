@@ -11,7 +11,7 @@
 #include "shell/shell.h"
 #include "shell/menubar/menu_bar_panels.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class NotificationCentre;
 class NotificationPopups;

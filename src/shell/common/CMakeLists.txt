@@ -30,5 +30,5 @@ add_library(cutefish-shell-common STATIC
     wm_task_windows.cpp
     wm_task_windows.h
 )
-target_link_libraries(cutefish-shell-common PUBLIC cutefish-core cutefish-wm Cutefish::ToolkitBase
-    Cutefish::Toolkit PkgConfig::TitleText)
+target_link_libraries(cutefish-shell-common PUBLIC cutefish-core cutefish-wm Nord::ToolkitBase
+    Nord::Toolkit PkgConfig::TitleText)

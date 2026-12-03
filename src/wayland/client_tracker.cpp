@@ -7,7 +7,7 @@
 
 #include "client_tracker.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 ClientTracker::ClientTracker(wl_display* display)
     : m_display(display)

@@ -34,7 +34,7 @@
 #include "wayland/protocols/wl_subcompositor.h"
 #include "wayland/server.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 

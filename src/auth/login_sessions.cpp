@@ -20,7 +20,7 @@
 #include "base/settings.h"
 #include "base/strings.h"
 
-namespace cutefish::auth {
+namespace nord::auth {
 
 namespace {
 

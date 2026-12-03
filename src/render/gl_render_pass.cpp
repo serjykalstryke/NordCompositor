@@ -16,7 +16,7 @@
 #include <cassert>
 #include "base/geometry.h"
 
-namespace cutefish::render {
+namespace nord::render {
 namespace {
 
 // Every draw sets its own program, textures, blend and attributes, so only the

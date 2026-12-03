@@ -28,19 +28,19 @@
 #include "render/presentation.h"
 #include "ui/path.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 class DrmSyncobj;
 class Renderer;
 } // namespace cutefish::render
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 class Node;
 class SurfaceNode;
 } // namespace cutefish::scene
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 class Compositor;
 class SubSurface;

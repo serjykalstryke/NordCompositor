@@ -21,7 +21,7 @@
 #include "input/seat_observer.h"
 #include "input/touch.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 Seat::Seat(compositor::Compositor *compositor)
     : m_drag(this)

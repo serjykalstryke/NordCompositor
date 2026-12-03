@@ -17,7 +17,7 @@
 
 struct gbm_device;
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 struct AtomicProperty {
     uint32_t objectId = 0;

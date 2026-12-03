@@ -10,7 +10,7 @@
 #include "shell/shell_window.h"
 #include "toolkit/toolkit_host.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 WindowRenderer::WindowRenderer(compositor::Compositor *compositor)
     : m_compositor(compositor)

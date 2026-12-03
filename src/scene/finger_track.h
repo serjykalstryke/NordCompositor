@@ -8,7 +8,7 @@
 #include <deque>
 #include <optional>
 
-namespace cutefish::scene::motion {
+namespace nord::scene::motion {
 
 // Positions are in the caller's unit; velocities are that unit per second.
 class FingerTrack

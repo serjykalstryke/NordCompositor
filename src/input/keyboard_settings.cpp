@@ -12,7 +12,7 @@
 #include "input/dbus_export.h"
 #include "input/types.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 static constexpr auto service = "org.cutefish.Keyboard1";
 static constexpr auto path = "/org/cutefish/Keyboard1";

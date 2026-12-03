@@ -22,7 +22,7 @@
 #include "wm/window_state.h"
 #include "wm/wm_event.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 namespace {
 

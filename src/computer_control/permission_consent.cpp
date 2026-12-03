@@ -10,7 +10,7 @@
 #include <climits>
 #include <utility>
 
-namespace cutefish::computer_control {
+namespace nord::computer_control {
 
 namespace {
 

@@ -8,7 +8,7 @@
 #include <chrono>
 #include <optional>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 // Holds the clock from the second of two compositor frames within kStreakGap
 // until kLinger after the last, never while inactive; client frames do not

@@ -15,7 +15,7 @@
 #include "base/geometry.h"
 #include "input/types.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 class Seat;
 class TouchDelegate;

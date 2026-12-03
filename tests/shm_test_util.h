@@ -13,7 +13,7 @@
 
 #include "compositor/shm_pool.h"
 
-namespace cutefish::testsupport {
+namespace nord::testsupport {
 
 // A memfd of `size` bytes, owned by the caller.
 inline int makeMemfd(size_t size)

@@ -9,7 +9,7 @@
 #include <unordered_map>
 #include "base/region.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 uint64_t Node::s_mutations = 0;
 

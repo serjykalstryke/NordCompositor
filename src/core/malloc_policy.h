@@ -7,7 +7,7 @@
 
 #include <malloc.h>
 
-namespace cutefish::core {
+namespace nord::core {
 
 // Before any thread starts. Keeps glibc from raising its mmap threshold to the
 // largest block freed and from giving each thread an arena that keeps its frees.

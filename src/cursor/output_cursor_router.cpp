@@ -10,7 +10,7 @@
 
 #include <algorithm>
 
-namespace cutefish::cursor {
+namespace nord::cursor {
 
 static bool contains(const base::Rect &bounds, const base::PointF &position)
 {

@@ -21,7 +21,7 @@
 #include "ui/text_field.h"
 #include "ui/window.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static const ui::Color kWhite {255, 255, 255, 255};
 static constexpr double kNameScale = 2.0;
@@ -379,7 +379,7 @@ double LaunchpadFolderView::nameHeight() const
 
 double LaunchpadFolderView::titleHeight() const
 {
-    return m_name->baseline() + nameGap();
+    return nameHeight() + nameGap();
 }
 
 ui::RectF LaunchpadFolderView::panelRect() const

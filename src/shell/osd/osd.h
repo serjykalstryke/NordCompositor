@@ -12,11 +12,11 @@
 #include "base/timer.h"
 #include "shell/shell.h"
 
-namespace cutefish::base::dbus {
+namespace nord::base::dbus {
 class Object;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class LevelTrack;
 class ShellWindow;

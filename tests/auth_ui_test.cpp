@@ -46,7 +46,7 @@
 #include "ui/label.h"
 #include "ui/text_field.h"
 #include "ui/view.h"
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 

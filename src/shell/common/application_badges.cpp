@@ -9,7 +9,7 @@
 #include <optional>
 #include <string_view>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace dbus = base::dbus;
 

@@ -12,7 +12,7 @@
 #include "input/types.h"
 #include "base/geometry.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 class Pointer;
 

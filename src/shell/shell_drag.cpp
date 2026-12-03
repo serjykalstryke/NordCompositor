@@ -23,7 +23,7 @@
 #include "shell/shell_window.h"
 #include "ui/embedded_window.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace {
 
@@ -183,7 +183,6 @@ public:
 
     const std::vector<std::string> &mimeTypes() const override { return offer->formats(); }
     uint32_t sourceActions() const override { return offer->sourceActions(); }
-    uint32_t action() const override { return offer->action(); }
 
     void read(const std::string &mimeType, std::function<void(std::string data)> done) override
     {
@@ -236,6 +235,10 @@ ShellDrag::ShellDrag(Shell *shell)
     m_subscriptions.push_back(drag->moved.connect(
             [this](input::Timestamp, const base::PointF &location) { motion(location); }));
     m_subscriptions.push_back(drag->left.connect([this] { leave(); }));
+    m_subscriptions.push_back(drag->released.connect([this] {
+        if (m_offer)
+            motion(m_lastLocation);
+    }));
     m_subscriptions.push_back(
             drag->dropped.connect([this](input::DragOffer *offer) { dropped(offer); }));
     m_subscriptions.push_back(drag->ended.connect([this] {
@@ -339,17 +342,19 @@ void ShellDrag::enter(compositor::Surface *surface, const base::PointF &location
     // A drag without data stays inside the client that started it.
     if (!window || !window->window() || !drag->hasSource())
         return;
+    m_lastLocation = location;
     m_offer = std::make_shared<Offer>(window, drag->createOffer(false));
     apply(window->window()->dragEnter({location.x(), location.y()}, m_offer.get(),
-                                      m_shell->input()->modifiers()));
+                                      m_shell->input()->modifiers(true)));
 }
 
 void ShellDrag::motion(const base::PointF &location)
 {
+    m_lastLocation = location;
     if (!m_offer || !m_offer->window || !m_offer->window->window())
         return;
     apply(m_offer->window->window()->dragMotion({location.x(), location.y()},
-                                               m_shell->input()->modifiers()));
+                                               m_shell->input()->modifiers(true)));
 }
 
 void ShellDrag::leave()
@@ -394,8 +399,8 @@ void ShellDrag::apply(uint32_t answer)
     if (!offer)
         return;
     const uint32_t allowed = offer->sourceActions();
-    const uint32_t preferred = lowestAction(ui::preferredDropAction(answer) & allowed);
-    const uint32_t accepted = (ui::acceptedDropActions(answer) & allowed) | preferred;
+    const uint32_t preferred = lowestAction(answer & allowed & (ui::CopyAction | ui::MoveAction | ui::AskAction));
+    const uint32_t accepted = preferred;
     offer->setActions(accepted, preferred);
     offer->accept(accepted && !offer->formats().empty() ? offer->formats().front().c_str() : nullptr);
 }

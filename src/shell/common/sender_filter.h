@@ -9,7 +9,7 @@
 
 #include "base/dbus.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // sd-bus cannot match a well-known sender name, so rules with the same path and
 // interface hear each other's signals.

@@ -12,7 +12,7 @@
 
 #include <cstdint>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 constexpr uint32_t kLinuxDrmSyncobjVersion = 1;
 

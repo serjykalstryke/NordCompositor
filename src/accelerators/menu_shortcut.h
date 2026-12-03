@@ -9,7 +9,7 @@
 
 #include "input/types.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 class AcceleratorConfiguration;
 

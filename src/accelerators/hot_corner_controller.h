@@ -11,11 +11,11 @@
 #include "accelerators/hot_corner_settings.h"
 #include "base/geometry.h"
 
-namespace cutefish::input {
+namespace nord::input {
 class Seat;
 } // namespace cutefish::input
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 // Only the outer corners of the whole layout count. A corner fires once per visit.
 class HotCornerController

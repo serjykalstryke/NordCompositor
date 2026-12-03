@@ -11,7 +11,7 @@
 
 #include "base/dbus.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Pending replies are dropped with the owner, so none reaches a destroyed
 // object.

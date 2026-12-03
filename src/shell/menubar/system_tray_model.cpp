@@ -11,7 +11,7 @@
 #include "shell/menubar/status_notifier_watcher.h"
 #include "ui/icon.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 bool themeIconExists(const std::string &name, const std::string &themePath)
 {

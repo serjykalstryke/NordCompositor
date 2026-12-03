@@ -74,7 +74,7 @@
 #include "xwayland/xwm.h"
 #include "xwayland/xwayland_shell.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 
@@ -1515,7 +1515,7 @@ TEST_F(XwaylandTest, NetWmSyncRequestHoldsResizesForTheClientCounter)
 TEST_F(XwaylandTest, X11CursorImagesShowAtTheCompositorCursorSize)
 {
     std::string theme = "Adwaita";
-    const double cursorScale = cutefish::xwayland::x11CursorSize(24, 1.75, theme) / 24.0;
+    const double cursorScale = nord::xwayland::x11CursorSize(24, 1.75, theme) / 24.0;
     if (cursorScale == 1.75)
         GTEST_SKIP() << "no Adwaita cursor size that differs from the scale";
     xwayland->setScale(1.75);
@@ -3108,7 +3108,7 @@ TEST_F(XwaylandTest, X11DragDropsOnAWaylandSurface)
     EXPECT_NE(std::find(offered.begin(), offered.end(), "text/plain"), offered.end());
     EXPECT_NE(std::find(offered.begin(), offered.end(), "text/plain;charset=utf-8"),
               offered.end());
-    EXPECT_EQ(native.dragEnterPosition, cutefish::base::PointF(50, 50));
+    EXPECT_EQ(native.dragEnterPosition, nord::base::PointF(50, 50));
     EXPECT_EQ(x.last("XdndStatus")->data.data32[1] & 1, 0u);
 
     wl_data_offer_accept(native.dragOffer, native.dragSerial, "text/plain");

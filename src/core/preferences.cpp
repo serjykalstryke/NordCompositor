@@ -6,7 +6,7 @@
 
 #include "base/paths.h"
 
-namespace cutefish {
+namespace nord {
 
 namespace {
 

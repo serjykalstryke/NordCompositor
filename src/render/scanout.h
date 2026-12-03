@@ -16,7 +16,7 @@
 #include "render/dmabuf.h"
 #include "render/sync_fence.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 // Importing for scanout must not disturb the renderer's EGLImage import or the
 // plane fds either import holds.

@@ -12,7 +12,7 @@
 #include "base/settings.h"
 #include "shell/common/file_thread.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr std::chrono::milliseconds kIconSizeSaveDelay(300);
 

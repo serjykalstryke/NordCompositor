@@ -10,7 +10,7 @@
 
 #include <linux/input-event-codes.h>
 
-namespace cutefish::input {
+namespace nord::input {
 
 ButtonFlags buttonFlagFromEvdev(uint32_t code)
 {

@@ -12,7 +12,7 @@
 
 
 
-namespace cutefish::display {
+namespace nord::display {
 
 namespace {
 

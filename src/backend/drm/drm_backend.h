@@ -15,11 +15,11 @@
 
 struct gbm_device;
 
-namespace cutefish::render {
+namespace nord::render {
 class EglRenderer;
 }
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 class AmdgpuBoost;
 class DrmDevice;

@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "display/display_types.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 class NativeDisplayDelegate
 {

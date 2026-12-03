@@ -12,7 +12,7 @@
 #include <memory>
 #include <vector>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 // libinput does not hand out a touchpad's contacts, so the kernel's multitouch
 // slots are queried on the fd libinput has open.

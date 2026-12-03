@@ -11,7 +11,7 @@
 #include "base/transform.h"
 #include "ui/path.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 enum class WindowVisualMode {
     ServerFrame,

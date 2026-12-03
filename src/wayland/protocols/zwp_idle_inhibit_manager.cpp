@@ -13,7 +13,7 @@
 #include "wayland/server_util.h"
 #include <idle-inhibit-unstable-v1-server-protocol.h>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 class IdleInhibitor : public compositor::SurfaceObserver
 {

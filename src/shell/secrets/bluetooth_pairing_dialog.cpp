@@ -9,11 +9,11 @@
 #include "ui/label.h"
 #include "ui/text_field.h"
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trn;
+using nord::i18n::format;
+using nord::i18n::tr;
+using nord::i18n::trn;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr int kDemiBold = 600;
 static constexpr int kNormal = 400;

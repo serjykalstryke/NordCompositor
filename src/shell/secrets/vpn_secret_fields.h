@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 struct VpnSecretField {
     std::string key;

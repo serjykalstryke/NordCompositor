@@ -10,7 +10,7 @@
 #include "base/geometry.h"
 #include "base/signal.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ShellWindow;
 

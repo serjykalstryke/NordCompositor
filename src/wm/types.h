@@ -9,7 +9,7 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 enum class WindowType {
     Normal,

@@ -14,7 +14,7 @@
 #include "base/dbus.h"
 #include "base/signal.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class StatusNotifierWatcher
 {

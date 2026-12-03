@@ -10,7 +10,7 @@
 #include "base/timer.h"
 #include "shell/common/pending_calls.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class PowerActions
 {

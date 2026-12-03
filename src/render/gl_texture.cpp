@@ -14,7 +14,7 @@
 #include "render/egl_context.h"
 #include "base/region.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 namespace {
 // Repack scratch space kept between uploads without shrinking.

@@ -16,7 +16,7 @@
 #include "base/transform.h"
 #include "ui/geometry_conversions.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 bool BackdropFilter::initialize(const char *fragmentOverride)
 {

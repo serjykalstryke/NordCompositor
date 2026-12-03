@@ -15,7 +15,7 @@
 #include "input/seat.h"
 #include "input/types.h"
 
-namespace cutefish::cursor {
+namespace nord::cursor {
 
 class Cursor::ImageNode final : public scene::Node
 {

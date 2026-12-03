@@ -19,7 +19,7 @@
 
 struct wl_display;
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class SerialTracker
 {

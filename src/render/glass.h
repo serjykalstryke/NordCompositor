@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace cutefish::render {
+namespace nord::render {
 
 // Lengths are logical pixels and angles degrees; the defaults are the shell
 // panel material.

@@ -12,7 +12,7 @@
 #include "wayland/serial_tracker.h"
 #include "wayland/server_util.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 WaylandTouchDelegate::WaylandTouchDelegate(wl_resource *touchResource,
                                            SerialTracker *serialTracker,

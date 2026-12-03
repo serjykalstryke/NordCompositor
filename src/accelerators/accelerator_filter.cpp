@@ -22,7 +22,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 namespace {
 

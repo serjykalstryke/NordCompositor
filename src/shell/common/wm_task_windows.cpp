@@ -13,7 +13,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 WmTaskWindows::WmTaskWindows(wm::WindowManager &manager)
     : m_manager(manager)

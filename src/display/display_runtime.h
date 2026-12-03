@@ -21,7 +21,7 @@
 struct wl_display;
 struct wl_global;
 
-namespace cutefish {
+namespace nord {
 namespace backend {
 class DrmBackend;
 class DrmOutput;

@@ -13,12 +13,12 @@
 #include "base/timer.h"
 #include "shell/clipboard/clipboard_store.h"
 
-namespace cutefish::clipboard {
+namespace nord::clipboard {
 class DataSource;
 class SelectionController;
 } // namespace cutefish::clipboard
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // A newer selection cancels a read in progress, so a program that writes the
 // clipboard twice in a row leaves one copy.

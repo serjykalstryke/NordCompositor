@@ -9,7 +9,7 @@
 #include "core/preferences.h"
 #include "input/dbus_export.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 static constexpr auto service = "org.cutefish.Touchscreen1";
 static constexpr auto path = "/org/cutefish/Touchscreen1";

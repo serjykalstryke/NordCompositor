@@ -11,9 +11,9 @@
 #include "base/settings.h"
 #include "input_test_util.h"
 
-using cutefish::base::EventLoop;
-using cutefish::base::Settings;
-using cutefish::input::TouchpadSettings;
+using nord::base::EventLoop;
+using nord::base::Settings;
+using nord::input::TouchpadSettings;
 using input_test::RemoteObject;
 using input_test::TemporaryDirectory;
 

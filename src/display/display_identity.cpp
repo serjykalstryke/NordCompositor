@@ -9,7 +9,7 @@
 
 #include "base/uuid.h"
 
-namespace cutefish::display {
+namespace nord::display {
 namespace {
 std::string baseKey(const DisplaySnapshot &display)
 {

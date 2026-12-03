@@ -16,7 +16,7 @@
 
 #include "base/process.h"
 
-namespace cutefish::test {
+namespace nord::test {
 
 // This process's environment without `removed` and with `added`, as NAME=value entries.
 inline std::vector<std::string> environmentWith(const std::vector<std::string_view> &removed,

@@ -15,7 +15,7 @@
 #include "wayland/protocols/dbus_address.h"
 #include "wayland/server_util.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 
 constexpr uint32_t kAppMenuVersion = 2;

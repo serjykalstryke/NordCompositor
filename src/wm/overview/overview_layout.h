@@ -9,7 +9,7 @@
 
 #include <vector>
 
-namespace cutefish::wm::overview {
+namespace nord::wm::overview {
 
 // `gap` is in logical pixels; rectangles land on whole pixels at `deviceScale`.
 // The same windows in the same order always give the same arrangement.

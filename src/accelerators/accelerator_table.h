@@ -19,7 +19,7 @@
 #include "accelerators/accelerator.h"
 #include "accelerators/accelerator_actions.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 struct AcceleratorData {
     bool triggerOnPress;

@@ -7,7 +7,7 @@
 #include "input/cursor_shape.h"
 #include "wm/types.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 inline input::CursorShape resizeCursor(ResizeEdge edge)
 {

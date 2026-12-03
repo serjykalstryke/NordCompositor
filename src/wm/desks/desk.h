@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class DesksController;
 class Window;

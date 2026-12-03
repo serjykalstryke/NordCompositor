@@ -20,7 +20,7 @@
 #include "shell/common/pending_calls.h"
 #include "shell/common/sender_filter.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Untrusted sizes are capped; an entry keeps the type, toggle-type and
 // children-display it first arrived with.

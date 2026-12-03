@@ -8,7 +8,7 @@
 #include "display/display_configurator.h"
 
 
-namespace cutefish::display {
+namespace nord::display {
 
 DisplayConfigurator::DisplayConfigurator(NativeDisplayDelegate *delegate)
     : m_delegate(delegate)

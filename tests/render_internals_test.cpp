@@ -24,8 +24,8 @@
 #include "base/strings.h"
 #include "ui/geometry_conversions.h"
 
-using namespace cutefish;
-using namespace cutefish::render;
+using namespace nord;
+using namespace nord::render;
 
 namespace {
 
@@ -811,7 +811,7 @@ TEST(EglNativeFence, AcquirePreservesDescriptorsAndReleaseRequiresAFrame)
     const char *path = std::getenv("CUTEFISH_TEST_DRM_DEVICE");
     if (!path || !*path)
         GTEST_SKIP() << "Set CUTEFISH_TEST_DRM_DEVICE to test native EGL fences";
-    cutefish::ScopedFd fd(open(path, O_RDWR | O_CLOEXEC));
+    nord::ScopedFd fd(open(path, O_RDWR | O_CLOEXEC));
     ASSERT_TRUE(fd.isValid());
     std::unique_ptr<gbm_device, decltype(&gbm_device_destroy)> device(gbm_create_device(fd.get()),
                                                                       gbm_device_destroy);

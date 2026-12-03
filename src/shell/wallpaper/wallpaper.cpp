@@ -23,7 +23,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static const char kDefaultWallpaper[] = "/usr/share/backgrounds/cutefishos/default.jpg";
 static const char kDefaultBackgroundColor[] = "#2B8ADA";

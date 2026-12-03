@@ -11,9 +11,9 @@
 #include "base/settings.h"
 #include "input_test_util.h"
 
-using cutefish::base::EventLoop;
-using cutefish::base::Settings;
-using cutefish::input::MouseSettings;
+using nord::base::EventLoop;
+using nord::base::Settings;
+using nord::input::MouseSettings;
 using input_test::RemoteObject;
 using input_test::TemporaryDirectory;
 
@@ -167,7 +167,7 @@ TEST(MouseSettings, SendsTheChangeSignalsSettingsListensTo)
     RemoteObject proxy(loop, "org.cutefish.Mouse1", "/org/cutefish/Mouse1", "org.cutefish.Mouse1");
     ASSERT_TRUE(proxy.isValid());
     std::vector<std::string> received;
-    cutefish::base::dbus::MatchRule rule;
+    nord::base::dbus::MatchRule rule;
     rule.path = "/org/cutefish/Mouse1";
     rule.interface = "org.cutefish.Mouse1";
     auto match = proxy.connection()->subscribe(rule, [&received](const auto &message) {

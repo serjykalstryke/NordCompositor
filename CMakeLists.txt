@@ -30,7 +30,7 @@ if(BUILD_TESTING)
 endif()
 
 find_package(PkgConfig REQUIRED)
-find_package(CutefishToolkit REQUIRED)
+find_package(NordToolkit REQUIRED)
 pkg_check_modules(TitleText REQUIRED IMPORTED_TARGET harfbuzz freetype2 fontconfig icu-uc icu-i18n)
 pkg_check_modules(WaylandServer REQUIRED IMPORTED_TARGET wayland-server>=1.23)
 pkg_check_modules(Libseat REQUIRED IMPORTED_TARGET libseat)
@@ -197,7 +197,7 @@ add_library(cutefish-core STATIC
     src/core/process_environment.h
 )
 target_include_directories(cutefish-core PUBLIC src)
-target_link_libraries(cutefish-core PUBLIC Cutefish::ToolkitBase)
+target_link_libraries(cutefish-core PUBLIC Nord::ToolkitBase)
 set_target_properties(cutefish-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(cutefish-display STATIC
@@ -234,7 +234,7 @@ add_library(cutefish-display STATIC
     src/display/recommended_scale.h
 )
 target_include_directories(cutefish-display PUBLIC src)
-target_link_libraries(cutefish-display PUBLIC cutefish-core Cutefish::ToolkitBase)
+target_link_libraries(cutefish-display PUBLIC cutefish-core Nord::ToolkitBase)
 set_target_properties(cutefish-display PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(cutefish-display-ipc STATIC
@@ -322,7 +322,7 @@ add_library(cutefish-scene STATIC
     src/render/texture.h
 )
 target_include_directories(cutefish-scene PUBLIC src)
-target_link_libraries(cutefish-scene PUBLIC cutefish-core cutefish-sync Cutefish::ToolkitBase Cutefish::Toolkit)
+target_link_libraries(cutefish-scene PUBLIC cutefish-core cutefish-sync Nord::ToolkitBase Nord::Toolkit)
 set_target_properties(cutefish-scene PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(cutefish-compositor-core STATIC
@@ -359,12 +359,12 @@ add_library(cutefish-compositor-core STATIC
 )
 target_include_directories(cutefish-compositor-core PUBLIC src)
 target_link_libraries(cutefish-compositor-core PUBLIC cutefish-wayland cutefish-scene cutefish-protocols
-    Cutefish::Toolkit)
+    Nord::Toolkit)
 set_target_properties(cutefish-compositor-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(cutefish-input-dbus STATIC src/input/dbus_export.cpp src/input/dbus_export.h)
 target_include_directories(cutefish-input-dbus PUBLIC src)
-target_link_libraries(cutefish-input-dbus PUBLIC cutefish-core Cutefish::ToolkitBase)
+target_link_libraries(cutefish-input-dbus PUBLIC cutefish-core Nord::ToolkitBase)
 
 add_library(cutefish-mouse-settings STATIC
     src/input/mouse_settings.cpp
@@ -435,7 +435,7 @@ add_library(cutefish-input STATIC
     src/input/input_manager.h
 )
 target_include_directories(cutefish-input PUBLIC src)
-target_link_libraries(cutefish-input PUBLIC cutefish-display cutefish-compositor-core Cutefish::ToolkitBase
+target_link_libraries(cutefish-input PUBLIC cutefish-display cutefish-compositor-core Nord::ToolkitBase
     PkgConfig::Xkbcommon)
 set_target_properties(cutefish-input PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
@@ -526,7 +526,7 @@ add_library(cutefish-wm STATIC
 )
 target_include_directories(cutefish-wm PUBLIC src)
 target_link_libraries(cutefish-wm PUBLIC cutefish-input cutefish-compositor-core cutefish-display
-    cutefish-core Cutefish::ToolkitBase)
+    cutefish-core Nord::ToolkitBase)
 set_target_properties(cutefish-wm PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(cutefish-decoration STATIC
@@ -552,7 +552,7 @@ add_library(cutefish-decoration STATIC
     src/decoration/theme_preferences.h
 )
 target_include_directories(cutefish-decoration PUBLIC src)
-target_link_libraries(cutefish-decoration PUBLIC cutefish-wm cutefish-scene Cutefish::Toolkit
+target_link_libraries(cutefish-decoration PUBLIC cutefish-wm cutefish-scene Nord::Toolkit
     PRIVATE PkgConfig::TitleText)
 set_target_properties(cutefish-decoration PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
@@ -616,7 +616,7 @@ add_library(cutefish-session STATIC
     src/session/window_debug_service.h
 )
 target_include_directories(cutefish-session PUBLIC src)
-target_link_libraries(cutefish-session PUBLIC cutefish-compositor-core cutefish-wm Cutefish::Toolkit)
+target_link_libraries(cutefish-session PUBLIC cutefish-compositor-core cutefish-wm Nord::Toolkit)
 set_target_properties(cutefish-session PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(cutefish-computer-control STATIC
@@ -628,7 +628,7 @@ add_library(cutefish-computer-control STATIC
     src/computer_control/remembered_apps.h
 )
 target_include_directories(cutefish-computer-control PUBLIC src)
-target_link_libraries(cutefish-computer-control PUBLIC cutefish-input cutefish-input-dbus Cutefish::ToolkitBase)
+target_link_libraries(cutefish-computer-control PUBLIC cutefish-input cutefish-input-dbus Nord::ToolkitBase)
 set_target_properties(cutefish-computer-control PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(cutefish-accelerators STATIC
@@ -851,7 +851,7 @@ add_library(cutefish-toolkit-host STATIC
     src/toolkit/toolkit_host.cpp src/toolkit/toolkit_host.h
     src/toolkit/compositor_colors.cpp src/toolkit/compositor_colors.h)
 target_include_directories(cutefish-toolkit-host PUBLIC src)
-target_link_libraries(cutefish-toolkit-host PUBLIC Cutefish::Toolkit cutefish-render)
+target_link_libraries(cutefish-toolkit-host PUBLIC Nord::Toolkit cutefish-render)
 
 find_library(PAM_LIBRARY pam REQUIRED)
 add_executable(cutefish-auth-helper src/auth/auth_helper.cpp)
@@ -962,10 +962,10 @@ target_link_libraries(cutefish-compositor
 
 pkg_check_modules(WaylandCaptureClient REQUIRED IMPORTED_TARGET wayland-client)
 add_executable(cutefish-screenshot src/tools/screenshot.cpp)
-target_link_libraries(cutefish-screenshot PRIVATE PkgConfig::WaylandCaptureClient Cutefish::ToolkitBase)
+target_link_libraries(cutefish-screenshot PRIVATE PkgConfig::WaylandCaptureClient Nord::ToolkitBase)
 
 add_executable(cutefish-displayctl src/tools/displayctl.cpp)
-target_link_libraries(cutefish-displayctl PRIVATE cutefish-display-ipc Cutefish::ToolkitBase)
+target_link_libraries(cutefish-displayctl PRIVATE cutefish-display-ipc Nord::ToolkitBase)
 
 option(CUTEFISH_ENABLE_XWAYLAND "Build the native Xwayland frontend" ON)
 if(CUTEFISH_ENABLE_XWAYLAND)
@@ -987,7 +987,7 @@ if(CUTEFISH_ENABLE_XWAYLAND)
         ${xwayland-keyboard-grab-unstable-v1_SOURCES})
     target_include_directories(cutefish-xwayland PUBLIC src ${CUTEFISH_PROTOCOL_DIR})
     target_link_libraries(cutefish-xwayland PUBLIC cutefish-wayland-private-shell cutefish-cursor PkgConfig::Xcb
-        Threads::Threads Cutefish::ToolkitBase)
+        Threads::Threads Nord::ToolkitBase)
     target_link_libraries(cutefish-compositor PRIVATE cutefish-xwayland)
     target_compile_definitions(cutefish-compositor PRIVATE CUTEFISH_ENABLE_XWAYLAND)
     install(FILES ${WAYLAND_PROTOCOLS_DATADIR}/staging/xwayland-shell/xwayland-shell-v1.xml
@@ -1001,8 +1001,28 @@ install(FILES
     DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/cutefish-compositor)
 install(FILES LICENSE LICENSE.chromium LICENSE.sommelier DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/cutefish-compositor)
 install(FILES ${DISPLAY_CONFIG_XML} DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/interfaces)
-cutefish_add_translations(cutefish-compositor SOURCES src/shell src/auth src/wm/overview
-    DESKTOP_FILES data/cutefish-screenshot.desktop)
+# Register the translation check explicitly so it uses our test launcher.
+block(SCOPE_FOR VARIABLES)
+    set(BUILD_TESTING OFF)
+    nord_add_translations(cutefish-compositor SOURCES src/shell src/auth src/wm/overview
+        DESKTOP_FILES data/cutefish-screenshot.desktop)
+endblock()
+
+if(BUILD_TESTING AND CUTEFISH_MSGFMT)
+    file(GLOB nord_translation_files CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/po/*.po")
+    list(SORT nord_translation_files)
+    string(REPLACE ";" "|" nord_translation_list "${nord_translation_files}")
+    if(nord_translation_files)
+        add_test(NAME translations
+            COMMAND ${CMAKE_TEST_LAUNCHER}
+                ${CMAKE_COMMAND}
+                "-DPO_FILES=${nord_translation_list}"
+                "-DMSGFMT=${CUTEFISH_MSGFMT}"
+                -P "${NordToolkit_DIR}/NordTranslationsCheck.cmake")
+        set_tests_properties(translations PROPERTIES FIXTURES_REQUIRED isolation)
+    endif()
+endif()
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cutefish-screenshot.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
 target_link_libraries(cutefish-wayland-input PUBLIC cutefish-protocols)
@@ -1011,7 +1031,7 @@ add_library(cutefish-cursor STATIC src/cursor/theme.cpp src/cursor/cursor.cpp
     src/cursor/output_cursor_router.cpp src/cursor/output_cursor_router.h)
 target_include_directories(cutefish-cursor PUBLIC src)
 target_sources(cutefish-cursor PRIVATE src/cursor/preferences.cpp src/cursor/preferences.h)
-target_link_libraries(cutefish-cursor PUBLIC cutefish-input cutefish-display Cutefish::Toolkit)
+target_link_libraries(cutefish-cursor PUBLIC cutefish-input cutefish-display Nord::Toolkit)
 target_link_libraries(cutefish-compositor PRIVATE cutefish-cursor)
 
 include(src/shell/backends.cmake)
@@ -1044,3 +1064,9 @@ if(BUILD_TESTING)
         COMMAND nord-execution-clients-test
     )
 endif()
+
+# Resolve native Framework clients independently of the legacy runtime.
+set_target_properties(cutefish-compositor PROPERTIES
+    INSTALL_RPATH "/usr/lib/nord-desktop-native"
+    INSTALL_RPATH_USE_LINK_PATH FALSE
+)

@@ -15,7 +15,7 @@
 #include "base/dbus.h"
 #include "core/main_loop.h"
 
-namespace cutefish::test {
+namespace nord::test {
 
 class FakeLogind
 {

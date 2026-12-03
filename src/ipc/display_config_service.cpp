@@ -16,7 +16,7 @@
 #include "base/uuid.h"
 #include "display/recommended_scale.h"
 
-namespace cutefish::display::ipc {
+namespace nord::display::ipc {
 
 namespace dbus = base::dbus;
 

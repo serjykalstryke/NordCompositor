@@ -13,7 +13,7 @@
 #include "base/weak_ptr.h"
 #include "wm/desks/desks_controller.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Desk;
 

@@ -10,12 +10,12 @@
 
 #include "shell/secrets/secret_dialog.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Label;
 class TextField;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class PairingAgent
 {

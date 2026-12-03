@@ -20,7 +20,7 @@
 #include "base/timer.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // One decode per path and device size is shared by every user, the last few stay
 // in memory, and results go to a disk cache for the next session.

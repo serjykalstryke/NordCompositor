@@ -18,7 +18,7 @@
 
 #include "decoration/raster.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 // Owned by the decoration theme on the compositor thread.
 class TextRenderer

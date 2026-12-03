@@ -9,7 +9,7 @@
 #include "base/geometry.h"
 
 
-namespace cutefish::render {
+namespace nord::render {
 
 // decoration::ThemePreferences keeps it in step with the Appearance setting.
 bool continuousCorners();

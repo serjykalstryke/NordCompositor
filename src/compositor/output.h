@@ -12,7 +12,7 @@
 #include "compositor/output_scale.h"
 #include "render/presentation.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 // Metrics for the selected native mode; UI scale never changes pixelSize.
 struct Output {

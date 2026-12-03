@@ -22,11 +22,11 @@
 #include "input/cursor_shape.h"
 #include "input/types.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 class SurfaceNode;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 
 class Seat;
 

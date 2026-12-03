@@ -17,10 +17,10 @@
 #include "compositor/shm_pool.h"
 #include "shm_test_util.h"
 
-using namespace cutefish;
-using namespace cutefish::compositor;
-using cutefish::testsupport::makeMemfd;
-using cutefish::testsupport::makePool;
+using namespace nord;
+using namespace nord::compositor;
+using nord::testsupport::makeMemfd;
+using nord::testsupport::makePool;
 
 namespace {
 

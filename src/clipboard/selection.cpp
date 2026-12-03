@@ -11,7 +11,7 @@
 #include <unistd.h>
 #include <utility>
 
-namespace cutefish::clipboard {
+namespace nord::clipboard {
 
 bool DataSource::offer(const std::string &mime)
 {

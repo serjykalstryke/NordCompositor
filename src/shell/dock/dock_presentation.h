@@ -12,7 +12,7 @@
 
 #include "ui/frame_client.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class DockPresentation : public ui::FrameClient
 {

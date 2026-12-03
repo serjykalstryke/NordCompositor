@@ -8,7 +8,7 @@
 #include "base/logging.h"
 #include <linux/input-event-codes.h>
 
-namespace cutefish::session {
+namespace nord::session {
 
 namespace {
 

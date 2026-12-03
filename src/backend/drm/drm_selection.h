@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 struct ConnectorInfo {
     uint32_t id = 0;

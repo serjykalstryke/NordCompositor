@@ -42,7 +42,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 namespace {
 
 const base::LogCategory &logs()

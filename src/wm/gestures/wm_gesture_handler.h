@@ -12,7 +12,7 @@
 
 #include "input/gesture_filter.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class DesksController;
 class OverviewController;

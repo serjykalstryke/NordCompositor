@@ -8,7 +8,7 @@
 #include <cmath>
 #include <map>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace {
 

@@ -4,7 +4,7 @@
 
 #pragma once
 
-namespace cutefish::render {
+namespace nord::render {
 
 // Applied to the encoded values the display is sent, after composition.
 struct ColorTransform {

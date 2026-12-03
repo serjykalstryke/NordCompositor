@@ -21,7 +21,7 @@
 #include "accelerators/accelerator_history.h"
 #include "base/signal.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 class AcceleratorConfiguration;
 

@@ -12,7 +12,7 @@
 
 #include "base/strings.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static std::u32string folded(std::string_view text)
 {

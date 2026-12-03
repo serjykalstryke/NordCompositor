@@ -20,7 +20,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 DemoController::DemoController(WindowManager* manager, input::InputManager* input)
     : m_manager(manager)

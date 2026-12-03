@@ -14,7 +14,7 @@
 #include "shell/notification/notification_server.h"
 #include "shell/notification/notification_settings.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ApplicationLauncher;
 class Applications;

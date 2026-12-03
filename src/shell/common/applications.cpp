@@ -10,10 +10,15 @@
 #include "base/locale.h"
 #include "ui/icon.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 RegistryApplications::RegistryApplications()
-    : m_registry(base::ApplicationRegistry::instance())
+    : RegistryApplications(base::ApplicationRegistry::instance())
+{
+}
+
+RegistryApplications::RegistryApplications(base::ApplicationRegistry &registry)
+    : m_registry(registry)
 {
     update();
     m_changed = m_registry.changed.connect([this] {

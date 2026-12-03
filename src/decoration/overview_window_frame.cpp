@@ -15,7 +15,7 @@
 #include "scene/window_animation.h"
 #include "scene/window_visual_node.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 scene::OverviewWindowFrame overviewWindowFrame(const Theme *theme)
 {

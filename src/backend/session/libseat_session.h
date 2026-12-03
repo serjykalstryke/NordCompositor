@@ -14,7 +14,7 @@
 
 struct libseat;
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 class LibseatSession : public Session
 {

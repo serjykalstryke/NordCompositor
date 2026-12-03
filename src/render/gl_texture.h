@@ -11,7 +11,7 @@
 #include <vector>
 #include "base/region.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 // Made and destroyed on the main thread, the one context's.
 struct GlTextureUsage {

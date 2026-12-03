@@ -20,7 +20,7 @@
 #include "wm/window_manager.h"
 #include "toolkit/compositor_colors.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static ui::Color bannerSurface()
 {

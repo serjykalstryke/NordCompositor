@@ -10,7 +10,7 @@
 
 #include <vector>
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 class WindowManager;

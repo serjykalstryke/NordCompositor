@@ -11,7 +11,7 @@
 #include <cstdlib>
 #include <deque>
 
-namespace cutefish::display {
+namespace nord::display {
 
 namespace {
 

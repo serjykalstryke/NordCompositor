@@ -15,7 +15,7 @@
 #include "scene/motion.h"
 #include "base/geometry.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 static double slideDuration()
 {

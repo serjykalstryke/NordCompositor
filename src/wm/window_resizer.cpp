@@ -10,7 +10,7 @@
 #include "wm/placement.h"
 #include "wm/window.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 namespace {
 

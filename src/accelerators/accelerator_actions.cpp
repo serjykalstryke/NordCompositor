@@ -10,7 +10,7 @@
 #include <array>
 #include <utility>
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 namespace {
 

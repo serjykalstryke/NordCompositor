@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace cutefish::render {
+namespace nord::render {
 
 namespace {
 std::optional<Color> s_opaqueBackdrop;

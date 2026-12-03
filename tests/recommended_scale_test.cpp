@@ -6,8 +6,8 @@
 
 #include "display/recommended_scale.h"
 
-using namespace cutefish::display;
-namespace base = cutefish::base;
+using namespace nord::display;
+namespace base = nord::base;
 
 namespace {
 

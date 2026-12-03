@@ -15,7 +15,7 @@
 #include "backend/drm/drm_plane.h"
 #include "backend/drm/plane_assignment.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 namespace {
 

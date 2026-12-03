@@ -20,7 +20,7 @@
 #include "base/region.h"
 #include "base/transform.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 EglRenderer::EglRenderer(std::shared_ptr<EglContext> context, gbm_device *device)
     : m_context(std::move(context))

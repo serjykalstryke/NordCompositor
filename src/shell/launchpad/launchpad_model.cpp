@@ -21,7 +21,7 @@
 #include "shell/common/file_thread.h"
 #include "shell/common/text_match.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static void updateItem(LaunchpadItem *item, const base::DesktopEntry &entry)
 {

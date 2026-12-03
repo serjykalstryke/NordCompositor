@@ -11,7 +11,7 @@
 
 #include "wm/shadow_controller_delegate.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class WmShadowControllerDelegate : public ShadowControllerDelegate
 {

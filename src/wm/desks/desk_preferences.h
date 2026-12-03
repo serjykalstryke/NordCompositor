@@ -14,7 +14,7 @@
 
 #include "wm/desks/desks_controller.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class DeskPreferences : public DesksObserver
 {

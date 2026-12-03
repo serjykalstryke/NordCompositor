@@ -47,7 +47,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 
@@ -146,6 +146,10 @@ protected:
         services.settingsPath = directory.filePath("shell.conf");
         services.recorder = recorder;
         capture = shell->addComponent(std::make_unique<shell::ScreenCapture>(shell.get(), std::move(services)));
+        ASSERT_TRUE(directory.write(
+            "sounds/freedesktop/stereo/screen-capture.wav",
+            "mock shutter sound"));
+        capture->notifier().soundDataDirectory = directory.path();
         capture->notifier().playSound = [this](const std::string &) { ++shutters; };
         ASSERT_TRUE(test::runUntil([this] { return capture->settings().isReady(); }));
     }
@@ -223,7 +227,7 @@ protected:
 
 } // namespace
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ScreenCaptureTestAccess
 {

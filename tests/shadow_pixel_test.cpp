@@ -35,8 +35,8 @@
 
 #include "egl_test_util.h"
 
-using namespace cutefish;
-using namespace cutefish::decoration;
+using namespace nord;
+using namespace nord::decoration;
 
 namespace {
 

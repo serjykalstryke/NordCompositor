@@ -13,7 +13,7 @@
 #include "compositor/surface.h"
 #include "wayland/server_util.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 

@@ -9,7 +9,7 @@
 
 #include <cstdint>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 constexpr uint32_t kXdgExporterV2Version = 1;
 constexpr uint32_t kXdgImporterV2Version = 1;

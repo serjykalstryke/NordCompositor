@@ -16,15 +16,15 @@
 #include "base/signal.h"
 #include "base/timer.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Menu;
 }
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class MenuModel;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ApplicationMenu;
 class AppMenuRegistrar;

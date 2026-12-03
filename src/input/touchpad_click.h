@@ -8,7 +8,7 @@
 #include "base/geometry.h"
 #include "input/types.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 // A finger on a touchpad, in millimetres from the pad's top-left corner.
 struct TouchpadContact {

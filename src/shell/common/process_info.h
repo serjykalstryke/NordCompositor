@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <string>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 struct ProcessCommand {
     std::string program;

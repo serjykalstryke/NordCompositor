@@ -9,7 +9,7 @@
 #include "shell/common/file_thread.h"
 #include "shell/common/service_owner.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 Battery::Battery(std::shared_ptr<upower::BatteryStatus> status, std::string path)
     : m_status(std::move(status))

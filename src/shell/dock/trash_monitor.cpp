@@ -21,7 +21,7 @@
 #include "base/paths.h"
 #include "base/strings.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace fs = std::filesystem;
 

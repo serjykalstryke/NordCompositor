@@ -9,7 +9,7 @@
 #include <chrono>
 #include <utility>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace dbus = base::dbus;
 

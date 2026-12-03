@@ -31,7 +31,7 @@
 #include "cutefish/upower/battery_status.h"
 #include "ui/bitmap.h"
 
-using namespace cutefish;
+using namespace nord;
 namespace dbus = base::dbus;
 using test::FakeGtkActions;
 using test::FakeGtkMenus;

@@ -16,7 +16,7 @@
 #include "scene/wallpaper_node.h"
 #include "scene/window_animation.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 namespace {
 

@@ -22,7 +22,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 DesksController::DesksController(WindowManager *manager)
     : m_manager(manager)

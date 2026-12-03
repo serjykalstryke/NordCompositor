@@ -4,7 +4,7 @@
 
 #include "wm/types.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 const char* toString(WindowStateType type)
 {

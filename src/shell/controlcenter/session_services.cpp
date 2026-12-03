@@ -29,7 +29,7 @@
 #include "shell/menubar/menu_bar.h"
 #include "shell/menubar/wireless_status.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace dbus = base::dbus;
 namespace nm = networkmanager;

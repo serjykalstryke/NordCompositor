@@ -15,7 +15,7 @@
 #include "core/preferences.h"
 #include "wm/desks/desk.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 namespace {
 

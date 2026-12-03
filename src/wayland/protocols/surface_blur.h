@@ -7,11 +7,11 @@
 
 #include <wayland-server-core.h>
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Path;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 wl_global* createSurfaceBlurGlobal(wl_display* display);
 

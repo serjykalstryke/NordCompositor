@@ -17,11 +17,11 @@
 #include "base/timer.h"
 #include "shell/common/list_model.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Bitmap;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class DockModel;
 class DockSettings;

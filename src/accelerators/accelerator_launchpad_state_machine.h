@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <functional>
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 // Releasing Meta may open the launchpad only when nothing else was pressed or
 // clicked while it was down.

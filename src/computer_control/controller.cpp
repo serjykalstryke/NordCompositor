@@ -17,7 +17,7 @@
 #include "input/input_manager.h"
 #include "input/seat.h"
 
-namespace cutefish::computer_control {
+namespace nord::computer_control {
 
 namespace {
 

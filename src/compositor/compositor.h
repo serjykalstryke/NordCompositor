@@ -20,19 +20,19 @@
 
 #include "compositor/output_scale.h"
 
-namespace cutefish::render {
+namespace nord::render {
 class DmaBufDevice;
 class PresentationSubmission;
 class Renderer;
 struct DmaBufAttributes;
 } // namespace cutefish::render
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 class SurfaceNode;
 } // namespace cutefish::scene
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 class Buffer;
 class ShmPool;

@@ -19,7 +19,7 @@
 #include "scene/node.h"
 #include "scene/surface_node.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 namespace {
 

@@ -13,7 +13,7 @@
 #include "base/signal.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 struct MenuItem {
     enum class Toggle {

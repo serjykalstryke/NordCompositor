@@ -14,7 +14,7 @@
 #include "compositor/buffer.h"
 #include "render/dmabuf.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 // Samples the client's storage directly, so wl_buffer.release waits until the
 // buffer is off every surface.

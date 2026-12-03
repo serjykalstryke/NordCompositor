@@ -11,7 +11,7 @@
 #include "base/thread_pool.h"
 #include "base/timer.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Missing keys are written with their defaults; the defaults stand until
 // isReady().

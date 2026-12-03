@@ -15,7 +15,7 @@
 
 #include "input/types.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 class XkbTracker;
 

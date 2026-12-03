@@ -12,17 +12,17 @@
 #include "ui/bitmap.h"
 #include "ui/embedded_gpu.h"
 
-namespace cutefish::render {
+namespace nord::render {
 class Renderer;
 class Texture;
 } // namespace cutefish::render
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Application;
 class EmbeddedWindow;
 } // namespace cutefish::ui
 
-namespace cutefish::toolkit {
+namespace nord::toolkit {
 
 // One per process, created on first use and kept for the process's life.
 ui::Application &application();

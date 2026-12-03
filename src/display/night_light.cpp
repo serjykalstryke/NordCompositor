@@ -12,7 +12,7 @@
 
 #include "core/main_loop.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 namespace {
 

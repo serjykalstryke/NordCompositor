@@ -46,7 +46,7 @@
 #include "wm/window_visual_controller.h"
 #include "wm/wm_shadow_controller_delegate.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 
@@ -198,6 +198,23 @@ void acceptClient(const std::string &program, std::vector<std::string> arguments
             15000))
             << log;
     auto *window = manager.windows().front();
+    if (subsurface) {
+        ASSERT_TRUE(h.until([&] {
+            log = client.standardError();
+            h.compositor.updateTextures(*renderer);
+            h.compositor.frameSubmitted(++generation);
+            h.compositor.frameDrawn(wayland::nowInMilliseconds(), generation);
+            auto *surface = window->rootSurface();
+            for (const auto &[child, position] : surface->subSurfaceStack()) {
+                if (child != surface && child->hasContents()
+                    && child->contentSize()
+                        == base::Size(surface->contentSize().width() - 40,
+                                      surface->contentSize().height() - 40))
+                    return true;
+            }
+            return false;
+        }, 5000)) << log;
+    }
     const auto checkRoundedCorners = [&] {
         const auto visual = wm::WindowVisualController::evaluate(*window);
         const base::RectF body = visual.shape.bounds.translated(window->bounds().topLeft());

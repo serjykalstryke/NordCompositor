@@ -10,7 +10,7 @@
 
 #include "wm/quit_all.h"
 
-namespace cutefish::session {
+namespace nord::session {
 
 namespace {
 

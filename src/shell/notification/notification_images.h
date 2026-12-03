@@ -12,7 +12,7 @@
 #include "base/dbus_types.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Checked where the message arrives; the pixels are converted on a worker.
 struct ImageHint {

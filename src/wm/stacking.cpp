@@ -6,7 +6,7 @@
 
 #include "wm/window.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 StackingLayer layerFor(WindowRole role, PanelBehavior behavior)
 {

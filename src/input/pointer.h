@@ -19,7 +19,7 @@
 #include "input/pointer_gesture_delegate.h"
 #include "input/types.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 class PointerDelegate;
 class RelativePointerDelegate;

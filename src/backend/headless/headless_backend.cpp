@@ -9,7 +9,7 @@
 #include "core/main_loop.h"
 #include "wayland/server_util.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 HeadlessBackend::HeadlessBackend(compositor::Compositor *compositor, int outputCount)
     : m_compositor(compositor)

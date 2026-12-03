@@ -4,7 +4,7 @@
 
 #include "backend/drm/gpu_boost_policy.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 void GpuBoostPolicy::compositorFrame(Time now)
 {

@@ -15,11 +15,11 @@
 #include "clipboard/selection.h"
 #include "input/pointer_delegate.h"
 
-namespace cutefish::input {
+namespace nord::input {
 class Seat;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class SerialTracker;
 

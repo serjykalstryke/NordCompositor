@@ -9,7 +9,7 @@
 
 #include "compositor/surface_observer.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 class Seat;
 

@@ -14,9 +14,9 @@
 #include "ui/painter.h"
 #include "ui/path.h"
 
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static const ui::Color kWhite {255, 255, 255, 255};
 static constexpr double kPillScale = 0.985;

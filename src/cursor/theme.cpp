@@ -19,7 +19,7 @@
 #include "base/strings.h"
 #include "ui/bitmap_painter.h"
 
-namespace cutefish::cursor {
+namespace nord::cursor {
 
 std::string resourceName(input::CursorShape shape)
 {

@@ -12,7 +12,7 @@
 #include <xkbcommon/xkbcommon.h>
 
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 std::string Accelerator::shortcutText() const
 {

@@ -24,11 +24,11 @@
 #include "wm/types.h"
 #include "wm/window_observer.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Surface;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 class WindowManager;

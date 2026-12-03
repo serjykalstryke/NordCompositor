@@ -9,7 +9,7 @@
 
 #include <string>
 
-class FakeBackend : public cutefish::auth::AuthBackend
+class FakeBackend : public nord::auth::AuthBackend
 {
 
 public:
@@ -17,7 +17,7 @@ public:
 
     void start() override { ++startCount; }
 
-    void authenticate(const std::string &userName, cutefish::auth::Secret secret) override
+    void authenticate(const std::string &userName, nord::auth::Secret secret) override
     {
         lastUser = userName;
         lastSecret = std::string(secret.constData(), secret.size());
@@ -28,7 +28,7 @@ public:
 
     void accept() override { ++acceptCount; }
 
-    void setSession(const cutefish::auth::LoginSession &session) override { lastSession = session.id; }
+    void setSession(const nord::auth::LoginSession &session) override { lastSession = session.id; }
 
     bool fingerprintAvailable(const std::string &) const override { return hasReader; }
 

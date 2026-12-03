@@ -11,7 +11,7 @@
 #include "base/strings.h"
 #include "shell/common/file_thread.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static const char kGroup[] = "Screenshot/";
 

@@ -25,7 +25,7 @@
 #include "scene/surface_node.h"
 #include "wayland/server_util.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 
 struct Binding;

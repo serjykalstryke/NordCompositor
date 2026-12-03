@@ -12,7 +12,7 @@
 #include "shell/secrets/network_secret_agent.h"
 #include "ui/application.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace {
 

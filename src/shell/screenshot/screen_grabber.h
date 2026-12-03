@@ -13,20 +13,20 @@
 
 #include "ui/bitmap.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 class ForeignToplevelList;
 class ImageCaptureManager;
 } // namespace cutefish::wayland
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class CaptureSource;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 class Window;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ScreenGrabber
 {

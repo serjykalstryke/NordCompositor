@@ -12,7 +12,7 @@
 #include <string>
 #include "base/geometry.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 struct OutputRenderContext {
     std::string outputId;

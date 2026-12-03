@@ -12,7 +12,7 @@
 
 struct gbm_device;
 
-namespace cutefish::render {
+namespace nord::render {
 
 class EglRenderTarget;
 class EglDisplay;

@@ -13,11 +13,11 @@
 #include "auth/login_sessions.h"
 #include "base/signal.h"
 
-namespace cutefish::accounts {
+namespace nord::accounts {
 class UserAccount;
 }
 
-namespace cutefish::auth {
+namespace nord::auth {
 
 class AuthBackend;
 

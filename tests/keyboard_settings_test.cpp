@@ -10,10 +10,10 @@
 #include "base/settings.h"
 #include "input_test_util.h"
 
-using cutefish::base::EventLoop;
-using cutefish::base::Settings;
-using cutefish::input::KeyboardSettings;
-using cutefish::input::ShortcutConvention;
+using nord::base::EventLoop;
+using nord::base::Settings;
+using nord::input::KeyboardSettings;
+using nord::input::ShortcutConvention;
 using input_test::RemoteObject;
 using input_test::TemporaryDirectory;
 

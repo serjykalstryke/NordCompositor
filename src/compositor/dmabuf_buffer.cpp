@@ -14,7 +14,7 @@
 
 #include "core/logging.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 std::unique_ptr<DmaBufBuffer> DmaBufBuffer::create(render::DmaBufDevice* device,
                                                    render::DmaBufAttributes attributes)

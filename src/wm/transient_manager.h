@@ -8,7 +8,7 @@
 #ifndef CUTEFISH_WM_TRANSIENT_MANAGER_H_
 #define CUTEFISH_WM_TRANSIENT_MANAGER_H_
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 

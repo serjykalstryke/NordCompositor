@@ -20,7 +20,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 
 std::vector<wl_resource *> &managers()

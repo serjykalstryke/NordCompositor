@@ -14,11 +14,11 @@
 #include "base/settings.h"
 #include "base/signal.h"
 
-namespace cutefish::input {
+namespace nord::input {
 class DBusExport;
 }
 
-namespace cutefish::computer_control {
+namespace nord::computer_control {
 
 std::optional<int64_t> parentProcess(int64_t pid);
 

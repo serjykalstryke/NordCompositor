@@ -9,7 +9,7 @@
 
 #include "base/logging.h"
 
-namespace cutefish::core {
+namespace nord::core {
 
 using LogCategory = base::LogCategory;
 
@@ -18,14 +18,14 @@ void setLoggingRules(std::string_view rules);
 
 } // namespace cutefish::core
 
-extern const cutefish::core::LogCategory cfWayland;
-extern const cutefish::core::LogCategory cfSession;
-extern const cutefish::core::LogCategory cfDrm;
-extern const cutefish::core::LogCategory cfRender;
-extern const cutefish::core::LogCategory cfScene;
-extern const cutefish::core::LogCategory cfCompositor;
-extern const cutefish::core::LogCategory cfInput;
-extern const cutefish::core::LogCategory cfInputTransitions;
-extern const cutefish::core::LogCategory cfCursorTransitions;
+extern const nord::core::LogCategory cfWayland;
+extern const nord::core::LogCategory cfSession;
+extern const nord::core::LogCategory cfDrm;
+extern const nord::core::LogCategory cfRender;
+extern const nord::core::LogCategory cfScene;
+extern const nord::core::LogCategory cfCompositor;
+extern const nord::core::LogCategory cfInput;
+extern const nord::core::LogCategory cfInputTransitions;
+extern const nord::core::LogCategory cfCursorTransitions;
 
 #endif // CUTEFISH_CORE_LOGGING_H_

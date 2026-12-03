@@ -8,11 +8,11 @@
 #include "scene/window_visual_node.h"
 #include "wm/window_observer.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 struct WindowVisualStyle;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class WindowVisualController : public WindowObserver
 {

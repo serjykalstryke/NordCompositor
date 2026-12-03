@@ -16,7 +16,7 @@
 #include "base/dbus_types.h"
 #include "display/display_types.h"
 
-namespace cutefish::display::ipc {
+namespace nord::display::ipc {
 
 // (iiiiiiubbs)
 struct Mode {
@@ -142,7 +142,7 @@ std::vector<Placement> toWire(const std::vector<display::DisplayPlacement>& plac
 
 } // namespace cutefish::display::ipc
 
-namespace cutefish::base::dbus {
+namespace nord::base::dbus {
 
 // A struct whose tie() lists its members in the order of its D-Bus tuple.
 template<typename T>

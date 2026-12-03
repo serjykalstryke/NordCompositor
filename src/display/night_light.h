@@ -15,7 +15,7 @@
 #include "base/timer.h"
 #include "render/color_transform.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 // Strength 0 leaves the screen untouched; 1 is the warmest.
 class NightLight

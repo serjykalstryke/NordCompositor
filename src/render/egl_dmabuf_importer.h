@@ -10,7 +10,7 @@
 #include "base/geometry.h"
 struct gbm_device;
 
-namespace cutefish::render {
+namespace nord::render {
 class EglImageTexture : public GlTexture
 {
 public:

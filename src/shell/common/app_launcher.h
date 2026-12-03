@@ -12,11 +12,11 @@
 #include "base/dbus.h"
 #include "shell/common/pending_calls.h"
 
-namespace cutefish::base {
+namespace nord::base {
 struct DesktopEntry;
 } // namespace cutefish::base
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Starts applications through org.cutefish.AppRuntime, or directly when it does
 // not answer.

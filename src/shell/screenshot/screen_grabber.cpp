@@ -16,7 +16,7 @@
 #include "wayland/protocols/foreign_toplevel_list.h"
 #include "wayland/protocols/image_capture.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr int kAttempts = 3;
 static constexpr std::chrono::milliseconds kRetryDelay {50};

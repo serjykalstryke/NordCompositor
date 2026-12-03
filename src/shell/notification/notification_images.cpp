@@ -14,7 +14,7 @@
 #include "base/paths.h"
 #include "base/uuid.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace fs = std::filesystem;
 

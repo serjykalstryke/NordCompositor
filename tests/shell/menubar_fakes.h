@@ -15,7 +15,7 @@
 
 #include "base/dbus.h"
 
-namespace cutefish::test {
+namespace nord::test {
 
 namespace dbus = base::dbus;
 

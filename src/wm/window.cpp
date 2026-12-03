@@ -22,7 +22,7 @@
 #include "wm/window_visual_controller.h"
 #include "wm/wm_event.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 base::Rect Window::minimizedGeometry() const
 {

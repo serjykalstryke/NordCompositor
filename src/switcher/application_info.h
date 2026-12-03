@@ -14,7 +14,7 @@
 
 #include "base/lru_cache.h"
 
-namespace cutefish::switcher {
+namespace nord::switcher {
 
 inline const std::string kFallbackIcon = "application-x-desktop";
 

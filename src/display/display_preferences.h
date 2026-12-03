@@ -13,7 +13,7 @@
 
 #include "display/display_types.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 class DisplayPreferences
 {

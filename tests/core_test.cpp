@@ -18,7 +18,7 @@
 #include "core/preferences.h"
 #include "core/process_environment.h"
 
-namespace cutefish {
+namespace nord {
 namespace {
 
 std::optional<core::CompositorOptions> parse(std::vector<std::string> arguments)

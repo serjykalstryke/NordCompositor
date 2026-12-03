@@ -12,8 +12,8 @@
 #include "base/geometry.h"
 #include "wm/overview/overview_layout.h"
 
-using namespace cutefish;
-using namespace cutefish::wm::overview;
+using namespace nord;
+using namespace nord::wm::overview;
 
 namespace {
 

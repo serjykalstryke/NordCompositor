@@ -22,7 +22,7 @@
 #include "render/drm_syncobj.h"
 #include "wayland/server_util.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 

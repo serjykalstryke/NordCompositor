@@ -26,10 +26,10 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using nord::i18n::format;
+using nord::i18n::tr;
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 namespace {
 

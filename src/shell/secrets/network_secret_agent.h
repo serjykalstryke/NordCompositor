@@ -19,12 +19,12 @@
 #include "cutefish/networkmanager/types.h"
 #include "shell/secrets/vpn_secret_fields.h"
 
-namespace cutefish::networkmanager {
+namespace nord::networkmanager {
 class Client;
 class Handler;
 } // namespace cutefish::networkmanager
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class SecretStore;
 

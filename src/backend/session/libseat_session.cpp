@@ -23,7 +23,7 @@ extern "C" {
 #include "core/logging.h"
 #include "core/main_loop.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 namespace {
 

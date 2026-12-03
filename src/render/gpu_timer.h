@@ -9,7 +9,7 @@
 #include <optional>
 #include <vector>
 
-namespace cutefish::render {
+namespace nord::render {
 
 class EglContext;
 

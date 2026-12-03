@@ -13,15 +13,15 @@
 #include <cstdint>
 #include <memory>
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Compositor;
 }
 
-namespace cutefish::render {
+namespace nord::render {
 class DmaBufDevice;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class DmaBufFeedbackManager;
 

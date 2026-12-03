@@ -14,15 +14,15 @@
 #include "shell/menubar/menu_bar_app_menus.h"
 #include "ui/geometry.h"
 
-namespace cutefish::accounts {
+namespace nord::accounts {
 class UserAccount;
 }
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Menu;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class BarItem;
 class Shell;

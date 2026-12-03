@@ -11,7 +11,7 @@
 #include "ui/bitmap.h"
 #include "ui/path.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 ui::Color toUiColor(const Color &color);
 

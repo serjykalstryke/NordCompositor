@@ -6,7 +6,7 @@
 #include "core/logging.h"
 
 
-namespace cutefish::input {
+namespace nord::input {
 
 std::unique_ptr<DBusExport> DBusExport::create(std::string service, std::string path,
                                                std::string interface)

@@ -8,7 +8,7 @@
 #include "ui/event.h"
 #include "wayland/protocols/text_input.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ShellWindow;
 

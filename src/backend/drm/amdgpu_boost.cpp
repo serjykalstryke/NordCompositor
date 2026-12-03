@@ -7,7 +7,7 @@
 #include <amdgpu_drm.h>
 #include <xf86drm.h>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 namespace {
 

@@ -16,7 +16,7 @@
 
 #include "server.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 

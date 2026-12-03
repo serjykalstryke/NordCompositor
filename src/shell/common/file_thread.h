@@ -11,7 +11,7 @@
 #include "base/settings.h"
 #include "base/thread_pool.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Runs work in order, so a write never overtakes an earlier one to the same
 // file.

@@ -19,7 +19,7 @@
 #include "input/seat.h"
 #include "input/session_gate.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 namespace {
 

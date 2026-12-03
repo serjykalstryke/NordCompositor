@@ -19,7 +19,7 @@ struct pw_core;
 struct pw_loop;
 struct pw_registry;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class TaskManager;
 

@@ -15,7 +15,7 @@
 #include "base/timer.h"
 #include "base/weak_ptr.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 class WindowManager;

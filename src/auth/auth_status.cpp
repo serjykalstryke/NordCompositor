@@ -13,7 +13,7 @@
 #include "shell/menubar/status_icon.h"
 #include "shell/menubar/wireless_status.h"
 
-namespace cutefish::auth {
+namespace nord::auth {
 
 namespace {
 

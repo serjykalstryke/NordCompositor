@@ -10,7 +10,7 @@
 #include <gtest/gtest.h>
 #include <wayland-server-core.h>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 
 constexpr uint32_t kMaxEventsTracked = 1024;

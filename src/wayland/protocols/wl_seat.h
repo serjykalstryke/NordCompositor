@@ -14,15 +14,15 @@
 
 #include "input/seat_observer.h"
 
-namespace cutefish::input {
+namespace nord::input {
 class Seat;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 class Pointer;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 input::Pointer* pointerFromResource(wl_resource* resource);
 

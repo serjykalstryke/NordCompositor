@@ -24,7 +24,7 @@
 #include "ui/bitmap.h"
 #include "ui/embedded_window.h"
 
-using namespace cutefish;
+using namespace nord;
 
 TEST(TextMatchTest, FoldsCaseAsQtDoes)
 {
@@ -179,7 +179,7 @@ static std::vector<std::string> names(const shell::Applications &applications)
     return list;
 }
 
-TEST(RegistryApplicationsTest, ListsInstalledBundlesWhileNothingRunsThem)
+TEST(RegistryApplicationsTest, ListsBundlesWhenAHandlerBecomesAvailable)
 {
     const test::TemporaryDirectory directory;
     ASSERT_TRUE(directory.write("applications/files.desktop",
@@ -188,17 +188,15 @@ TEST(RegistryApplicationsTest, ListsInstalledBundlesWhileNothingRunsThem)
     ASSERT_TRUE(directory.write("Applications/Zebra.app/Contents/Info.plist", infoPlist("Zebra")));
 
     base::EventLoop &loop = *core::mainLoop();
-    base::ApplicationRegistry::setInstance(
-            loop, base::ApplicationRegistry::create(loop, {directory.filePath("applications")},
-                                                    {directory.filePath("Applications")}));
+    auto registry = base::ApplicationRegistry::create(
+            loop, {directory.filePath("applications")},
+            {directory.filePath("Applications")});
     {
-        shell::RegistryApplications applications;
+        shell::RegistryApplications applications(*registry);
         ASSERT_TRUE(test::runUntil(
-                [&] { return !applications.isLoading() && applications.applications().size() == 3; }));
-        EXPECT_EQ(names(applications), (std::vector<std::string>{"Editor", "Files", "Zebra"}));
-        const shell::DesktopEntryPtr editor = applications.byPath(directory.filePath("Applications/Editor.app"));
-        ASSERT_TRUE(editor);
-        EXPECT_TRUE(editor->exec.empty());
+                [&] { return !applications.isLoading() && applications.applications().size() == 1; }));
+        EXPECT_EQ(names(applications), (std::vector<std::string>{"Files"}));
+        EXPECT_FALSE(applications.byPath(directory.filePath("Applications/Editor.app")));
 
         // Once something runs them, they are listed once, with its command.
         ASSERT_TRUE(directory.write("applications/runner.desktop",
@@ -210,7 +208,7 @@ TEST(RegistryApplicationsTest, ListsInstalledBundlesWhileNothingRunsThem)
         }));
         EXPECT_EQ(names(applications), (std::vector<std::string>{"Editor", "Files", "Zebra"}));
     }
-    base::ApplicationRegistry::setInstance(loop, nullptr);
+    registry.reset();
 }
 
 TEST(ApplicationBadgesTest, NamesTheDesktopIdOfALauncherUri)
@@ -301,20 +299,21 @@ TEST(FileThemeIconTest, ReadsItsFileOnThePoolAndDrawsOnceItIsThere)
     ASSERT_TRUE(test::runUntil([&window] { return window.needsRender(); }));
     EXPECT_EQ(centreAlpha(window.render()), 255);
 
-    // A file whose reads hang, as on a stuck mount, never holds up a frame.
+    // Nonregular files are not valid icon resources.
     const std::string fifo = directory + "/Stuck.png";
     ASSERT_EQ(mkfifo(fifo.c_str(), 0600), 0);
     icon->setIconName(fifo);
     EXPECT_EQ(centreAlpha(window.render()), 0);
-    EXPECT_FALSE(shell::FileThemeIcon::isReady(fifo, 32, 1, {}));
-    // Lets the pool's read go: a writer opens once the read waits.
-    int writer = -1;
+    EXPECT_TRUE(shell::FileThemeIcon::isReady(fifo, 32, 1, {}));
+
+    // Rejecting the FIFO must not prevent loading another regular icon.
+    const std::string second = directory + "/Second.png";
+    ASSERT_TRUE(art.savePng(second));
+    icon->setIconName(second);
+    window.render();
     ASSERT_TRUE(test::runUntil([&] {
-        writer = open(fifo.c_str(), O_WRONLY | O_NONBLOCK);
-        return writer >= 0;
+        return shell::FileThemeIcon::isReady(second, 32, 1, {});
     }));
-    close(writer);
-    ASSERT_TRUE(test::runUntil([&] { return shell::FileThemeIcon::isReady(fifo, 32, 1, {}); }));
-    EXPECT_EQ(centreAlpha(window.render()), 0);
+    EXPECT_EQ(centreAlpha(window.render()), 255);
     std::filesystem::remove_all(directory);
 }

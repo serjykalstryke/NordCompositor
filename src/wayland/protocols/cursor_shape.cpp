@@ -12,7 +12,7 @@
 #include "wayland/protocols/wayland_pointer_delegate.h"
 #include "wayland/protocols/wl_seat.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 

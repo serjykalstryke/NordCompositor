@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "base/thread_pool.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Applications;
 

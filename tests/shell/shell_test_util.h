@@ -16,7 +16,7 @@
 #include "shell/common/task_windows.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::test {
+namespace nord::test {
 
 class FakeApplications : public shell::Applications
 {

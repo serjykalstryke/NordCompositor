@@ -16,11 +16,11 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Surface;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 // Registered when the wl_surface is created and cleared when the resource dies.
 compositor::Surface* surfaceFromResource(wl_resource* resource);

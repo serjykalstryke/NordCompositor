@@ -9,7 +9,7 @@
 
 #include "input/pointer_gesture_delegate.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 // A gesture claimed at its begin is the compositor's to the end: no client sees any of it.
 class GestureFilter

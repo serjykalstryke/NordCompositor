@@ -84,11 +84,19 @@ Nord-specific development includes:
 The documented December 2026 native system upgrade recorded
 six passing compositor tests.
 
-The current build retains transitional Cutefish toolkit
-dependencies and internal protocol identifiers.
+The compositor has migrated to native Nord Toolkit and
+Nord Framework dependencies.
 
-These will be migrated deliberately while preserving the
-working graphical environment.
+The native migration passed all 163 registered CTest entries
+in the development environment. Staged runtime validation
+confirmed native Framework library resolution without the
+legacy Cutefish toolkit.
+
+Some optional external application compatibility tests
+were skipped because their test applications were unavailable.
+
+Inherited protocol identifiers and executable names remain
+for compatibility during the wider NordOS migration.
 
 ## Building
 

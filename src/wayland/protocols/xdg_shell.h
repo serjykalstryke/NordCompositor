@@ -16,20 +16,20 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Compositor;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 class Seat;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 class ShellSurface;
 class WindowManager;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class SerialTracker;
 

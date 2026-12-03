@@ -13,7 +13,7 @@
 #include "ui/animation.h"
 #include "ui/frame_client.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace easing {
 

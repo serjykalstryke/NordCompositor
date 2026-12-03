@@ -17,7 +17,7 @@
 #include "wm/activation.h"
 #include "wm/desks/desks_controller.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Desk;
 class Window;

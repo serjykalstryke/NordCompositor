@@ -6,7 +6,7 @@
 
 #include <cassert>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 void IdleInhibition::acquire()
 {

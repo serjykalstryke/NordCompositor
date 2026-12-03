@@ -28,7 +28,7 @@
 #include <cstdlib>
 #include <string>
 
-namespace cutefish::input {
+namespace nord::input {
 
 namespace {
 

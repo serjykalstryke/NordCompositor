@@ -14,7 +14,7 @@
 #include "base/signal.h"
 #include "shell/common/applications.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class TaskManager;
 

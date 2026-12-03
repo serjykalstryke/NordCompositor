@@ -15,7 +15,7 @@
 #include "computer_control/controller.h"
 #include "computer_control/remembered_apps.h"
 
-namespace cutefish::computer_control {
+namespace nord::computer_control {
 
 // Any session client can own a bus name first, so the owner's process must show
 // system dialogs, and the prompt goes to the owner's unique name.

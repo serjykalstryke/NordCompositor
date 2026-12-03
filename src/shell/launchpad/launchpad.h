@@ -14,7 +14,7 @@
 #include "base/signal.h"
 #include "shell/launchpad/launchpad_model.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Dock;
 class TaskManager;

@@ -12,7 +12,7 @@
 #include "ui/bitmap.h"
 #include "ui/painter.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr double kDimmer = 0.4;
 

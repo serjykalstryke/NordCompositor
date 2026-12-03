@@ -7,7 +7,7 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 enum class CaptionButtonType {
     Close,

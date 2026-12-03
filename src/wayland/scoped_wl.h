@@ -13,7 +13,7 @@
 
 #include <memory>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 struct WlDisplayDeleter {
     void operator()(wl_display* display) const

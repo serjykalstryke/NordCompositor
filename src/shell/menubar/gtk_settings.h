@@ -9,7 +9,7 @@
 
 #include "base/dbus.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // org.gtk.Settings at /org/gtk/Settings, where GTK 3 on Wayland reads the
 // modules it loads.

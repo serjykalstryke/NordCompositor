@@ -15,7 +15,7 @@
 #include "wayland/protocols/wl_seat.h"
 #include "base/signal.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 
 struct Notification {

@@ -8,7 +8,7 @@
 #include "base/file_watcher.h"
 #include "base/settings.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class DockLayoutManager;
 class WindowManager;

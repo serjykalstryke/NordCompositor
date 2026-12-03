@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 struct DrmModeCandidate {
     std::string key;

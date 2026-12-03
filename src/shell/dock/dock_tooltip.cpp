@@ -18,7 +18,7 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 DockTooltip::DockTooltip(DockWindow *dock, Shell *shell)
     : m_dock(dock)

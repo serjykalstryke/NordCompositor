@@ -9,7 +9,7 @@
 
 #include "compositor/surface.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 std::unique_ptr<SubSurface> SubSurface::create(Surface* surface, Surface* parent)
 {

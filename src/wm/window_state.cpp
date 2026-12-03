@@ -15,7 +15,7 @@
 #include "wm/window_snap.h"
 #include "wm/wm_event.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 namespace {
 

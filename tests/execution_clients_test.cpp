@@ -14,7 +14,7 @@
 #include <sys/un.h>
 #include <unistd.h>
 
-using namespace cutefish::wayland;
+using namespace nord::wayland;
 
 static sockaddr_un addressFor(const std::string& path)
 {

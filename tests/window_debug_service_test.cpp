@@ -24,7 +24,7 @@
 #include <optional>
 #include <sys/stat.h>
 
-using namespace cutefish;
+using namespace nord;
 namespace dbus = base::dbus;
 using base::json::Value;
 

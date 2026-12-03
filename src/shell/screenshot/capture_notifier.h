@@ -16,7 +16,7 @@
 #include "shell/common/pending_calls.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class CaptureNotifier
 {
@@ -32,7 +32,10 @@ public:
     void notifyFailed(const std::string &summary, const std::string &reason);
 
     // Empty when the theme has none.
-    static std::string soundFile(const std::string &event);
+    static std::string soundFile(
+            const std::string &event,
+            const std::string &dataDirectory = {});
+    std::string soundDataDirectory;
     std::function<void(const std::string &file)> playSound;
 
     // At least 132 px both ways, as the notification centre crops it, unless the

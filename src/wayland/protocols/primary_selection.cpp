@@ -11,7 +11,7 @@
 #include "wayland/server_util.h"
 #include <unistd.h>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 class Source : public clipboard::DataSource
 {

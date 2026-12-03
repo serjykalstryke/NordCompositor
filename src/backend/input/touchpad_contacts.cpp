@@ -9,7 +9,7 @@
 
 #include <array>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 namespace {
 

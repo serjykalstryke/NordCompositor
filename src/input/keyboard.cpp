@@ -13,7 +13,7 @@
 #include "compositor/surface.h"
 #include "input/seat.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 Keyboard::Keyboard(std::unique_ptr<KeyboardDelegate> delegate, Seat* seat)
     : m_delegate(std::move(delegate))

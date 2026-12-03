@@ -11,7 +11,7 @@
 #include "base/geometry.h"
 #include "wm/types.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 // Keys are opaque tokens owned by the caller.
 class ExclusiveZones

@@ -6,7 +6,7 @@
 
 #include <string_view>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 // A unique name (":1.42") or a well-known one ("org.example.Menu").
 bool validBusName(std::string_view name);

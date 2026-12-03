@@ -4,6 +4,7 @@
 
 #include "shell/controlcenter/power_dialog.h"
 
+#include <algorithm>
 #include <cmath>
 
 #include "compositor/surface.h"
@@ -17,14 +18,15 @@
 #include "ui/embedded_window.h"
 #include "ui/keys.h"
 #include "ui/label.h"
+#include "ui/layout.h"
 #include "ui/painter.h"
 #include "ui/theme.h"
 #include "wm/shell_surface.h"
 
-using cutefish::i18n::tr;
-using cutefish::i18n::trNoop;
+using nord::i18n::tr;
+using nord::i18n::trNoop;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr double kDragDistance = 10;
 
@@ -36,29 +38,53 @@ public:
     explicit Content(PowerDialog *dialog)
         : m_dialog(dialog)
     {
-        m_alert = addChild<ui::AlertView>();
-        m_alert->setText(tr(kText));
-        m_alert->cancel()->setText(tr("Cancel"));
-        m_alert->cancel()->onClicked = [this] { m_dialog->finish(false); };
-        m_alert->confirm()->onClicked = [this] { m_dialog->finish(true); };
+        m_alert = addChild<ui::Column>();
+        m_alert->setMargins({16, 16, 16, 12});
+        m_alert->setSpacing(16);
+
+        auto *texts = m_alert->addChild<ui::Column>();
+        texts->setSpacing(4);
+        texts->setLayoutHints({.fillWidth = true});
+
+        m_title = texts->addChild<ui::Label>();
+        m_title->setFontSize(14);
+        m_title->setWeight(600);
+        m_title->setWrap(true);
+        m_title->setLayoutHints({.fillWidth = true});
+
+        m_text = texts->addChild<ui::Label>();
+        m_text->setFontSize(14);
+        m_text->setWrap(true);
+        m_text->setLayoutHints({.fillWidth = true});
+
+        m_actions = m_alert->addChild<ui::Row>();
+        m_actions->setSpacing(8);
+        m_actions->setLayoutHints({.alignment = ui::Alignment::End});
+
+        m_cancel = m_actions->addChild<ui::DialogButton>();
+        m_confirm = m_actions->addChild<ui::DialogButton>("", true);
+        m_text->setText(tr(kText));
+        m_cancel->setText(tr("Cancel"));
+        m_cancel->onClicked = [this] { m_dialog->finish(false); };
+        m_confirm->onClicked = [this] { m_dialog->finish(true); };
     }
 
-    ui::DialogButton *cancel() const { return m_alert->cancel(); }
+    ui::DialogButton *cancel() const { return m_cancel; }
 
     void retranslate()
     {
-        m_alert->setText(tr(kText));
-        m_alert->cancel()->setText(tr("Cancel"));
+        m_text->setText(tr(kText));
+        m_cancel->setText(tr("Cancel"));
     }
 
     void setAction(Action action)
     {
-        m_alert->title()->setText(PowerDialog::title(action));
-        m_alert->confirm()->setText(PowerDialog::confirmText(action));
+        m_title->setText(PowerDialog::title(action));
+        m_confirm->setText(PowerDialog::confirmText(action));
         m_alert->requestLayout();
     }
 
-    double width() const { return ui::AlertView::kWidth; }
+    double width() const { return std::max(PowerDialog::kMinimumWidth, m_actions->sizeHint().width + 32.0); }
 
     double height() const { return m_alert->heightForWidth(width()); }
 
@@ -101,7 +127,12 @@ protected:
 
 private:
     PowerDialog *m_dialog;
-    ui::AlertView *m_alert;
+    ui::Column *m_alert;
+    ui::Label *m_title;
+    ui::Label *m_text;
+    ui::Row *m_actions;
+    ui::DialogButton *m_cancel;
+    ui::DialogButton *m_confirm;
     bool m_pressed = false;
     ui::PointF m_pressPosition;
     uint64_t m_theme = 0;

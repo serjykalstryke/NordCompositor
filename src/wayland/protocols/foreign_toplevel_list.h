@@ -19,17 +19,17 @@ struct wl_display;
 struct wl_global;
 struct wl_resource;
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class CaptureSource;
 class Compositor;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 class Window;
 class WindowManager;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 // Only announced to clients allowed to capture.
 class ForeignToplevelList : private wm::WindowObserver

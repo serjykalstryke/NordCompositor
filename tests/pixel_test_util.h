@@ -12,7 +12,7 @@
 #include "base/geometry.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::test {
+namespace nord::test {
 
 // Bitmap::pixel() values: 0xAARRGGBB.
 constexpr uint32_t kRed = 0xffff0000;

@@ -43,8 +43,8 @@
 #include "wm/window_state.h"
 #include "wm/wm_shadow_controller_delegate.h"
 
-using namespace cutefish;
-using namespace cutefish::wm;
+using namespace nord;
+using namespace nord::wm;
 
 namespace {
 
@@ -642,14 +642,14 @@ TEST_F(DecorationTest, TheButtonsCentreInTheTitleBarAtItsStart)
     }
 }
 
-TEST_F(DecorationTest, ColoredWindowControlsSitCloser)
+TEST_F(DecorationTest, WindowControlSpacingIsIndependentOfColorPreference)
 {
     ShellSurface *shell = makeToplevel(base::Size(400, 300));
     decoration::Decoration *frame = frameOf(shell->window());
     const auto gap = [frame] { return frame->buttons()[1].geometry().left() - frame->buttons()[0].geometry().right(); };
     EXPECT_EQ(int(ui::window_controls::kSpacing), gap());
     theme.setColoredWindowControls(true);
-    EXPECT_EQ(int(ui::window_controls::kColoredSpacing), gap());
+    EXPECT_EQ(int(ui::window_controls::kSpacing), gap());
     theme.setColoredWindowControls(false);
     EXPECT_EQ(int(ui::window_controls::kSpacing), gap());
 }
@@ -1211,8 +1211,7 @@ TEST_F(DecorationTest, CaptionButtonsAreDrawnOneTexelPerPixelOnTheirGeometry)
         renderer.calls.clear();
         scene.render(renderer);
 
-        const int margin = int(ui::window_controls::kShadowMargin);
-        const int side = base::roundToInt((theme.metrics().buttonSize + 2 * margin) * scale);
+        const int side = base::roundToInt(theme.metrics().buttonSize * scale);
         std::vector<testsupport::FakeRenderer::Call> controls;
         for (const auto &call : renderer.calls) {
             if (call.kind == "texture" && call.texture && call.texture->size() == base::Size(side, side))
@@ -1223,8 +1222,7 @@ TEST_F(DecorationTest, CaptionButtonsAreDrawnOneTexelPerPixelOnTheirGeometry)
         for (size_t i = 0; i < controls.size(); ++i) {
             EXPECT_EQ(frame->buttons()[i]
                               .geometry()
-                              .translated(window->bounds().topLeft())
-                              .adjusted(-margin, -margin, margin, margin),
+                              .translated(window->bounds().topLeft()),
                       controls[i].rect);
             EXPECT_TRUE(controls[i].mapping.isIdentity());
         }

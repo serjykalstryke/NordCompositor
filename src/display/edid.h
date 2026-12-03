@@ -7,7 +7,7 @@
 #include <string>
 #include <string_view>
 
-namespace cutefish::display {
+namespace nord::display {
 
 // Empty when the block is missing, has no EDID header or fails its checksum.
 struct EdidInfo {

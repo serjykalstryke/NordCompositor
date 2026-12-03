@@ -19,7 +19,7 @@
 #include "ui/view.h"
 #include "ui/window.h"
 
-using namespace cutefish::ui;
+using namespace nord::ui;
 
 // With --subsurface a subsurface above the window, 20 px inside its edges,
 // is drawn green by a thread of its own at each size it is given.
@@ -32,7 +32,7 @@ public:
         std::fprintf(stderr, "SUBSURFACE valid=%d\n", int(m_surface.isValid()));
         if (!m_surface.isValid())
             return;
-        m_surface.onResize = [this](cutefish::base::Size) {
+        m_surface.onResize = [this](nord::base::Size) {
             {
                 std::lock_guard lock(m_mutex);
                 m_dirty = true;
@@ -63,20 +63,26 @@ private:
         using ClearColor = void (*)(float, float, float, float);
         const auto clear = reinterpret_cast<Clear>(Subsurface::getProcAddress("glClear"));
         const auto clearColor = reinterpret_cast<ClearColor>(Subsurface::getProcAddress("glClearColor"));
+        bool firstFrame = true;
         for (;;) {
             {
                 std::unique_lock lock(m_mutex);
-                m_wake.wait(lock, [this] { return m_stopping || m_dirty; });
+                const auto ready = [this] { return m_stopping || m_dirty; };
+                if (firstFrame)
+                    m_wake.wait_for(lock, std::chrono::milliseconds(5), ready);
+                else
+                    m_wake.wait(lock, ready);
                 if (m_stopping)
                     break;
                 m_dirty = false;
             }
-            const cutefish::base::Size size = m_surface.beginFrame();
+            const nord::base::Size size = m_surface.beginFrame();
             if (size.isEmpty())
                 continue;
             clearColor(0, 1, 0, 1);
             clear(0x4000);
-            m_surface.endFrame();
+            if (m_surface.endFrame())
+                firstFrame = false;
         }
         m_surface.doneCurrent();
     }

@@ -16,7 +16,7 @@
 
 #include "input/xkb_tracker.h"
 
-namespace cutefish::input {
+namespace nord::input {
 namespace {
 
 enum Role : uint32_t {

@@ -12,7 +12,7 @@
 
 #include "clipboard/selection.h"
 
-namespace cutefish::clipboard {
+namespace nord::clipboard {
 
 class StoredSource : public DataSource
 {

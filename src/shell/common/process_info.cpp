@@ -10,7 +10,7 @@
 #include "base/file.h"
 #include "base/strings.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static bool isScriptInterpreter(const std::string &name)
 {

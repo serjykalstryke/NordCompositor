@@ -9,7 +9,7 @@
 #include <memory>
 #include <string>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Shell;
 class ShellWindow;
@@ -22,6 +22,8 @@ public:
         Reboot,
         Shutdown,
     };
+
+    static constexpr double kMinimumWidth = 336;
 
     explicit PowerDialog(Shell *shell);
     ~PowerDialog();

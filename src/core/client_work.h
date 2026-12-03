@@ -5,7 +5,7 @@
 #ifndef CUTEFISH_CORE_CLIENT_WORK_H_
 #define CUTEFISH_CORE_CLIENT_WORK_H_
 
-namespace cutefish::core {
+namespace nord::core {
 
 // Scene changes made inside the scope are the clients' work, not the compositor's.
 class ClientWorkScope

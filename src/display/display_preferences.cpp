@@ -24,7 +24,7 @@
 #include "base/strings.h"
 #include "core/preferences.h"
 
-namespace cutefish::display {
+namespace nord::display {
 namespace {
 
 using base::json::Value;

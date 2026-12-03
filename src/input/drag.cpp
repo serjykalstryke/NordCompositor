@@ -20,7 +20,7 @@
 #include "scene/motion.h"
 #include "scene/surface_node.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 static constexpr double kReturnDurationMs = 250;
 

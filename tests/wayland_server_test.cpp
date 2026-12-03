@@ -22,7 +22,7 @@
 #include <string>
 #include <thread>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 
 // Runs the client on its own thread; the server dispatches on the main thread.
@@ -257,8 +257,8 @@ TEST_F(WaylandServerTest, FlushDoesNotCrashDuringClientDisconnect)
 
 TEST(ClientRect, EdgesStayWithinRangeAndNegativeSizesAreEmpty)
 {
-    using cutefish::base::Rect;
-    using cutefish::wayland::clientRect;
+    using nord::base::Rect;
+    using nord::wayland::clientRect;
     EXPECT_EQ(clientRect(10, 20, 30, 40), Rect(10, 20, 30, 40));
     EXPECT_EQ(clientRect(-5, -6, 10, 12), Rect(-5, -6, 10, 12));
     EXPECT_TRUE(clientRect(10, 20, -30, 40).isEmpty());

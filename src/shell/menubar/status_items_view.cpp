@@ -12,7 +12,7 @@
 #include "core/main_loop.h"
 #include "wm/status_items.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr double kInset = BarContext::kHighlightGap / 2;
 

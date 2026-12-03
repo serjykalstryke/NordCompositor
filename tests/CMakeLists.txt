@@ -242,7 +242,7 @@ cutefish_add_test(window_visual_test cutefish-decoration)
 cutefish_add_test(window_visual_pixel_test cutefish-decoration cutefish-render)
 set_tests_properties(window_visual_pixel_test PROPERTIES ENVIRONMENT "LIBGL_ALWAYS_SOFTWARE=1;EGL_PLATFORM=surfaceless")
 add_executable(toolkit-resize-client visuals/toolkit_client.cpp)
-target_link_libraries(toolkit-resize-client PRIVATE Cutefish::Toolkit)
+target_link_libraries(toolkit-resize-client PRIVATE Nord::Toolkit)
 # The GTK clients activate portal and gvfs services on the session bus.
 cutefish_add_test(window_visual_toolkit_test cutefish-wayland-input cutefish-wayland-shell
     cutefish-decoration cutefish-render PkgConfig::WaylandClient)

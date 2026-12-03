@@ -17,11 +17,11 @@
 #include "wayland/server_util.h"
 #include "wm/shell_surface.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 
-using cutefish::wm::ShellSurface;
+using nord::wm::ShellSurface;
 
 class ExportedSurface;
 

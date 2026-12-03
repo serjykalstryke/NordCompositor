@@ -31,25 +31,25 @@
 #include "wm/window_modality_controller.h"
 #include "wm/work_area.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Compositor;
 class Surface;
 } // namespace cutefish::compositor
 
-namespace cutefish::input {
+namespace nord::input {
 class Seat;
 class SessionGate;
 } // namespace cutefish::input
 
-namespace cutefish::display {
+namespace nord::display {
 class DisplayManager;
 }
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class DesksController;
 class MruWindowTracker;

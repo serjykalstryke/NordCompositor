@@ -15,9 +15,9 @@
 #include "ui/path.h"
 #include "ui/theme.h"
 
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static double linear(double channel)
 {

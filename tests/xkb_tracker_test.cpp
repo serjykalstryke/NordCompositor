@@ -15,7 +15,7 @@
 
 #include "input/xkb_tracker.h"
 
-using namespace cutefish::input;
+using namespace nord::input;
 
 TEST(XkbTrackerTest, TheDefaultKeymapCompilesAndIsSerializable)
 {

@@ -12,11 +12,11 @@
 #include "base/desktop_entry.h"
 #include "base/signal.h"
 
-namespace cutefish::base {
+namespace nord::base {
 class ApplicationRegistry;
 } // namespace cutefish::base
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 using DesktopEntryPtr = std::shared_ptr<const base::DesktopEntry>;
 
@@ -43,6 +43,7 @@ class RegistryApplications : public Applications
 {
 public:
     RegistryApplications();
+    explicit RegistryApplications(base::ApplicationRegistry &registry);
 
     bool isLoading() const override;
     DesktopEntryPtr byId(const std::string &id) const override;

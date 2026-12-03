@@ -13,16 +13,16 @@
 #include "base/signal.h"
 #include "ui/drag.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Buffer;
 class Surface;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 class DragOffer;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Shell;
 class ShellWindow;
@@ -58,6 +58,7 @@ private:
     void dropped(input::DragOffer *offer);
     void apply(uint32_t answer);
 
+    base::PointF m_lastLocation;
     Shell *m_shell;
     // A surface only refers to its buffer, so the drag owns it.
     std::unique_ptr<compositor::Surface> m_icon;

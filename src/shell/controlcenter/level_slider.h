@@ -11,11 +11,11 @@
 #include "base/timer.h"
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Label;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class DetailChevron;
 class LevelTrack;

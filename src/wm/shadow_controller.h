@@ -19,7 +19,7 @@
 #include "wm/window_observer.h"
 #include "wm/window_shadow.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class ShadowControllerDelegate;
 class Window;
@@ -51,8 +51,8 @@ public:
     void onWindowFrameChanged(Window* window) override;
 
 private:
-    void onWindowAdded(cutefish::wm::Window* window);
-    void onWindowRemoved(cutefish::wm::Window* window);
+    void onWindowAdded(nord::wm::Window* window);
+    void onWindowRemoved(nord::wm::Window* window);
 
 private:
     WindowShadow* createShadowForWindow(Window* window);

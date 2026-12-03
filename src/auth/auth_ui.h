@@ -21,33 +21,33 @@
 #include <memory>
 #include <vector>
 
-namespace cutefish::input {
+namespace nord::input {
 class XkbTracker;
 }
 
-namespace cutefish::render {
+namespace nord::render {
 class Renderer;
 class Texture;
 } // namespace cutefish::render
 
-namespace cutefish::toolkit {
+namespace nord::toolkit {
 class PanelTexture;
 }
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 }
 
-namespace cutefish::ui {
+namespace nord::ui {
 class EmbeddedWindow;
 class View;
 } // namespace cutefish::ui
 
-namespace cutefish::session {
+namespace nord::session {
 class SessionController;
 }
 
-namespace cutefish::auth {
+namespace nord::auth {
 class AuthBackend;
 class AuthController;
 class AuthScreen;

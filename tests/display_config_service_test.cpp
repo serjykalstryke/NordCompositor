@@ -18,8 +18,8 @@
 #include "ipc/display_config_service.h"
 #include "loop_test_util.h"
 
-using namespace cutefish;
-namespace dbus = cutefish::base::dbus;
+using namespace nord;
+namespace dbus = nord::base::dbus;
 
 namespace {
 

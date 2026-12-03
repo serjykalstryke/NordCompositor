@@ -4,7 +4,7 @@
 
 #include "decoration/caption_button.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 CaptionButton::CaptionButton(CaptionButtonType type)
     : m_type(type)

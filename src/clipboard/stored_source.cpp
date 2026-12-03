@@ -18,7 +18,7 @@
 #include "base/timer.h"
 #include "core/main_loop.h"
 
-namespace cutefish::clipboard {
+namespace nord::clipboard {
 
 namespace {
 

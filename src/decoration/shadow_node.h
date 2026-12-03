@@ -16,11 +16,11 @@
 #include "ui/path.h"
 #include "wm/window_shadow.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 class Window;
 }
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 class Theme;
 

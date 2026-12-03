@@ -8,7 +8,7 @@
 #include "shell/dock/dock_model.h"
 #include "shell/dock/dock_settings.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 MinimizedWindows::MinimizedWindows(TaskWindows &windows, DockModel &dock, DockSettings &settings)
     : m_windows(windows)

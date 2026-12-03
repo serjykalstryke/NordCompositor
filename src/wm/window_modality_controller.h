@@ -8,7 +8,7 @@
 #ifndef CUTEFISH_WM_WINDOW_MODALITY_CONTROLLER_H_
 #define CUTEFISH_WM_WINDOW_MODALITY_CONTROLLER_H_
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 class WindowManager;

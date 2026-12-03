@@ -18,7 +18,7 @@
 
 struct gbm_bo;
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 class DrmDeviceApi;
 

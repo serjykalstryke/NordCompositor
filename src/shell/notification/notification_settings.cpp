@@ -12,7 +12,7 @@
 #include "shell/common/applications.h"
 #include "shell/common/file_thread.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static NotificationSettings::ApplicationMode toApplicationMode(int64_t value)
 {

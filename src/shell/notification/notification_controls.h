@@ -13,11 +13,11 @@
 #include "ui/geometry.h"
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Label;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Tween;
 

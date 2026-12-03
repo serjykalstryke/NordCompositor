@@ -14,7 +14,7 @@
 
 #include "base/auto_reset.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 namespace {
 

@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <cstddef>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 
 bool isAsciiLetter(char c)

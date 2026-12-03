@@ -19,10 +19,10 @@
 #include "ui/painter.h"
 #include "ui/theme.h"
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using nord::i18n::format;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr std::chrono::milliseconds kChevronFade {150};
 

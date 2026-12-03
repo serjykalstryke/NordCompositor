@@ -17,14 +17,14 @@
 #include "ui/text_field.h"
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Button;
 class ImageView;
 class Label;
 class ListView;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ClipboardHistory;
 

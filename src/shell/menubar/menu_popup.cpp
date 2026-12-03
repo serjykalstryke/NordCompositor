@@ -11,7 +11,7 @@
 #include "ui/icon.h"
 #include "ui/menu.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace {
 

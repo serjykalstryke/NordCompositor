@@ -16,7 +16,7 @@
 #include "core/logging.h"
 #include "render/egl_render_target.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 class EglDisplay
 {

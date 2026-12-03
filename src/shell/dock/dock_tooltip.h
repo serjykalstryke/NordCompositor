@@ -11,12 +11,12 @@
 #include "base/geometry.h"
 #include "ui/geometry.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Label;
 class Window;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class DockWindow;
 class Shell;

@@ -5,7 +5,7 @@
 #ifndef CUTEFISH_SHELL_DOCK_DOCK_MAGNIFICATION_H_
 #define CUTEFISH_SHELL_DOCK_DOCK_MAGNIFICATION_H_
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class DockMagnification
 {

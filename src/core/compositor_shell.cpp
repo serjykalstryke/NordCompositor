@@ -115,7 +115,7 @@
 #include "xwayland/xwayland_server.h"
 #endif
 
-namespace cutefish::core {
+namespace nord::core {
 
 namespace {
 constexpr int kSwitcherPreloadDelayMs = 3000;

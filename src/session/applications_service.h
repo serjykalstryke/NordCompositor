@@ -9,11 +9,11 @@
 #include <memory>
 #include <vector>
 
-namespace cutefish::wm {
+namespace nord::wm {
 class QuitAll;
 }
 
-namespace cutefish::session {
+namespace nord::session {
 
 class ApplicationsService
 {

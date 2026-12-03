@@ -16,7 +16,7 @@
 #include "shell_test_util.h"
 #include "temporary_directory.h"
 
-using namespace cutefish;
+using namespace nord;
 namespace dbus = base::dbus;
 
 namespace {

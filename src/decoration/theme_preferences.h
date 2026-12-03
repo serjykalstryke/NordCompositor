@@ -10,7 +10,7 @@
 #include "base/file_watcher.h"
 #include "base/settings.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 class Theme;
 
 // The service writes the settings file lazily, so its signals carry the

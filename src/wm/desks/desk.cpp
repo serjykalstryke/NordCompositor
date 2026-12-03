@@ -15,7 +15,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 namespace {
 

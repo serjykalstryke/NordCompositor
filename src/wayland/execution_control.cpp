@@ -8,7 +8,7 @@
 #include <sys/un.h>
 #include <unistd.h>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 struct ExecutionControl::Peer {
     ExecutionControl* owner;

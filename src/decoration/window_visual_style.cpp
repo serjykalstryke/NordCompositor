@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <iterator>
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 namespace {
 

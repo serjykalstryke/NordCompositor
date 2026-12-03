@@ -12,12 +12,12 @@
 #include "shell/menubar/bar_item.h"
 #include "ui/view.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 class StatusItem;
 class StatusItems;
 } // namespace cutefish::wm
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class StatusItemSlot;
 

@@ -12,12 +12,12 @@
 #include "scene/scene.h"
 #include "base/geometry.h"
 
-using namespace cutefish;
-using namespace cutefish::scene;
+using namespace nord;
+using namespace nord::scene;
 
 namespace {
 
-using RecordingRenderer = cutefish::testsupport::FakeRenderer;
+using RecordingRenderer = nord::testsupport::FakeRenderer;
 
 class NamedNode : public Node
 {

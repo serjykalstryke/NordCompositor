@@ -9,7 +9,7 @@
 #include <cstdint>
 #include "base/geometry.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 // Premultiplied RGBA8888 in increasing address order, matching the compositor's
 // own texture upload format.

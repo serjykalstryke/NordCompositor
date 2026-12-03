@@ -11,7 +11,7 @@
 #include <utility>
 #include <vector>
 
-namespace cutefish::auth {
+namespace nord::auth {
 
 inline void wipeString(std::string &secret)
 {

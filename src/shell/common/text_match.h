@@ -8,7 +8,7 @@
 #include <string>
 #include <string_view>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 bool containsIgnoringCase(std::string_view text, std::string_view needle);
 

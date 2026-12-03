@@ -16,7 +16,7 @@
 #include "shell/common/list_model.h"
 #include "shell/common/synced_list.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Applications;
 class ApplicationLauncher;

@@ -17,12 +17,12 @@
 #include "base/signal.h"
 #include "compositor/surface_observer.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class SubSurface;
 class Surface;
 } // namespace cutefish::compositor
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class ShellSurface;
 class StatusItems;

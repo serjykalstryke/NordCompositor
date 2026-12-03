@@ -10,7 +10,7 @@
 #include "shell/osd/osd.h"
 #include "shell/menubar/brightness.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace {
 

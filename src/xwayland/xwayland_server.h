@@ -16,19 +16,19 @@
 #include "base/timer.h"
 #include "surface_association.h"
 
-namespace cutefish::base {
+namespace nord::base {
 class EventLoop;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 class PrivilegedClients;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 class WindowManager;
 }
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 
 class XwaylandKeyboardGrab;
 class XwaylandShell;

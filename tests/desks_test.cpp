@@ -38,8 +38,8 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-using namespace cutefish;
-using namespace cutefish::wm;
+using namespace nord;
+using namespace nord::wm;
 
 namespace {
 

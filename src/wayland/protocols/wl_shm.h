@@ -13,12 +13,12 @@
 #include <cstdint>
 #include <memory>
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Buffer;
 class Compositor;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 constexpr uint32_t kWlShmVersion = 1;
 

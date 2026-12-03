@@ -12,7 +12,7 @@
 #include "render_shaders.h"
 #include "base/geometry.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 namespace {
 

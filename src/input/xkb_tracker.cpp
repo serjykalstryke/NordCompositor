@@ -16,7 +16,7 @@
 
 #include "core/logging.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 XkbTracker::XkbTracker()
     // Empty rule names compile xkbcommon's built-in defaults (us), never ones from the

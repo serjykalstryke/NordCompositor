@@ -18,7 +18,7 @@
 #include "shell/common/sender_filter.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class DBusMenu;
 class TaskManager;

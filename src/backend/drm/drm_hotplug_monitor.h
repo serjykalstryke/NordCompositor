@@ -19,7 +19,7 @@
 struct udev;
 struct udev_monitor;
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 class DrmHotplugMonitor final
 {

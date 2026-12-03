@@ -15,7 +15,7 @@
 #include "render/renderer.h"
 #include "base/region.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 // Geometry is relative to the parent; the first child is furthest back.
 class Node

@@ -15,7 +15,7 @@
 #include "base/signal.h"
 #include "shell/common/pending_calls.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // A registration is the window id with the exporter's unique bus name: Wayland
 // has no shared window id, and toolkits hand out a per-process counter.

@@ -11,7 +11,7 @@
 
 #include "display/native_display_delegate.h"
 
-namespace cutefish::test {
+namespace nord::test {
 
 class FakeNativeDisplayDelegate : public display::NativeDisplayDelegate
 {

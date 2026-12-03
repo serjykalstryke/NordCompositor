@@ -23,7 +23,7 @@
 #include "base/event_loop.h"
 #include "scene/node.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 InputManager::InputManager(Seat *seat)
     : m_seat(seat)

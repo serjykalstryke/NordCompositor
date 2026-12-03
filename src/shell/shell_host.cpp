@@ -16,7 +16,7 @@
 #include "ui/embedded_window.h"
 #include "ui/theme.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 ShellHost::ShellHost(Shell *shell, wayland::InputMethodRelay *inputMethod)
     : m_shell(shell)

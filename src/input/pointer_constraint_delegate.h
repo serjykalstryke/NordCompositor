@@ -14,11 +14,11 @@
 #include "base/geometry.h"
 #include "base/region.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Surface;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 
 class PointerConstraintDelegate
 {

@@ -20,7 +20,7 @@
 #include "wayland/protocols/wl_compositor.h"
 #include "wayland/server_util.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 
@@ -259,9 +259,9 @@ TEST_F(WindowHintsProtocolTest, PlacementAnchorIsImmediateAndCanBeUnset)
     ASSERT_GE(roundtrip(), 0);
     ASSERT_TRUE(model->placementAnchor());
     EXPECT_EQ(*model->placementAnchor(),
-              (cutefish::compositor::PlacementAnchor {cutefish::base::Rect(700, 12, 0, 0),
-                                                      cutefish::compositor::PlacementEdge::Bottom,
-                                                      cutefish::compositor::PlacementEdge::Bottom}));
+              (nord::compositor::PlacementAnchor {nord::base::Rect(700, 12, 0, 0),
+                                                      nord::compositor::PlacementEdge::Bottom,
+                                                      nord::compositor::PlacementEdge::Bottom}));
     cutefish_window_hints_v1_unset_placement_anchor(hints, surface);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_FALSE(model->placementAnchor());
@@ -283,7 +283,7 @@ TEST_F(WindowHintsProtocolTest, BodyShapeIsImmediateAndCanBeUnset)
     cutefish_window_hints_v1_set_body_shape(hints, surface, &array);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_FALSE(model->bodyShape().isEmpty());
-    EXPECT_EQ(model->bodyShape().boundingRect(), (cutefish::ui::RectF {0, 0, 20, 10}));
+    EXPECT_EQ(model->bodyShape().boundingRect(), (nord::ui::RectF {0, 0, 20, 10}));
     cutefish_window_hints_v1_unset_body_shape(hints, surface);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_TRUE(model->bodyShape().isEmpty());
@@ -353,7 +353,7 @@ TEST_F(WindowHintsProtocolTest, RestoreSizeIsImmediateAndRejectsNegativeValues)
     EXPECT_TRUE(model->restoreSize().isEmpty());
     cutefish_window_hints_v1_set_restore_size(hints, surface, 300, 200);
     ASSERT_GE(roundtrip(), 0);
-    EXPECT_EQ(model->restoreSize(), cutefish::base::Size(300, 200));
+    EXPECT_EQ(model->restoreSize(), nord::base::Size(300, 200));
     cutefish_window_hints_v1_set_restore_size(hints, surface, -1, 200);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),

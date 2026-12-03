@@ -15,7 +15,7 @@
 #include "shell/common/task_manager.h"
 #include "shell/notification/notification_settings.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace dbus = base::dbus;
 

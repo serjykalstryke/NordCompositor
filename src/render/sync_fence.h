@@ -18,7 +18,7 @@
 
 #include "core/scoped_fd.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 // An invalid fence means nothing to wait for and counts as signalled.
 class SyncFence

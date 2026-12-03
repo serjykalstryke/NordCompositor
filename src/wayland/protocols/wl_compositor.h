@@ -13,11 +13,11 @@
 
 #include <cstdint>
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Compositor;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 // Version 4, for wl_surface.damage_buffer; wl_surface.offset of version 5 is not implemented.
 constexpr uint32_t kWlCompositorVersion = WL_SURFACE_DAMAGE_BUFFER_SINCE_VERSION;

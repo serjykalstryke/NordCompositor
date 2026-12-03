@@ -11,7 +11,7 @@
 
 #include "compositor/output_scale.h"
 
-namespace cutefish::core {
+namespace nord::core {
 
 struct CompositorOptions {
     // Empty after reporting a validation failure; exits for --help, --version and unknown options.

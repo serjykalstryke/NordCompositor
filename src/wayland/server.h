@@ -21,7 +21,7 @@
 #include "scoped_wl.h"
 #include "serial_tracker.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class Server
 {

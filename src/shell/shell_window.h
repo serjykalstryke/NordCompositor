@@ -24,30 +24,30 @@
 #include "wm/window_manager.h"
 #include "wm/window_observer.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Buffer;
 class Surface;
 }
 
-namespace cutefish::render {
+namespace nord::render {
 class Renderer;
 }
 
-namespace cutefish::toolkit {
+namespace nord::toolkit {
 class PanelTexture;
 }
 
-namespace cutefish::ui {
+namespace nord::ui {
 class EmbeddedWindow;
 class View;
 } // namespace cutefish::ui
 
-namespace cutefish::wm {
+namespace nord::wm {
 class ShellSurface;
 class Window;
 } // namespace cutefish::wm
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class PanelBuffer;
 class Shell;

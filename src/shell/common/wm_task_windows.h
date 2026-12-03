@@ -12,12 +12,12 @@
 #include "shell/common/task_windows.h"
 #include "wm/window_observer.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 class Window;
 class WindowManager;
 } // namespace cutefish::wm
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Shell windows and popups are left out.
 class WmTaskWindows : public TaskWindows, private wm::WindowObserver, private compositor::SurfaceObserver

@@ -9,7 +9,7 @@
 
 #include "base/dbus.h"
 
-namespace cutefish::input {
+namespace nord::input {
 
 class DBusExport
 {

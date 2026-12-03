@@ -10,7 +10,7 @@
 
 #include "render/texture.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 static double gradientStrength(double position)
 {

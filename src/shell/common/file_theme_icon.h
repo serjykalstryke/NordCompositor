@@ -12,7 +12,7 @@
 
 #include "ui/icon.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Reads icon files on the pool: a bundle's icon may sit on a mounted disk image
 // whose reads can hang.

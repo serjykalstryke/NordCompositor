@@ -21,7 +21,7 @@
 #include "compositor/buffer.h"
 #include "core/logging.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 namespace {
 
@@ -202,7 +202,7 @@ void ShmPool::handleSigbus(int, siginfo_t *info, void *)
 
 } // namespace cutefish::compositor
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 // The client may have truncated the file since create_pool.
 bool ShmPool::fileCovers(size_t offset, size_t length) const

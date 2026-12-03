@@ -9,9 +9,9 @@
 #include <pwd.h>
 #include <unistd.h>
 
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
-namespace cutefish::auth {
+namespace nord::auth {
 
 namespace {
 

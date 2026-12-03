@@ -14,7 +14,7 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 

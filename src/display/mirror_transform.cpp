@@ -7,7 +7,7 @@
 
 #include "display/mirror_transform.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 MirrorTransform::MirrorTransform(base::Rect logicalBounds, base::Rect nativeContent,
                                  DisplayRotation rotation)

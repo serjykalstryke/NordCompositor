@@ -18,7 +18,7 @@
 #include "decoration/raster.h"
 #include "ui/path.h"
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 struct ShadowLayer {
     float sigma = 0; // Gaussian standard deviation, logical px.

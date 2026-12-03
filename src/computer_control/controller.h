@@ -24,11 +24,11 @@
 #include "input/types.h"
 #include "input/xkb_tracker.h"
 
-namespace cutefish::input {
+namespace nord::input {
 class InputManager;
 }
 
-namespace cutefish::computer_control {
+namespace nord::computer_control {
 
 // The values are cutefish_computer_control_v1's.
 enum class RevokeReason : uint32_t {

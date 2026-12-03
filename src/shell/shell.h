@@ -14,35 +14,35 @@
 #include "base/signal.h"
 #include "base/timer.h"
 
-namespace cutefish::base::dbus {
+namespace nord::base::dbus {
 class Connection;
 }
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Compositor;
 }
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 class Theme;
 }
 
-namespace cutefish::display {
+namespace nord::display {
 class DisplayManager;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 class Seat;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 class InputMethodRelay;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 class WindowManager;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ApplicationBadges;
 class ApplicationLauncher;

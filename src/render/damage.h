@@ -13,7 +13,7 @@
 #include <vector>
 #include "base/region.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 inline constexpr int kBackdropBlurSupport = 90;
 

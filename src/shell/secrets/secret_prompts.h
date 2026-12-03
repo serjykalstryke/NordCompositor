@@ -10,19 +10,19 @@
 #include "base/signal.h"
 #include "shell/shell.h"
 
-namespace cutefish::base::dbus {
+namespace nord::base::dbus {
 class Connection;
 }
 
-namespace cutefish::bluez {
+namespace nord::bluez {
 class Manager;
 }
 
-namespace cutefish::networkmanager {
+namespace nord::networkmanager {
 class Client;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class BluetoothPairingDialog;
 class NetworkSecretAgent;

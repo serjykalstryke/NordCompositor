@@ -22,7 +22,7 @@
 #include "ui/painter.h"
 #include "ui/theme.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr std::chrono::milliseconds kPressAndHold {800};
 static constexpr double kStartDragDistance = 10;

@@ -11,8 +11,8 @@
 
 #include <gtest/gtest.h>
 
-using namespace cutefish::auth;
-using cutefish::test::TemporaryDirectory;
+using namespace nord::auth;
+using nord::test::TemporaryDirectory;
 
 TEST(AuthControllerTest, LoginStartsTheChosenSession)
 {

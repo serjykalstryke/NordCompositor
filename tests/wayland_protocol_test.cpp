@@ -33,7 +33,7 @@
 #include "wayland/protocols/wl_shm.h"
 #include "wayland/server.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 
@@ -188,7 +188,7 @@ protected:
     template<class Predicate>
     bool waitFor(Predicate predicate, int timeoutMs = 5000)
     {
-        return cutefish::test::runUntil(predicate, std::chrono::milliseconds(timeoutMs));
+        return nord::test::runUntil(predicate, std::chrono::milliseconds(timeoutMs));
     }
 
     bool runClient(TestClient& client, TestClient::Body body)
@@ -199,7 +199,7 @@ protected:
         return ok;
     }
 
-    cutefish::test::TemporaryDirectory m_runtimeDir;
+    nord::test::TemporaryDirectory m_runtimeDir;
     scene::Scene m_scene;
     std::unique_ptr<compositor::Compositor> m_compositor;
     std::unique_ptr<wayland::Server> m_server;
@@ -344,7 +344,7 @@ TEST_F(WaylandProtocolTest, TheCommittedBufferReachesTheSceneAndReleasesTheClien
     EXPECT_EQ(base::Size(8, 4), surface->contentSize());
     EXPECT_EQ(base::Region(base::Rect(0, 0, 8, 4)), surface->damageRegion());
 
-    cutefish::testsupport::FakeRenderer renderer;
+    nord::testsupport::FakeRenderer renderer;
     m_compositor->updateTextures(renderer);
     ASSERT_NE(nullptr, surface->node());
     ASSERT_NE(nullptr, surface->node()->texture());

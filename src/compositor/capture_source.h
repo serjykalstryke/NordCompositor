@@ -11,11 +11,11 @@
 
 #include "base/signal.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 }
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 // The owner keeps the fields current and emits changed() when the buffer
 // constraints move or the source goes away.

@@ -20,7 +20,7 @@
 #include "base/json.h"
 #include "input/dbus_export.h"
 
-namespace cutefish::computer_control {
+namespace nord::computer_control {
 namespace {
 
 constexpr auto service = "org.cutefish.ComputerControl1";

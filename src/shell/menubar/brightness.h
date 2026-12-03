@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "shell/common/pending_calls.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Brightness
 {

@@ -31,7 +31,7 @@
 #include "render/egl_renderer.h"
 #include "scene/surface_node.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 namespace {
 
@@ -201,7 +201,7 @@ compositor::Output::Subpixel DrmOutput::subpixel() const
 
 double DrmOutput::refreshRate() const
 {
-    return cutefish::backend::refreshRate(m_config.mode);
+    return nord::backend::refreshRate(m_config.mode);
 }
 
 double DrmOutput::pacingRate() const

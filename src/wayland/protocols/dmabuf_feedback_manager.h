@@ -24,16 +24,16 @@
 struct wl_client;
 struct wl_resource;
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Compositor;
 class Surface;
 }
 
-namespace cutefish::render {
+namespace nord::render {
 class DmaBufDevice;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class DmaBufFeedback;
 class DmaBufFeedbackTranche;

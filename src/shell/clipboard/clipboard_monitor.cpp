@@ -16,7 +16,7 @@
 #include "clipboard/selection.h"
 #include "clipboard/stored_source.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // The text types offered for a text, as wl-copy offers them, so X clients
 // find one through the selection bridge too.

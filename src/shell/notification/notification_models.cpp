@@ -19,10 +19,10 @@
 #include "shell/notification/notification_images.h"
 #include "shell/notification/notification_settings.h"
 
-using cutefish::i18n::tr;
-using cutefish::i18n::trn;
+using nord::i18n::tr;
+using nord::i18n::trn;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 
 // Rounds half away from zero.

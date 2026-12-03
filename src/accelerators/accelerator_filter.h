@@ -15,16 +15,16 @@
 #include "input/event_sink.h"
 #include "input/types.h"
 
-namespace cutefish::input {
+namespace nord::input {
 class XkbTracker;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 class WindowCycleController;
 class WindowManager;
 } // namespace cutefish::wm
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 class AcceleratorController;
 

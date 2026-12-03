@@ -30,7 +30,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Shell::ThemeFollower : public decoration::ThemeObserver
 {

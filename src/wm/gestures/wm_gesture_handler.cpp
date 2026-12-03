@@ -16,7 +16,7 @@
 #include "wm/desks/desks_controller.h"
 #include "wm/overview/overview_controller.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 namespace {
 

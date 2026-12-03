@@ -6,7 +6,7 @@
 
 #include "base/event_loop.h"
 
-namespace cutefish::core {
+namespace nord::core {
 
 namespace {
 

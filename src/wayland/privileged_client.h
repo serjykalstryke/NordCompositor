@@ -11,7 +11,7 @@
 #include <vector>
 #include <wayland-server-core.h>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 // Trusted is the wl_client made from the session's socketpair fd, never a client of the public socket.
 // Private globals are filtered from other registries, and their bind handlers must check isTrusted() too.

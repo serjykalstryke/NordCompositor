@@ -7,11 +7,11 @@
 
 #include "ui/geometry.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Bitmap;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class BarBackdrop
 {

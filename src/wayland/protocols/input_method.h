@@ -10,11 +10,11 @@
 #include <string>
 #include <wayland-server-core.h>
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 struct WaylandSeat;
 class InputMethodRelay;
 

@@ -10,7 +10,7 @@
 #include "ui/label.h"
 #include "ui/painter.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr int64_t kMaximum = 99;
 

@@ -15,7 +15,7 @@
 #include "wm/shell_surface.h"
 #include "wm/toplevel_drag.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 

@@ -23,7 +23,7 @@
 #include "base/signal.h"
 #include "input/types.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 enum class AcceleratorConfigResult {
     Success,

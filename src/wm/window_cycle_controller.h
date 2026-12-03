@@ -21,7 +21,7 @@
 #include "base/signal.h"
 #include "base/timer.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class MruWindowTracker;
 class Window;

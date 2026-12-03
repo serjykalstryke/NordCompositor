@@ -19,7 +19,7 @@
 #include "base/paths.h"
 #include "ui/geometry.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr char kMagic[4] = {'C', 'F', 'W', 'P'};
 static constexpr int kMaxDecodeSide = 16384;

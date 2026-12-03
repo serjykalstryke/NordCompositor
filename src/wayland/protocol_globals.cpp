@@ -56,7 +56,7 @@
 #include "wayland/security_delegate.h"
 #include "wayland/server.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 ProtocolGlobals::ProtocolGlobals(const Dependencies &dependencies)
     : m_deps(dependencies)

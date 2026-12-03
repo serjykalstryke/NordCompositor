@@ -9,7 +9,7 @@
 #include <chrono>
 #include <optional>
 
-namespace cutefish::session {
+namespace nord::session {
 class SessionController;
 
 // logind is asked to leave the key alone, or it would power the machine off.

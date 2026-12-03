@@ -36,7 +36,7 @@
 #include "core/main_loop.h"
 #include "render/egl_renderer.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 namespace {
 

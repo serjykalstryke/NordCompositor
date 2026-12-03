@@ -8,11 +8,11 @@
 #include "base/json.h"
 #include "base/timer.h"
 
-namespace cutefish::base {
+namespace nord::base {
 class EventLoop;
 }
 
-namespace cutefish::auth {
+namespace nord::auth {
 class GreetdBackend : public AuthBackend
 {
 public:

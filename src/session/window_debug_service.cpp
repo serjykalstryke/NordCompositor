@@ -20,7 +20,7 @@
 #include "wm/window_frame.h"
 #include "wm/window_manager.h"
 
-namespace cutefish::session {
+namespace nord::session {
 
 namespace {
 

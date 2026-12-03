@@ -10,7 +10,7 @@
 #include "base/strings.h"
 #include "core/logging.h"
 
-namespace cutefish::core {
+namespace nord::core {
 
 std::optional<CompositorOptions> CompositorOptions::parse(int argc, char **argv)
 {

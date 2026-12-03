@@ -12,7 +12,7 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 inline constexpr int kMinimumOnScreenArea = 30;
 

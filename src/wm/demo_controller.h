@@ -14,11 +14,11 @@
 #include "base/timer.h"
 #include "input/event_sink.h"
 
-namespace cutefish::input {
+namespace nord::input {
 class InputManager;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 class WindowManager;

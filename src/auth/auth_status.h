@@ -11,17 +11,17 @@
 #include "base/signal.h"
 #include "shell/menubar/bar_item.h"
 
-namespace cutefish::powerprofiles {
+namespace nord::powerprofiles {
 class PowerProfiles;
 } // namespace cutefish::powerprofiles
 
-namespace cutefish::shell {
+namespace nord::shell {
 class Battery;
 class StatusIcon;
 class WirelessStatus;
 } // namespace cutefish::shell
 
-namespace cutefish::auth {
+namespace nord::auth {
 
 class AuthStatus final : public ui::View, public shell::BarContext
 {

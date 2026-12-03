@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <iterator>
 
-namespace cutefish::scene::motion {
+namespace nord::scene::motion {
 
 void FingerTrack::add(double timeMs, double position)
 {

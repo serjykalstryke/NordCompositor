@@ -22,7 +22,7 @@
 #include "base/geometry.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 // The parent scene owns the node until its last frame.
 class WindowAnimation : public Node

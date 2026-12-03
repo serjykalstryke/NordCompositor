@@ -11,7 +11,7 @@
 #include <functional>
 #include <memory>
 
-namespace cutefish::display {
+namespace nord::display {
 
 class DisplayTopologyCoordinator
 {

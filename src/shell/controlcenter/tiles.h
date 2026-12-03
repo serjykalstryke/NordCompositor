@@ -15,13 +15,13 @@
 #include "ui/icon.h"
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Animation;
 class ImageView;
 class Label;
 } // namespace cutefish::ui
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class SvgIcon : public ui::View
 {

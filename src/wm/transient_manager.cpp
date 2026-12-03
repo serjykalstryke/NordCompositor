@@ -10,7 +10,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_observer.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 bool TransientManager::wouldCreateCycle(const Window *child, const Window *parent)
 {

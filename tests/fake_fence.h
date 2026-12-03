@@ -12,7 +12,7 @@
 
 #include "render/sync_fence.h"
 
-namespace cutefish::testsupport {
+namespace nord::testsupport {
 
 // A pipe read end stands in for a sync_file: poll() sees it unsignalled until something is written.
 class FakeFence

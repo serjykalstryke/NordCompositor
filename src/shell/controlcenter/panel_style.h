@@ -11,11 +11,11 @@
 #include "render/glass.h"
 #include "ui/geometry.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Painter;
 }
 
-namespace cutefish::shell::panel {
+namespace nord::shell::panel {
 
 inline constexpr double kPopupMargin = 6;
 inline constexpr double kPanelRadius = 16;

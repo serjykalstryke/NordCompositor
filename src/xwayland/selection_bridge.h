@@ -14,7 +14,7 @@
 #include <memory>
 #include <xcb/xcb.h>
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 
 class SelectionBridge
 {

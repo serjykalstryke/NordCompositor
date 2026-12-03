@@ -19,7 +19,7 @@
 #include "render/texture.h"
 #include "wayland/server_util.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 

@@ -11,7 +11,7 @@
 
 #include <xkbcommon/xkbcommon-keysyms.h>
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 namespace {
 

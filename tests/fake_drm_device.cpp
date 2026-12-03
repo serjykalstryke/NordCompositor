@@ -9,7 +9,7 @@
 
 #include <xf86drmMode.h>
 
-namespace cutefish::testing {
+namespace nord::testing {
 
 size_t FakeDrmDevice::countCommits(bool testOnly) const
 {

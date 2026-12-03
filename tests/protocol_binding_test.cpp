@@ -39,8 +39,8 @@
 #include "wayland/server.h"
 #include "wm/window_manager.h"
 
-using namespace cutefish;
-using cutefish::testing::knownInterfaces;
+using namespace nord;
+using nord::testing::knownInterfaces;
 
 namespace {
 
@@ -95,12 +95,12 @@ protected:
         ASSERT_TRUE(m_home.isValid());
         for (const char *variable : {"XDG_DATA_HOME", "XDG_RUNTIME_DIR"})
             setenv(variable, m_home.path().c_str(), 1);
-        cutefish::setConfigHomeForTesting(m_home.path());
+        nord::setConfigHomeForTesting(m_home.path());
 
-        m_scene.setSize(cutefish::base::Size(1280, 800));
-        m_manager.setBounds(cutefish::base::Size(1280, 800));
-        m_windowManager.setOutputBounds(cutefish::base::Rect(0, 0, 1280, 800));
-        m_output.pixelSize = cutefish::base::Size(1280, 800);
+        m_scene.setSize(nord::base::Size(1280, 800));
+        m_manager.setBounds(nord::base::Size(1280, 800));
+        m_windowManager.setOutputBounds(nord::base::Rect(0, 0, 1280, 800));
+        m_output.pixelSize = nord::base::Size(1280, 800);
         m_output.refreshMilliHz = 60000;
 
         wayland::ProtocolGlobals::Dependencies dependencies;

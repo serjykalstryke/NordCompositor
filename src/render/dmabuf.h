@@ -21,7 +21,7 @@
 #include "render/texture.h"
 #include "base/geometry.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 // linux-dmabuf allows at most four planes per buffer.
 constexpr size_t kMaxDmaBufPlanes = 4;

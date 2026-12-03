@@ -20,7 +20,7 @@
 
 #include "render/texture.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 class ShmBuffer;
 

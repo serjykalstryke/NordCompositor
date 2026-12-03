@@ -11,7 +11,7 @@
 #include "wayland/server_util.h"
 #include "xwayland-shell-v1-server-protocol.h"
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 namespace {
 
 void destroy(wl_client*, wl_resource* resource)

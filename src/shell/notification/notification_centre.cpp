@@ -26,10 +26,10 @@
 #include "ui/theme.h"
 #include "toolkit/compositor_colors.h"
 
-using cutefish::i18n::tr;
-using cutefish::i18n::trn;
+using nord::i18n::tr;
+using nord::i18n::trn;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static ui::Color cardColor()
 {
@@ -612,7 +612,7 @@ void NotificationCentre::build(const Placement &placement)
     m_clear->onWidthChanged = [this] { m_content->requestLayout(); };
     m_scroll = content->addChild<ui::ScrollView>();
     m_scroll->setElastic(false);
-    m_scroll->setBottomCornerRadius(kRadius);
+    m_scroll->setCornerRadius(kRadius);
     m_list = m_scroll->setContent<List>(this, window);
     m_empty = content->addChild<ui::Label>(tr("No Notifications"));
     m_empty->setElide(ui::Label::Elide::None);

@@ -24,7 +24,7 @@
 #include "wm/shell_surface.h"
 #include "wm/window.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Holds no pixels of its own and owes no release to anybody.
 class PanelBuffer final : public compositor::Buffer

@@ -16,7 +16,7 @@
 #include "wayland/protocols/dbus_address.h"
 #include "wayland/server_util.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 
 // Version 2 and later change how GTK tiles, focuses and moves its windows.

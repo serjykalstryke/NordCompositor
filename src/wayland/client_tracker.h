@@ -13,7 +13,7 @@
 #include <memory>
 #include <unordered_map>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 // Resources of a wl_client are freed while it is destroyed, so they must not be accessed once that begins.
 class ClientTracker

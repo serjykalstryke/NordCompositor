@@ -19,7 +19,7 @@
 #include <gtest/gtest.h>
 #include <optional>
 
-using namespace cutefish;
+using namespace nord;
 namespace dbus = base::dbus;
 
 namespace {

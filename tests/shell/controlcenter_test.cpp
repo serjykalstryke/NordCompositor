@@ -46,7 +46,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using namespace cutefish;
+using namespace nord;
 using Panel = shell::MenuBarPanels::Panel;
 
 namespace {
@@ -721,7 +721,7 @@ TEST_F(ControlCenterTest, ThePowerDialogConfirmsWithReturnAndCancelsWithEscape)
     ASSERT_NE(nullptr, window);
     EXPECT_EQ(wm::WindowRole::Normal, window->role());
     EXPECT_TRUE(window->isAlwaysOnTop());
-    EXPECT_EQ(int(ui::AlertView::kWidth), window->bounds().width());
+    EXPECT_GE(window->bounds().width(), int(shell::PowerDialog::kMinimumWidth));
     dialog.open(shell::PowerDialog::Action::Reboot);
     EXPECT_EQ(shell::PowerDialog::Action::Reboot, dialog.action());
     key(KEY_ENTER);

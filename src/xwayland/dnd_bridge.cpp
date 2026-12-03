@@ -19,7 +19,7 @@
 #include "input/seat.h"
 #include "wm/window_manager.h"
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 namespace {
 
 constexpr uint32_t kMinXdndVersion = 3;

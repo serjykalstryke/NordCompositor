@@ -26,7 +26,7 @@
 #include "core/logging.h"
 #include "scene/surface_node.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 namespace {
 

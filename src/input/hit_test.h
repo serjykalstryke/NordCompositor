@@ -11,16 +11,16 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Compositor;
 class Surface;
 } // namespace cutefish::compositor
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 
 class SessionGate;
 

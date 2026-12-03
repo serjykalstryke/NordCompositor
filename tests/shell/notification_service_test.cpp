@@ -24,7 +24,7 @@
 #include "temporary_directory.h"
 #include "ui/bitmap.h"
 
-using namespace cutefish;
+using namespace nord;
 namespace dbus = base::dbus;
 using shell::Notification;
 using shell::NotificationServer;

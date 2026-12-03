@@ -20,7 +20,7 @@
 #include "ui/painter.h"
 #include "ui/window.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class AppMenusView::Entry final : public BarItem
 {

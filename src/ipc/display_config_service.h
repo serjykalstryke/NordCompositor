@@ -19,7 +19,7 @@
 #include "display/display_configuration_controller.h"
 #include "ipc/display_dbus_types.h"
 
-namespace cutefish::display::ipc {
+namespace nord::display::ipc {
 
 // org.cutefish.DisplayConfig1 at /org/cutefish/DisplayConfig1.
 class DisplayConfigService

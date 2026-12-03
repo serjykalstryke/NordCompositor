@@ -15,13 +15,13 @@
 #include "base/timer.h"
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Animation;
 class ColumnLayout;
 class Window;
 } // namespace cutefish::ui
 
-namespace cutefish::auth {
+namespace nord::auth {
 
 class AuthController;
 class ChoiceMenu;

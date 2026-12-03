@@ -16,23 +16,23 @@ struct wl_display;
 struct wl_global;
 struct wl_resource;
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class CaptureSource;
 }
 
-namespace cutefish::render {
+namespace nord::render {
 class Renderer;
 }
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 }
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Bitmap;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class ImageCaptureManager
 {

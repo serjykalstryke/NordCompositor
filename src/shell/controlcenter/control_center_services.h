@@ -12,7 +12,7 @@
 
 #include "base/signal.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 struct WirelessNetwork {
     enum class State {

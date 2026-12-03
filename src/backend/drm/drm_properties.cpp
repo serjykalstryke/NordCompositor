@@ -6,7 +6,7 @@
 
 #include <xf86drmMode.h>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 DrmPropertyMap DrmPropertyMap::fromObject(int fd, uint32_t objectId, uint32_t objectType)
 {

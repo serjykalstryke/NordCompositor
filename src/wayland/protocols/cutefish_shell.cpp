@@ -21,13 +21,13 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 
-using cutefish::wm::FocusPolicy;
-using cutefish::wm::ShellWindowMetadata;
-using cutefish::wm::WindowRole;
+using nord::wm::FocusPolicy;
+using nord::wm::ShellWindowMetadata;
+using nord::wm::WindowRole;
 
 std::optional<WindowRole> roleFromWayland(uint32_t role)
 {

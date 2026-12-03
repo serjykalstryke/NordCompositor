@@ -8,7 +8,7 @@
 
 #include "wm/shadow_types.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 const char *toString(ShadowElevation elevation)
 {

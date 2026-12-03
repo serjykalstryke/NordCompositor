@@ -28,10 +28,10 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 using Clock = std::chrono::steady_clock;
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
 static const ui::Color kWhite {255, 255, 255, 255};
 static constexpr std::chrono::milliseconds kSlideDuration {300};

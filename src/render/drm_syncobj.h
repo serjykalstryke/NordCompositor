@@ -11,7 +11,7 @@
 #include "core/scoped_fd.h"
 #include "render/sync_fence.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 class DrmSyncobj
 {

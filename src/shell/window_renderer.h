@@ -10,7 +10,7 @@
 
 #include "compositor/compositor.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ShellWindow;
 

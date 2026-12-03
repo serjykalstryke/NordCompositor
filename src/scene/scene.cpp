@@ -9,7 +9,7 @@
 #include "scene/overlay_candidate.h"
 #include "base/region.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 Scene::Scene()
     : m_root(std::make_unique<Node>("root"))

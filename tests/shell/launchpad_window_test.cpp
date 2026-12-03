@@ -45,7 +45,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 
@@ -683,7 +683,7 @@ TEST_F(LaunchpadWindowTest, AFolderPastItsRowsPagesSidewaysWithDots)
     const double dotSize = view()->metrics().indicatorDotSize;
     EXPECT_DOUBLE_EQ(3 * view()->metrics().cellSpacing, dots[0].y - dotSize / 2 - panel.bottom());
     const ui::TextField *name = folder->nameField();
-    EXPECT_DOUBLE_EQ(4 * view()->metrics().cellSpacing, panel.y - (name->geometry().y + name->baseline()));
+    EXPECT_DOUBLE_EQ(4 * view()->metrics().cellSpacing, panel.y - (name->geometry().y + name->geometry().height));
     EXPECT_EQ(dots[0].y, dots[1].y);
     EXPECT_NEAR(panel.x + panel.width / 2, (dots[0].x + dots[1].x) / 2, 0.5);
     EXPECT_EQ(0, folder->edgeAt({panel.x + 2, panel.y + panel.height / 2}));

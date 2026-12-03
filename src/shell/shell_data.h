@@ -10,7 +10,7 @@
 
 #include "render/glass.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 std::string shellDataFile(std::string_view name);
 void setShellDataDirectoryForTesting(std::string directory);

@@ -21,13 +21,13 @@ struct wl_client;
 struct wl_display;
 struct wl_global;
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 struct Output;
 class Surface;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 void forEachOutputBinding(wl_client *client,
                           const std::shared_ptr<render::PresentationOutput> &output,

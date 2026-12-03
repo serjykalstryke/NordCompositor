@@ -12,11 +12,11 @@
 #include "shell/menubar/bar_item.h"
 #include "shell/menubar/menu_bar_panels.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class RowLayout;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class Battery;
 

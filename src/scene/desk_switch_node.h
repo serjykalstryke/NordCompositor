@@ -23,7 +23,7 @@
 #include "scene/node.h"
 #include "base/geometry.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 // Positions are in desk frames: frame k of the strip is fully on screen at position k.
 class DeskSwitchNode : public Node

@@ -7,7 +7,7 @@
 
 #include <string>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Touches the disk: call it on the file thread or a worker.
 std::string mimeIconNameForFile(const std::string &path);

@@ -11,7 +11,7 @@
 
 #include "base/dbus.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // The session's services are not D-Bus activatable and start after the
 // compositor: `appeared` runs each time `name` gets an owner.

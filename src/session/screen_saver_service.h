@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::session {
+namespace nord::session {
 class SessionController;
 
 // A second object at either path fails to register.

@@ -19,9 +19,9 @@
 #include "base/timer.h"
 #include "ipc/display_dbus_types.h"
 
-namespace ipc = cutefish::display::ipc;
-namespace base = cutefish::base;
-namespace dbus = cutefish::base::dbus;
+namespace ipc = nord::display::ipc;
+namespace base = nord::base;
+namespace dbus = nord::base::dbus;
 using base::json::Value;
 
 namespace {

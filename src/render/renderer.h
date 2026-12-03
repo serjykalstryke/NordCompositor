@@ -29,7 +29,7 @@
 #include "ui/bitmap.h"
 #include "ui/path.h"
 
-namespace cutefish::render {
+namespace nord::render {
 
 struct Color {
     float r = 0.0f;

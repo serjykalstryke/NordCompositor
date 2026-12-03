@@ -15,7 +15,7 @@
 #include "scene/desk_switch_node.h"
 #include "base/geometry.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 class SlideOutNode : public Node
 {

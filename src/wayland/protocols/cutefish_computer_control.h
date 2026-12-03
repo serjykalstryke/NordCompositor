@@ -9,11 +9,11 @@
 
 #include <wayland-server-core.h>
 
-namespace cutefish::computer_control {
+namespace nord::computer_control {
 class Controller;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class WaylandComputerControl
 {

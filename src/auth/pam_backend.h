@@ -12,7 +12,7 @@
 #include <memory>
 #include <vector>
 
-namespace cutefish::auth {
+namespace nord::auth {
 class PamBackend : public AuthBackend
 {
 public:

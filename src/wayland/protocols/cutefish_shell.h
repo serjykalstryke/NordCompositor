@@ -9,11 +9,11 @@
 
 #include <cstdint>
 
-namespace cutefish::wm {
+namespace nord::wm {
 class WindowManager;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class PrivilegedClients;
 

@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Halves round up.
 static int jsRound(double value)

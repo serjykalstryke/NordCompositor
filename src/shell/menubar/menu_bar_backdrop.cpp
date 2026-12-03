@@ -6,7 +6,7 @@
 
 #include "shell/wallpaper/wallpaper.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 MenuBarBackdrop::MenuBarBackdrop() = default;
 

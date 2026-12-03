@@ -10,7 +10,7 @@
 #include "base/file_watcher.h"
 #include "base/settings.h"
 
-namespace cutefish::cursor {
+namespace nord::cursor {
 class Cursor;
 
 class Preferences

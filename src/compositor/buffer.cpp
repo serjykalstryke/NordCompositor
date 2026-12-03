@@ -12,7 +12,7 @@
 #include "compositor/shm_pool.h"
 #include "core/logging.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 Buffer::Buffer() = default;
 

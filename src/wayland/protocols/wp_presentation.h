@@ -10,6 +10,6 @@
 struct wl_display;
 struct wl_global;
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 wl_global* createPresentationGlobal(wl_display* display);
 }

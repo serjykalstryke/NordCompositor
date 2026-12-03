@@ -14,7 +14,7 @@
 #include "accelerators/accelerator.h"
 #include "accelerators/accelerator_map.h"
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 class AcceleratorTarget
 {

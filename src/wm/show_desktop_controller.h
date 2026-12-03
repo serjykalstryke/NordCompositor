@@ -13,7 +13,7 @@
 #include "wm/desks/desks_controller.h"
 #include "wm/window_observer.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 class WindowManager;

@@ -20,12 +20,12 @@
 #include "base/json.h"
 #include "base/signal.h"
 
-namespace cutefish::input {
+namespace nord::input {
 class DBusExport;
 class XkbTracker;
 }
 
-namespace cutefish::accelerators {
+namespace nord::accelerators {
 
 class AcceleratorController;
 

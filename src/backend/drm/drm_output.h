@@ -36,14 +36,14 @@
 struct gbm_bo;
 struct gbm_surface;
 
-namespace cutefish::render {
+namespace nord::render {
 
 class EglRenderer;
 class EglRenderTarget;
 class Renderer;
 } // namespace cutefish::render
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 class DrmBackend;
 class DrmCursor;

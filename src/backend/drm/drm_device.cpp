@@ -20,7 +20,7 @@
 
 #include "core/logging.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 namespace {
 

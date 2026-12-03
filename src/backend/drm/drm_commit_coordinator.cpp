@@ -11,7 +11,7 @@
 #include <map>
 #include <xf86drmMode.h>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 DrmCommitCoordinator::DrmCommitCoordinator(DrmDeviceApi *device)
     : m_device(device)

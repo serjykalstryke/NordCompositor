@@ -15,7 +15,7 @@
 #include "display/mirror_transform.h"
 #include "render/cursor_sink.h"
 
-namespace cutefish::cursor {
+namespace nord::cursor {
 
 class OutputCursorRouter final : public render::CursorSink
 {

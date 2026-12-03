@@ -9,7 +9,7 @@
 
 #include "shell/common/task_windows.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 TaskManager::TaskManager(TaskWindows &windows, Applications &applications, CommandReader commandReader,
                          ParentReader parentReader)

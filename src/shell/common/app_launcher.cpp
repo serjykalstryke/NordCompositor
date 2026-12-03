@@ -9,7 +9,7 @@
 #include "base/desktop_entry.h"
 #include "base/process.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // A runtime that stops answering must not hold a start for the bus's default
 // timeout.

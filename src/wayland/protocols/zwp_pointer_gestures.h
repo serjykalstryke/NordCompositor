@@ -9,7 +9,7 @@
 struct wl_display;
 struct wl_global;
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 struct WaylandSeat;
 wl_global *createPointerGesturesGlobal(wl_display *display, WaylandSeat *seat);
 } // namespace cutefish::wayland

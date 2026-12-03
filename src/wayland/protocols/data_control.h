@@ -7,7 +7,7 @@
 #include <functional>
 #include <wayland-server-core.h>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 struct WaylandSeat;
 

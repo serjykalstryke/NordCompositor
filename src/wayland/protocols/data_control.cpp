@@ -16,7 +16,7 @@
 #include "wayland/server_util.h"
 #include "wlr-data-control-unstable-v1-server-protocol.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 

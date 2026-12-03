@@ -7,11 +7,11 @@
 
 #include <wayland-server-core.h>
 
-namespace cutefish::wm {
+namespace nord::wm {
 class WindowManager;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 // With `windows`, managers hear the work areas of its outputs.
 wl_global *createWindowHintsGlobal(wl_display *display, wm::WindowManager *windows = nullptr);

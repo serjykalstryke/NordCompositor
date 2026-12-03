@@ -10,7 +10,7 @@
 #include "ui/geometry.h"
 #include "ui/view.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class BarContext;
 class MenuBar;

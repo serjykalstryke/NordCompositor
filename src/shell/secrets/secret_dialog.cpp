@@ -21,9 +21,9 @@
 #include "ui/theme.h"
 #include "wm/shell_surface.h"
 
-using cutefish::i18n::tr;
+using nord::i18n::tr;
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static constexpr double kTitleGap = 4;
 static constexpr double kButtonSpacing = 8;

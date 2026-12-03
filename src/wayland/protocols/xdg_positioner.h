@@ -12,7 +12,7 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 class WaylandPositioner
 {

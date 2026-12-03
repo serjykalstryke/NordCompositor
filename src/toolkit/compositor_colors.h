@@ -9,7 +9,7 @@
 
 #include "ui/color_provider.h"
 
-namespace cutefish::toolkit {
+namespace nord::toolkit {
 
 enum class CompositorColor : uint16_t {
     SwitcherName = uint16_t(ui::ColorId::ApplicationFirst),

@@ -8,7 +8,7 @@
 #include "decoration/decoration_theme.h"
 #include <filesystem>
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 ThemePreferences::ThemePreferences(Theme &theme)
     : m_theme(theme)

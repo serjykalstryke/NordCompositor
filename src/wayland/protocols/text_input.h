@@ -12,15 +12,15 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Surface;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 class Seat;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 struct WaylandSeat;
 
 // Application text state in text-input-v3 / input-method-v2 units: UTF-8 byte

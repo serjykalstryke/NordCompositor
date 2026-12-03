@@ -18,7 +18,7 @@
 #include "scene/window_animation.h"
 #include "base/geometry.h"
 
-namespace cutefish {
+namespace nord {
 
 namespace {
 
@@ -300,7 +300,7 @@ TEST_F(OverlayCandidateTest, DisjointBackgroundBlurDoesNotBlockUnrelatedOverlay)
 
 } // namespace cutefish
 
-namespace cutefish {
+namespace nord {
 TEST_F(OverlayCandidateTest, CroppingAndRotationFallBackAndResetRestoresPromotion)
 {
     auto *surface = addSurface(m_scene.root(), base::Rect(base::Point(), kOutputSize));
@@ -377,7 +377,7 @@ TEST_F(OverlayCandidateTest, WindowVisualEffectsBlockOnlyTheirSubtreeAndRestoreE
 
 } // namespace cutefish
 
-namespace cutefish {
+namespace nord {
 TEST_F(OverlayCandidateTest, AnimationBelowFullscreenMustAdvanceThroughComposition)
 {
     auto *animation = m_scene.root()->addChild(std::make_unique<scene::WindowAnimation>());
@@ -403,7 +403,7 @@ TEST_F(OverlayCandidateTest, ATranslucentWindowIsComposited)
 }
 } // namespace cutefish
 
-namespace cutefish {
+namespace nord {
 TEST_F(OverlayCandidateTest, AMinimizeOfAHiddenWindowStillNeedsComposition)
 {
     addSurface(m_scene.root(), base::Rect(base::Point(), kOutputSize));
@@ -421,7 +421,7 @@ TEST_F(OverlayCandidateTest, AMinimizeOfAHiddenWindowStillNeedsComposition)
 }
 } // namespace cutefish
 
-namespace cutefish {
+namespace nord {
 TEST_F(OverlayCandidateTest, InvertedDmaBufRequiresComposition)
 {
     auto *surface = addSurface(m_scene.root(), base::Rect(base::Point(), kOutputSize));

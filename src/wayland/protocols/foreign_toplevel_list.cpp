@@ -13,7 +13,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 struct ForeignToplevelList::Client {
     ForeignToplevelList *list = nullptr;

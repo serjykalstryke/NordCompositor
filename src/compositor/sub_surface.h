@@ -11,7 +11,7 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 
 class Surface;
 

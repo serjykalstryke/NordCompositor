@@ -28,15 +28,15 @@
 #include "input/key_translator.h"
 #include "input/xkb_tracker.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Compositor;
 }
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 }
 
-namespace cutefish::input {
+namespace nord::input {
 
 class Keyboard;
 class Pointer;

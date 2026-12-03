@@ -21,7 +21,7 @@
 #include "wm/types.h"
 #include "wm/window_observer.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 class WindowManager;
@@ -84,8 +84,8 @@ public:
     void onWindowTransientParentChanged(Window *window, Window *oldParent) override;
 
 private:
-    void onWindowAdded(cutefish::wm::Window *window);
-    void onWindowRemoved(cutefish::wm::Window *window);
+    void onWindowAdded(nord::wm::Window *window);
+    void onWindowRemoved(nord::wm::Window *window);
     void onPointerMoved(const base::PointF &location);
 
 private:

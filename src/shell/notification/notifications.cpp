@@ -8,7 +8,7 @@
 #include "core/preferences.h"
 #include "shell/common/file_thread.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace dbus = base::dbus;
 

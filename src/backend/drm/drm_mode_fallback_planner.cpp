@@ -11,7 +11,7 @@
 #include <deque>
 #include <set>
 
-namespace cutefish::backend {
+namespace nord::backend {
 namespace {
 
 std::vector<DrmModeCandidate> sortedModes(const DrmFallbackHead &head)

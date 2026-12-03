@@ -26,7 +26,7 @@
 #include "wayland/protocols/wl_output.h"
 #include "wayland/protocols/wl_shm.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 

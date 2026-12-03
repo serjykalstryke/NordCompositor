@@ -21,27 +21,27 @@
 #include "shell/shell.h"
 #include "ui/bitmap.h"
 
-namespace cutefish::base::dbus {
+namespace nord::base::dbus {
 class Object;
 }
 
-namespace cutefish::clipboard {
+namespace nord::clipboard {
 class SelectionController;
 }
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class CaptureSource;
 }
 
-namespace cutefish::ui {
+namespace nord::ui {
 class FileChooser;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 class Window;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class CaptureClipboard;
 class CaptureNotifier;

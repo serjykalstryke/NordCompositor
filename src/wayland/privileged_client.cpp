@@ -10,7 +10,7 @@
 
 #include "core/logging.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 PrivilegedClients::PrivilegedClients(wl_display *display)
     : m_display(display)

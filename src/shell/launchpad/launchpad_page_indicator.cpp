@@ -9,7 +9,7 @@
 
 #include "ui/painter.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static const ui::Color kWhite {255, 255, 255, 255};
 

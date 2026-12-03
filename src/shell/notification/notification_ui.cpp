@@ -9,7 +9,7 @@
 #include "shell/notification/notifications.h"
 #include "shell/shell_window.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 NotificationUi::NotificationUi(Shell *shell, std::unique_ptr<Notifications> notifications)
     : m_notifications(std::move(notifications))

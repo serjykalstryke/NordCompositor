@@ -20,11 +20,11 @@
 #include "wm/activation.h"
 #include "wm/window_observer.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 class SlideOutNode;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Desk;
 class DeskAnimationBase;

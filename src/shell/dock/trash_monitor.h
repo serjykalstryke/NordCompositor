@@ -16,7 +16,7 @@
 #include "base/thread_pool.h"
 #include "base/timer.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // Looked into on a worker, since a slow mount must not hold the compositor.
 class TrashMonitor

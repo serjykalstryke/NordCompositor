@@ -29,7 +29,7 @@
 #include "wm/window_state.h"
 #include "wm/wm_event.h"
 
-namespace cutefish::core {
+namespace nord::core {
 
 computer_control::Environment computerControlEnvironment(ComputerControlHosts hosts)
 {

@@ -13,7 +13,7 @@
 
 #include <gtest/gtest.h>
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 

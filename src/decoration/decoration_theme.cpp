@@ -9,7 +9,7 @@
 
 #include <algorithm>
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 
 namespace {
 
@@ -103,7 +103,7 @@ void Theme::setColoredWindowControls(bool colored)
     if (colored == m_coloredWindowControls)
         return;
     m_coloredWindowControls = colored;
-    m_metrics.buttonSpacing = int(colored ? ui::window_controls::kColoredSpacing : ui::window_controls::kSpacing);
+    m_metrics.buttonSpacing = int(ui::window_controls::kSpacing);
     notifyObservers();
 }
 

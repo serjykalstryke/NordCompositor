@@ -17,7 +17,7 @@
 
 #include "backend/drm/drm_device_api.h"
 
-namespace cutefish::testing {
+namespace nord::testing {
 
 class FakeDrmDevice final : public backend::DrmDeviceApi
 {

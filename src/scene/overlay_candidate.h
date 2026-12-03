@@ -20,7 +20,7 @@
 #include "render/sync_fence.h"
 #include "base/geometry.h"
 
-namespace cutefish::scene {
+namespace nord::scene {
 
 class Node;
 void removeOccludedPresentation(Node& root, const base::Size& logicalSize,

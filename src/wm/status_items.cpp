@@ -12,7 +12,7 @@
 #include "wm/shell_surface.h"
 #include "wm/window_manager.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 StatusItem::StatusItem(StatusItems *items, compositor::Surface *surface, std::string owner, Client client)
     : m_items(items)

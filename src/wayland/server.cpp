@@ -19,7 +19,7 @@
 #include "core/client_work.h"
 #include "core/logging.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 

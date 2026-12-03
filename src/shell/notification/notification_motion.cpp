@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 static double cubicBezier(double x1, double y1, double x2, double y2, double x)
 {

@@ -10,7 +10,7 @@
 
 #include "shell/dock/dock_presentation.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 namespace {
 

@@ -11,7 +11,7 @@
 #include "base/event_loop.h"
 #include "core/main_loop.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 DisplayTopologyCoordinator::DisplayTopologyCoordinator(DisplayManager *manager,
                                                        CallbackNativeDisplayDelegate *delegate,

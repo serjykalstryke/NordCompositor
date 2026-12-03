@@ -14,7 +14,7 @@
 #include <numeric>
 #include <utility>
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 namespace {
 

@@ -8,11 +8,11 @@
 #include <functional>
 #include <map>
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class Surface;
 }
 
-namespace cutefish::xwayland {
+namespace nord::xwayland {
 
 // One instance belongs to one Xwayland generation. Xwayland hands out serials
 // in increasing order, so a matched or abandoned serial cannot come back.

@@ -7,7 +7,7 @@
 
 #include "base/geometry.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 // In logical pixels.
 struct LaunchpadMetrics {

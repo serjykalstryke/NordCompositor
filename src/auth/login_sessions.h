@@ -11,7 +11,7 @@
 #include <string_view>
 #include <vector>
 
-namespace cutefish::auth {
+namespace nord::auth {
 
 // Read as cutefish-dm reads wayland-sessions entries, so both agree on what exists.
 struct LoginSession {

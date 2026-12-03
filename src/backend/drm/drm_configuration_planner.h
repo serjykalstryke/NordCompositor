@@ -12,7 +12,7 @@
 #include <optional>
 #include <vector>
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 struct DrmRouteCandidate {
     uint32_t connectorId = 0;

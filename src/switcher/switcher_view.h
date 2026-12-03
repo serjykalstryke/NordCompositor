@@ -21,33 +21,33 @@
 #include "ui/bitmap.h"
 #include "wm/window_cycle_controller.h"
 
-namespace cutefish::render {
+namespace nord::render {
 class Renderer;
 class Texture;
 } // namespace cutefish::render
 
-namespace cutefish::toolkit {
+namespace nord::toolkit {
 class PanelTexture;
 }
 
-namespace cutefish::ui {
+namespace nord::ui {
 class EmbeddedWindow;
 }
 
-namespace cutefish::decoration {
+namespace nord::decoration {
 class ShadowNode;
 class Theme;
 } // namespace cutefish::decoration
 
-namespace cutefish::scene {
+namespace nord::scene {
 class Node;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 class WindowManager;
 }
 
-namespace cutefish::switcher {
+namespace nord::switcher {
 
 class SwitcherContent;
 

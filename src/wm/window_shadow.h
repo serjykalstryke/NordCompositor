@@ -10,7 +10,7 @@
 #include "base/geometry.h"
 #include "wm/shadow_types.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 

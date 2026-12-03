@@ -17,11 +17,11 @@
 #include "shell/common/applications.h"
 #include "shell/common/list_model.h"
 
-namespace cutefish::compositor {
+namespace nord::compositor {
 class MenuModel;
 }
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class ApplicationLauncher;
 class RunningApplications;

@@ -6,7 +6,7 @@
 
 #include "shell/common/text_match.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 std::string Notification::applicationKey() const
 {

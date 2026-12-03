@@ -21,7 +21,7 @@
 #include "wayland/server_util.h"
 #include "wm/status_items.h"
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 namespace {
 
 // The executable behind a client, which names its application for the places

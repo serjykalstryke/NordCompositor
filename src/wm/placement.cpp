@@ -11,7 +11,7 @@
 
 #include <algorithm>
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 namespace {
 

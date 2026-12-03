@@ -32,7 +32,7 @@
 
 #include "egl_test_util.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 

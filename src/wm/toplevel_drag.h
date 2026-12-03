@@ -21,11 +21,11 @@
 #include "input/drag.h"
 #include "scene/window_animation.h"
 
-namespace cutefish::clipboard {
+namespace nord::clipboard {
 class DataSource;
 }
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 class Window;
 class WindowManager;

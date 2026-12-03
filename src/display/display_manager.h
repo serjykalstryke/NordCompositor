@@ -17,7 +17,7 @@
 #include "display/display_types.h"
 #include "display/mirror_transform.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 class DisplayManager
 {

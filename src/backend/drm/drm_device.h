@@ -10,7 +10,7 @@
 
 #include "backend/drm/drm_device_api.h"
 
-namespace cutefish::backend {
+namespace nord::backend {
 
 // The fd is owned by the session and the GBM device by DrmBackend.
 class DrmDevice final : public DrmDeviceApi

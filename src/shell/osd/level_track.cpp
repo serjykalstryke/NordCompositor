@@ -12,7 +12,7 @@
 #include "ui/theme.h"
 #include "toolkit/compositor_colors.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 LevelTrack::LevelTrack() = default;
 

@@ -22,11 +22,11 @@
 #include "shell/menubar/status_notifier_watcher.h"
 #include "shell/menubar/system_tray_model.h"
 
-namespace cutefish::powerprofiles {
+namespace nord::powerprofiles {
 class PowerProfiles;
 } // namespace cutefish::powerprofiles
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class TaskManager;
 

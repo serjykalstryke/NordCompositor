@@ -8,7 +8,7 @@
 #include "base/geometry.h"
 #include "compositor/surface.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 // Places as an xdg_positioner with flipping and sliding on both axes places a popup, within `workArea`.
 base::Rect placeAtAnchor(const base::Size &size, const compositor::PlacementAnchor &anchor,

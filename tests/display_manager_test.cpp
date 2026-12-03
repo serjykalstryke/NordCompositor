@@ -10,7 +10,7 @@
 
 #include "display/display_manager.h"
 
-using namespace cutefish;
+using namespace nord;
 
 namespace {
 

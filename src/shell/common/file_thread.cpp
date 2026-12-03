@@ -7,7 +7,7 @@
 #include <future>
 #include <memory>
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 base::ThreadPool &fileThread()
 {

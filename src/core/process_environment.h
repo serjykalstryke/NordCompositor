@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish {
+namespace nord {
 
 std::vector<std::string> childEnvironment();
 

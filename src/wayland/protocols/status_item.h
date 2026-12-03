@@ -7,11 +7,11 @@
 
 #include <wayland-server-core.h>
 
-namespace cutefish::wm {
+namespace nord::wm {
 class StatusItems;
 }
 
-namespace cutefish::wayland {
+namespace nord::wayland {
 
 wl_global *createStatusItemGlobal(wl_display *display, wm::StatusItems *items);
 

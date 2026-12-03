@@ -11,7 +11,7 @@
 #include "shell/launchpad/launchpad_tween.h"
 #include "ui/view.h"
 
-namespace cutefish::shell {
+namespace nord::shell {
 
 class LaunchpadPageIndicator final : public ui::View
 {

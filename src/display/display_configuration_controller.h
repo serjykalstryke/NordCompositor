@@ -16,7 +16,7 @@
 #include "display/display_manager.h"
 #include "display/display_preferences.h"
 
-namespace cutefish::display {
+namespace nord::display {
 
 class DisplayConfigurationController
 {

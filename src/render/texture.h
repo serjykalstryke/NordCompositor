@@ -9,7 +9,7 @@
 #include "base/geometry.h"
 
 
-namespace cutefish::render {
+namespace nord::render {
 
 // In increasing address order; wl_shm's ARGB8888 is Bgra8888 here. Alpha is
 // premultiplied.

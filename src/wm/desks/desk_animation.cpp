@@ -17,7 +17,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace cutefish::wm {
+namespace nord::wm {
 
 DeskAnimationBase::DeskAnimationBase(DesksController *controller, int endingDesk,
                                      bool isContinuousGestureAnimation)
