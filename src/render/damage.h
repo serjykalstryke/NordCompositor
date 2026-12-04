@@ -36,6 +36,13 @@ inline float backdropQuality(const GlassParams &glass, double scale)
     return quality;
 }
 
+inline int backdropSamplePadding(const GlassParams &glass, double scale)
+{
+    // Allow for the output-aligned capture texels and the surface's pixel snap.
+    const double texel = glass.enabled ? 1.0 / backdropQuality(glass, scale) : 1.0;
+    return kBackdropBlurSupport + int(std::ceil((texel + 1) / scale));
+}
+
 inline int backdropKernelReach(const GlassParams &glass, double scale)
 {
     const float sigma =

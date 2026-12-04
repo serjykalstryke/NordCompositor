@@ -332,6 +332,43 @@ TEST_F(RenderInternals, BackdropSamplesWhatIsUnderItOnARotatedOutput)
     EXPECT_EQ(glGetError(), GL_NO_ERROR);
 }
 
+TEST_F(RenderInternals, MovingGlassKeepsItsBackdropSamplesAligned)
+{
+    const base::Rect layout(0, 0, 256, 256);
+    const OutputRenderContext context {"test", layout, layout.size(), 1, 0, 1};
+    GlassParams glass;
+    glass.enabled = true;
+    glass.blurSigma = 24;
+    glass.displacement = 0;
+    glass.tintAlpha = 0;
+
+    const auto frame = [&](int x) {
+        return renderer->captureImage(context, layout.size(), [&] {
+            renderer->clear({0, 0, 0, 1});
+            for (int column = 0; column < layout.width(); column += 8)
+                renderer->fillRect({column, 0, 4, layout.height()}, {1, 1, 1, 1});
+            const base::Rect lens(x, 80, 60, 96);
+            ui::Path shape;
+            shape.addRoundedRect(ui::fromBase(base::RectF(lens)), 8, 8);
+            renderer->drawBackgroundBlur(lens, 8, layout, glass, shape);
+        });
+    };
+
+    // A lens-local grid alternates between the black and white stripes as
+    // it moves. The same screen pixel should keep the same blurred value.
+    const auto original = frame(94);
+    ASSERT_FALSE(original.isNull());
+    const int reference = test::red(original.pixel(122, 128));
+    ASSERT_GT(reference, 32);
+    ASSERT_LT(reference, 224);
+    for (int x = 95; x <= 101; ++x) {
+        const auto moved = frame(x);
+        ASSERT_FALSE(moved.isNull());
+        EXPECT_LE(std::abs(test::red(moved.pixel(122, 128)) - reference), 1) << x;
+    }
+    EXPECT_EQ(glGetError(), GL_NO_ERROR);
+}
+
 TEST_F(RenderInternals, CachedBackdropMasksAndScratchMatchAFreshDraw)
 {
     const base::Rect layout(0, 0, 64, 48);

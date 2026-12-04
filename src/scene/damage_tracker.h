@@ -179,7 +179,7 @@ private:
                     filtered |= absolute.intersects(viewport);
                 } else {
                     const base::Rect blurred = surface->subsurfaceBlurRect().translated(node.absolutePosition());
-                    const int halo = render::kBackdropBlurSupport + int(std::ceil(2 / scale));
+                    const int halo = render::backdropSamplePadding(surface->subsurfaceBlurFill(), scale);
                     const base::Rect sampled = blurred.adjusted(-halo, -halo, halo, halo);
                     const uint64_t owner = surface->subsurfaceBlurId();
                     const base::Rect outside = backdropChanged
@@ -204,7 +204,7 @@ private:
                     if (transform != 0 || scale <= 0) {
                         filtered |= blurred.intersects(viewport);
                     } else {
-                        const int halo = render::kBackdropBlurSupport + int(std::ceil(2 / scale));
+                        const int halo = render::backdropSamplePadding(surface->glass(), scale);
                         const base::Rect sampled = blurred.adjusted(-halo, -halo, halo, halo);
                         const base::Rect outside = backdropChanged
                                 ? backdropChanged(node.damageId(), sampled).intersected(sampled)
