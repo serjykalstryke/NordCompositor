@@ -177,7 +177,7 @@ TEST(Damage, ABlurIsRedoneOnlyWhereItReadsTheChange)
         const base::Rect viewport(0, 0, 1000, 800);
         tracker.update(root, viewport);
         beside->setPosition({720, 320});
-        const int halo = render::kBackdropBlurSupport + 2;
+        const int halo = render::backdropSamplePadding(glass, 1);
         const base::Rect sampled = base::Rect(100, 100, 600, 400).adjusted(-halo, -halo, halo, halo);
         const auto [shown, read] = render::backdropReach(glass, 1);
         const base::Rect changed(720, 300, 10, 30);
@@ -316,7 +316,7 @@ TEST(Damage, OpaqueBackdropSkipsBlurDamageUnlessExempt)
     const auto kept = [](uint64_t) {
         return true;
     };
-    const int halo = render::kBackdropBlurSupport + 2;
+    const int halo = render::backdropSamplePadding(dock, 1);
     EXPECT_EQ(tracker.samples(),
               (std::vector<base::Rect> {base::Rect(300, 0, 100, 100).adjusted(-halo, -halo, halo, halo)}));
 

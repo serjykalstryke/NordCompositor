@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 #include "render/damage.h"
 #include "render/gaussian_kernel.h"
@@ -377,6 +378,26 @@ bool BackdropFilter::captureBackdrop(Renderer &renderer, Scratch &textures,
             && complete;
 }
 
+static base::Rect glassCaptureBounds(const base::Rect &visible, const base::Rect &output,
+                                     int halo, int texel)
+{
+    const base::Rect area = visible.adjusted(-halo, -halo, halo, halo)
+                                    .intersected(output).translated(-output.topLeft());
+    // Keep the reduced samples on the display's grid. Otherwise each movement
+    // of the lens shifts which source pixels make up the same blurred backdrop.
+    const auto aligned = [texel](int first, int last, int extent) {
+        const int limit = extent / texel * texel;
+        if (!limit)
+            return std::pair{0, extent};
+        const int start = std::min(first / texel * texel, limit - texel);
+        const int end = std::min((last + texel - 1) / texel * texel, limit);
+        return std::pair{start, end};
+    };
+    const auto [left, right] = aligned(area.left(), area.right(), output.width());
+    const auto [top, bottom] = aligned(area.top(), area.bottom(), output.height());
+    return base::Rect::fromEdges(left, top, right, bottom).translated(output.topLeft());
+}
+
 void BackdropFilter::draw(Renderer &renderer, const base::RectF &exactLens, int radius,
                           const base::Rect &clip, const GlassParams &glass, double scale,
                           const ui::Path &shape, const std::vector<BackdropSource> &sources,
@@ -405,30 +426,30 @@ void BackdropFilter::draw(Renderer &renderer, const base::RectF &exactLens, int 
     const base::Rect visibleBounds = bounds.intersected(clip).intersected(output);
     if (visibleBounds.isEmpty())
         return;
-    // Sized for the widest rounding of a fractional origin, so a moving lens
-    // keeps one set of scratch textures.
-    base::Size captured = visibleBounds.size();
-    if (scale != std::floor(scale)) {
-        base::RectF exact = exactLens;
-        if (bounds != lens)
-            exact = exact.united(ui::toBase(shape.boundingRect()).scaled(scale));
-        captured = captured.expandedTo(
-                base::Size(int(std::ceil(exact.width())) + 1, int(std::ceil(exact.height())) + 1));
-    }
     // Three sigmas, kBackdropBlurSupport at the plain blur's full size.
     const float support = glass.enabled
             ? float(kBackdropBlurSupport)
             : std::min(3 * glass.plainSigma, float(kBackdropBlurSupport));
     const int halo = base::ceilToInt(support * scale);
-    // Moved inside the output rather than cut by its edge, so its size and
-    // scratch textures stay the same near the edge.
-    base::Rect coverage(visibleBounds.topLeft() - base::Point(halo, halo),
-                   captured + base::Size(2 * halo, 2 * halo));
-    coverage.moveLeft(std::clamp(coverage.left(), output.left(),
-                                 std::max(output.left(), output.right() - coverage.width())));
-    coverage.moveTop(std::clamp(coverage.top(), output.top(),
-                                std::max(output.top(), output.bottom() - coverage.height())));
-    coverage = coverage.intersected(output);
+    base::Rect coverage;
+    if (glass.enabled) {
+        coverage = glassCaptureBounds(visibleBounds, output, halo, int(1.0f / quality));
+    } else {
+        // Keep plain blur scratch sizes stable when rounding at fractional
+        // scale or when the window approaches an edge.
+        base::Size captured = visibleBounds.size();
+        if (scale != std::floor(scale)) {
+            captured = captured.expandedTo(base::Size(int(std::ceil(exactLens.width())) + 1,
+                                                      int(std::ceil(exactLens.height())) + 1));
+        }
+        coverage = base::Rect(visibleBounds.topLeft() - base::Point(halo, halo),
+                              captured + base::Size(2 * halo, 2 * halo));
+        coverage.moveLeft(std::clamp(coverage.left(), output.left(),
+                                     std::max(output.left(), output.right() - coverage.width())));
+        coverage.moveTop(std::clamp(coverage.top(), output.top(),
+                                    std::max(output.top(), output.bottom() - coverage.height())));
+        coverage = coverage.intersected(output);
+    }
     const std::optional<Color> opaque = glass.ignoresOpaqueBackdrop ? std::nullopt : opaqueBackdrop();
     // Wide enough that the glass's sampling margin stays inside it.
     const base::Size reduced = opaque

@@ -35,6 +35,8 @@ pkg_check_modules(TitleText REQUIRED IMPORTED_TARGET harfbuzz freetype2 fontconf
 pkg_check_modules(WaylandServer REQUIRED IMPORTED_TARGET wayland-server>=1.23)
 pkg_check_modules(Libseat REQUIRED IMPORTED_TARGET libseat)
 pkg_check_modules(Libdrm REQUIRED IMPORTED_TARGET libdrm)
+set(Libdrm_TOPLEVEL_INCLUDE_DIR "${Libdrm_PREFIX}/include")
+
 pkg_check_modules(Gbm REQUIRED IMPORTED_TARGET gbm)
 pkg_check_modules(Egl REQUIRED IMPORTED_TARGET egl)
 pkg_check_modules(GlesV2 REQUIRED IMPORTED_TARGET glesv2)
@@ -277,6 +279,10 @@ add_library(cutefish-sync STATIC
     src/render/drm_syncobj.h
 )
 target_include_directories(cutefish-sync PUBLIC src)
+target_include_directories(cutefish-sync SYSTEM PUBLIC
+    "${Libdrm_TOPLEVEL_INCLUDE_DIR}"
+    ${Libdrm_INCLUDE_DIRS}
+)
 target_link_libraries(cutefish-sync PUBLIC cutefish-core PkgConfig::Libdrm)
 set_target_properties(cutefish-sync PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
@@ -730,6 +736,10 @@ add_library(cutefish-wayland-dmabuf STATIC
     src/wayland/protocols/linux_drm_syncobj.h
 )
 target_include_directories(cutefish-wayland-dmabuf PUBLIC src)
+target_include_directories(cutefish-wayland-dmabuf SYSTEM PUBLIC
+    "${Libdrm_TOPLEVEL_INCLUDE_DIR}"
+    ${Libdrm_INCLUDE_DIRS}
+)
 target_link_libraries(cutefish-wayland-dmabuf
     PUBLIC cutefish-compositor-core cutefish-wayland cutefish-protocols cutefish-sync
     PRIVATE PkgConfig::Libdrm)
@@ -784,6 +794,10 @@ add_library(cutefish-render STATIC
     src/render/texture.h
 )
 target_include_directories(cutefish-render PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_include_directories(cutefish-render SYSTEM PRIVATE
+    "${Libdrm_TOPLEVEL_INCLUDE_DIR}"
+    ${Libdrm_INCLUDE_DIRS}
+)
 target_link_libraries(cutefish-render
     PUBLIC cutefish-scene PkgConfig::Egl PkgConfig::GlesV2
     PRIVATE PkgConfig::Gbm PkgConfig::Libdrm
@@ -837,6 +851,10 @@ add_library(cutefish-backend STATIC
 target_link_libraries(cutefish-backend
     PUBLIC cutefish-core cutefish-render cutefish-input cutefish-mouse-settings PkgConfig::Libdrm
     PRIVATE PkgConfig::Libseat PkgConfig::Gbm PkgConfig::Libinput PkgConfig::Libudev
+)
+target_include_directories(cutefish-backend SYSTEM PUBLIC
+    "${Libdrm_TOPLEVEL_INCLUDE_DIR}"
+    ${Libdrm_INCLUDE_DIRS}
 )
 set_target_properties(cutefish-backend PROPERTIES POSITION_INDEPENDENT_CODE ON)
 

@@ -1,3 +1,9 @@
+#if defined(GL_FRAGMENT_PRECISION_HIGH) || defined(CUTEFISH_FRAGMENT_HIGHP)
+precision highp float;
+#else
+precision mediump float;
+#endif
+
 varying vec2 vTexCoord;
 uniform sampler2D uTexture;
 uniform vec4 uSampleRect;
