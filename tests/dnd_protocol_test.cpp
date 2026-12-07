@@ -8,6 +8,8 @@
 #include <cstring>
 #include <cstdlib>
 #include <fcntl.h>
+#include <iostream>
+#include <poll.h>
 #include <string>
 #include <sys/socket.h>
 #include <sys/un.h>
@@ -51,29 +53,6 @@ static sockaddr_un unixAddress(const std::string& path)
     return address;
 }
 
-static int createUnixListener(const std::string& path)
-{
-    const int fd = socket(
-        AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0
-    );
-
-    if (fd < 0)
-        return -1;
-
-    const auto address = unixAddress(path);
-
-    if (bind(
-            fd,
-            reinterpret_cast<const sockaddr*>(&address),
-            sizeof(address)
-        ) != 0 || listen(fd, 8) != 0) {
-        close(fd);
-        return -1;
-    }
-
-    return fd;
-}
-
 static int connectUnix(const std::string& path, int type)
 {
     const int fd = socket(
@@ -95,120 +74,6 @@ static int connectUnix(const std::string& path, int type)
     }
 
     return fd;
-}
-
-static bool sendExecutionRegistration(
-    int fd,
-    const ExecutionIdentity& identity,
-    int listenerFd
-)
-{
-    const std::string payload =
-        "NORD-EXECUTION-1\n"
-        + identity.application + "\n"
-        + identity.session;
-
-    iovec vector {
-        const_cast<char*>(payload.data()),
-        payload.size()
-    };
-
-    union {
-        char bytes[CMSG_SPACE(sizeof(int))];
-        cmsghdr alignment;
-    } ancillary {};
-
-    msghdr message {};
-
-    message.msg_iov = &vector;
-    message.msg_iovlen = 1;
-    message.msg_control = ancillary.bytes;
-    message.msg_controllen = sizeof(ancillary.bytes);
-
-    auto* header = CMSG_FIRSTHDR(&message);
-
-    header->cmsg_level = SOL_SOCKET;
-    header->cmsg_type = SCM_RIGHTS;
-    header->cmsg_len = CMSG_LEN(sizeof(int));
-
-    std::memcpy(
-        CMSG_DATA(header),
-        &listenerFd,
-        sizeof(listenerFd)
-    );
-
-    return sendmsg(
-        fd, &message, MSG_NOSIGNAL
-    ) == static_cast<ssize_t>(payload.size());
-}
-
-struct ControlPacket {
-    std::string packet;
-    std::vector<int> descriptors;
-};
-
-static bool tryReceiveControl(int fd, ControlPacket& result)
-{
-    char payload[256] {};
-
-    union {
-        char bytes[CMSG_SPACE(sizeof(int) * 4)];
-        cmsghdr alignment;
-    } ancillary {};
-
-    iovec vector {
-        payload, sizeof(payload)
-    };
-
-    msghdr message {};
-
-    message.msg_iov = &vector;
-    message.msg_iovlen = 1;
-    message.msg_control = ancillary.bytes;
-    message.msg_controllen = sizeof(ancillary.bytes);
-
-    const ssize_t received = recvmsg(
-        fd,
-        &message,
-        MSG_DONTWAIT | MSG_CMSG_CLOEXEC
-    );
-
-    if (received <= 0 ||
-        (message.msg_flags & (MSG_TRUNC | MSG_CTRUNC)))
-        return false;
-
-    result.packet.assign(
-        payload, static_cast<size_t>(received)
-    );
-
-    for (auto* header = CMSG_FIRSTHDR(&message);
-         header;
-         header = CMSG_NXTHDR(&message, header)) {
-
-        if (header->cmsg_level != SOL_SOCKET ||
-            header->cmsg_type != SCM_RIGHTS ||
-            header->cmsg_len < CMSG_LEN(0))
-            continue;
-
-        const size_t bytes =
-            header->cmsg_len - CMSG_LEN(0);
-
-        for (size_t offset = 0;
-             offset + sizeof(int) <= bytes;
-             offset += sizeof(int)) {
-            int descriptor = -1;
-
-            std::memcpy(
-                &descriptor,
-                CMSG_DATA(header) + offset,
-                sizeof(descriptor)
-            );
-
-            result.descriptors.push_back(descriptor);
-        }
-    }
-
-    return true;
 }
 
 static std::string readDescriptor(Harness& h, int fd)
@@ -251,29 +116,6 @@ static std::string readDescriptor(Harness& h, int fd)
     close(fd);
 
     return result;
-}
-
-static bool writeDescriptor(int fd, const std::string& payload)
-{
-    size_t offset = 0;
-
-    while (offset < payload.size()) {
-        const ssize_t count = write(
-            fd,
-            payload.data() + offset,
-            payload.size() - offset
-        );
-
-        if (count < 0 && errno == EINTR)
-            continue;
-
-        if (count <= 0)
-            return false;
-
-        offset += static_cast<size_t>(count);
-    }
-
-    return true;
 }
 
 static wl_client* findExecutionClient(
@@ -438,97 +280,93 @@ TEST(DndProtocol, CrossClientDropRetainsOfferUntilFinishAndDoesNotChangeClipboar
 
 TEST(DndProtocol, ExecutionRegisteredFileDropWaitsForAuthorization)
 {
+    if (!std::getenv("NORD_DND_PYTHON_WORKER"))
+        GTEST_SKIP() << "Run through the Python file-transfer integration test.";
+
     Harness h;
 
-    char directory[] = "/tmp/nord-mediated-dnd-XXXXXX";
-    ASSERT_NE(nullptr, mkdtemp(directory));
+    const char* display = std::getenv("WAYLAND_DISPLAY");
+    ASSERT_NE(nullptr, display);
+    ASSERT_NE('\0', display[0]);
 
-    const std::string root(directory);
-    const std::string controlPath = root + "/control";
-    const std::string appPath = root + "/application";
+    const std::string controlPath =
+        "/run/user/" + std::to_string(getuid())
+        + "/" + display + "-execution.control";
 
     struct Cleanup {
         nord::wayland::Server& server;
-        std::string appPath;
-        std::string root;
-
-        int controlFd = -1;
-        int listenerFd = -1;
-        int preparedFd = -1;
-        int uriFd = -1;
-        int acknowledgementFd = -1;
+        std::string controlPath;
         int recipientReadFd = -1;
+        int recipientWriteFd = -1;
 
         ~Cleanup()
         {
-            auto closeDescriptor = [](int& fd) {
-                if (fd >= 0) {
-                    close(fd);
-                    fd = -1;
-                }
-            };
+            if (recipientReadFd >= 0)
+                close(recipientReadFd);
 
-            closeDescriptor(recipientReadFd);
-            closeDescriptor(acknowledgementFd);
-            closeDescriptor(uriFd);
-            closeDescriptor(preparedFd);
-            closeDescriptor(listenerFd);
-            closeDescriptor(controlFd);
+            if (recipientWriteFd >= 0)
+                close(recipientWriteFd);
 
             if (server.executionControl())
                 server.executionControl()->shutdown();
 
-            unlink(appPath.c_str());
-            rmdir(root.c_str());
+            unlink(controlPath.c_str());
         }
-    } cleanup {h.server, appPath, root};
+    } cleanup {h.server, controlPath};
 
     ASSERT_NE(nullptr, h.server.executionControl());
-    ASSERT_TRUE(
-        h.server.executionControl()->listen(controlPath)
-    );
+    ASSERT_TRUE(h.server.executionControl()->listen(controlPath));
 
-    cleanup.controlFd = connectUnix(
-        controlPath, SOCK_SEQPACKET
-    );
+    // Tell the Python integration harness that the compositor
+    // is ready to accept a registered execution.
+    std::cout << "NORD-DND-READY" << std::endl;
 
-    ASSERT_GE(cleanup.controlFd, 0);
+    std::string endpoint;
+    std::string application;
+    std::string session;
+    std::string sourceUri;
+    std::string authorizedUri;
 
-    cleanup.listenerFd = createUnixListener(appPath);
+    // Continue dispatching Wayland events while the Python
+    // process registers its execution and supplies its endpoint.
+    const bool registrationReceived = h.until([&] {
+        pollfd input {
+            STDIN_FILENO,
+            POLLIN | POLLHUP,
+            0
+        };
 
-    ASSERT_GE(cleanup.listenerFd, 0);
+        const int ready = poll(&input, 1, 0);
+
+        if (ready < 0 && errno == EINTR)
+            return false;
+
+        if (ready <= 0 || !(input.revents & (POLLIN | POLLHUP)))
+            return false;
+
+        return std::getline(std::cin, endpoint)
+            && std::getline(std::cin, application)
+            && std::getline(std::cin, session)
+            && std::getline(std::cin, sourceUri)
+            && std::getline(std::cin, authorizedUri);
+    }, 10000);
+
+    ASSERT_TRUE(registrationReceived);
+    ASSERT_FALSE(endpoint.empty());
+    ASSERT_FALSE(application.empty());
+    ASSERT_FALSE(session.empty());
+    ASSERT_FALSE(sourceUri.empty());
+    ASSERT_FALSE(authorizedUri.empty());
 
     const ExecutionIdentity identity {
-        "nord-file-drop-test",
-        std::string(32, 'a')
+        application,
+        session
     };
-
-    ASSERT_TRUE(sendExecutionRegistration(
-        cleanup.controlFd,
-        identity,
-        cleanup.listenerFd
-    ));
-
-    close(cleanup.listenerFd);
-    cleanup.listenerFd = -1;
-
-    char acknowledgement = 0;
-
-    ASSERT_TRUE(h.until([&] {
-        return recv(
-            cleanup.controlFd,
-            &acknowledgement,
-            1,
-            MSG_DONTWAIT
-        ) == 1;
-    }));
-
-    ASSERT_EQ('1', acknowledgement);
 
     auto& sourceClient = h.addClient();
 
     Client* destination = addExecutionClient(
-        h, appPath, identity
+        h, endpoint, identity
     );
 
     ASSERT_NE(nullptr, destination);
@@ -536,45 +374,13 @@ TEST(DndProtocol, ExecutionRegisteredFileDropWaitsForAuthorization)
     map(h, sourceClient, 0);
     map(h, *destination, 150);
 
-    const std::string sourceUri =
-        "file:///home/nord/Documents/report.txt\r\n";
-
     ASSERT_NE(nullptr, startFileDrag(
-        h, sourceClient, sourceUri
+        h, sourceClient, sourceUri + "\r\n"
     ));
 
-    // Entering the registered execution prepares the
-    // transfer but must not authorize it.
+    // Entering the registered execution prepares the transfer.
     h.seat.onPointerMotion({}, {160, 10});
     h.sync(*destination);
-
-    ControlPacket prepare;
-
-    ASSERT_TRUE(h.until([&] {
-        return tryReceiveControl(
-            cleanup.controlFd, prepare
-        );
-    }));
-
-    const std::string preparePrefix =
-        "NORD-FILE-PREPARE-1 ";
-
-    ASSERT_TRUE(prepare.packet.starts_with(preparePrefix));
-
-    const std::string token =
-        prepare.packet.substr(preparePrefix.size());
-
-    ASSERT_FALSE(token.empty());
-    ASSERT_EQ(1u, prepare.descriptors.size());
-
-    cleanup.preparedFd = prepare.descriptors.front();
-
-    EXPECT_EQ(
-        sourceUri,
-        readDescriptor(h, cleanup.preparedFd)
-    );
-
-    cleanup.preparedFd = -1;
 
     ASSERT_NE(nullptr, destination->dragOffer);
 
@@ -590,19 +396,17 @@ TEST(DndProtocol, ExecutionRegisteredFileDropWaitsForAuthorization)
 
     h.sync(*destination);
 
-    // Requesting the URI during hover must not expose
-    // the authorized User Space resource yet.
+    // Request the URI while hovering. The Python worker must
+    // retain the recipient without publishing an authorized URI.
     int recipient[2];
 
     ASSERT_EQ(
         0,
-        pipe2(
-            recipient,
-            O_CLOEXEC | O_NONBLOCK
-        )
+        pipe2(recipient, O_CLOEXEC | O_NONBLOCK)
     );
 
     cleanup.recipientReadFd = recipient[0];
+    cleanup.recipientWriteFd = recipient[1];
 
     wl_data_offer_receive(
         destination->dragOffer,
@@ -610,26 +414,10 @@ TEST(DndProtocol, ExecutionRegisteredFileDropWaitsForAuthorization)
         recipient[1]
     );
 
-    close(recipient[1]);
+    close(cleanup.recipientWriteFd);
+    cleanup.recipientWriteFd = -1;
 
     h.sync(*destination);
-
-    ControlPacket uriRequest;
-
-    ASSERT_TRUE(h.until([&] {
-        return tryReceiveControl(
-            cleanup.controlFd, uriRequest
-        );
-    }));
-
-    EXPECT_EQ(
-        "NORD-FILE-URI-1 " + token,
-        uriRequest.packet
-    );
-
-    ASSERT_EQ(1u, uriRequest.descriptors.size());
-
-    cleanup.uriFd = uriRequest.descriptors.front();
 
     char unexpected = 0;
     errno = 0;
@@ -643,58 +431,19 @@ TEST(DndProtocol, ExecutionRegisteredFileDropWaitsForAuthorization)
         errno == EAGAIN || errno == EWOULDBLOCK
     );
 
-    // A real drop initiates the authorization commit.
+    // A real drop causes the compositor to send COMMIT.
+    // The Python worker performs authorization and provisioning.
     h.seat.onPointerButton(
         {}, {160, 10}, BTN_LEFT, false
     );
 
-    ControlPacket commit;
-
-    ASSERT_TRUE(h.until([&] {
-        return tryReceiveControl(
-            cleanup.controlFd, commit
-        );
-    }));
-
     EXPECT_EQ(
-        "NORD-FILE-COMMIT-1 " + token,
-        commit.packet
-    );
-
-    ASSERT_EQ(1u, commit.descriptors.size());
-
-    cleanup.acknowledgementFd =
-        commit.descriptors.front();
-
-    // Simulate the User API worker completing authorization,
-    // publishing the resource, and acknowledging the commit.
-    const std::string authorizedUri =
-        "file:///run/nord/user-space/Session/"
-        "0123456789abcdef0123456789abcdef/report.txt\r\n";
-
-    ASSERT_TRUE(writeDescriptor(
-        cleanup.uriFd, authorizedUri
-    ));
-
-    close(cleanup.uriFd);
-    cleanup.uriFd = -1;
-
-    ASSERT_TRUE(writeDescriptor(
-        cleanup.acknowledgementFd, "1"
-    ));
-
-    close(cleanup.acknowledgementFd);
-    cleanup.acknowledgementFd = -1;
-
-    EXPECT_EQ(
-        authorizedUri,
+        authorizedUri + "\r\n",
         readDescriptor(h, cleanup.recipientReadFd)
     );
 
     cleanup.recipientReadFd = -1;
 
-    // The compositor must not notify the destination of
-    // the drop until the authorization acknowledgement.
     ASSERT_TRUE(h.until([&] {
         return destination->drops == 1;
     }));
@@ -710,6 +459,8 @@ TEST(DndProtocol, ExecutionRegisteredFileDropWaitsForAuthorization)
     EXPECT_EQ(1u, sourceClient.finished);
     EXPECT_EQ(0u, sourceClient.cancelled);
 }
+
+
 
 TEST(DndProtocol, ViewportDestinationKeepsDragCoordinatesSurfaceLocal)
 {
