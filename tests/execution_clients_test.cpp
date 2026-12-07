@@ -6,6 +6,7 @@
 #include "wayland/execution_control.h"
 
 #include <cassert>
+#include <cerrno>
 #include <cstdlib>
 #include <cstring>
 #include <iostream>
@@ -191,6 +192,231 @@ static void expectClosed(int fd)
     ) == 0);
 }
 
+
+static wl_client* clientForIdentity(
+    wl_display* display,
+    const ExecutionClients& registry,
+    const ExecutionIdentity& expected
+)
+{
+    wl_client* client = nullptr;
+
+    wl_client_for_each(
+        client, wl_display_get_client_list(display)
+    ) {
+        const auto identity = registry.identity(client);
+
+        if (identity && *identity == expected)
+            return client;
+    }
+
+    return nullptr;
+}
+
+static void testSendFileDropRouting()
+{
+    char directory[] = "/tmp/nord-file-drop-test-XXXXXX";
+    assert(mkdtemp(directory));
+
+    const std::string root(directory);
+    const std::string controlPath = root + "/control";
+    const std::string pathA = root + "/a";
+    const std::string pathB = root + "/b";
+
+    auto* display = wl_display_create();
+    assert(display);
+
+    {
+        ExecutionClients registry(display);
+        ExecutionControl control(display, registry);
+
+        assert(control.listen(controlPath));
+
+        const ExecutionIdentity a {
+            "chatgpt", std::string(32, 'a')
+        };
+
+        const ExecutionIdentity b {
+            "firefox", std::string(32, 'b')
+        };
+
+        const int listenA = listener(pathA);
+        const int listenB = listener(pathB);
+
+        const int controlA = connectControl(controlPath);
+        const int controlB = connectControl(controlPath);
+
+        registerExecution(controlA, a, listenA);
+        registerExecution(controlB, b, listenB);
+
+        dispatchControl(display);
+
+        expectAcknowledgement(controlA);
+        expectAcknowledgement(controlB);
+
+        close(listenA);
+        close(listenB);
+
+        const int clientA = connectClient(pathA);
+        const int clientB = connectClient(pathB);
+
+        dispatchControl(display);
+
+        auto* waylandA = clientForIdentity(
+            display, registry, a
+        );
+
+        auto* waylandB = clientForIdentity(
+            display, registry, b
+        );
+
+        assert(waylandA);
+        assert(waylandB);
+
+        int transferPipe[2];
+        assert(pipe(transferPipe) == 0);
+
+        const std::string contents =
+            "Virtual User Space descriptor routing test.";
+
+        assert(write(
+            transferPipe[1],
+            contents.data(),
+            contents.size()
+        ) == static_cast<ssize_t>(contents.size()));
+
+        close(transferPipe[1]);
+
+        const std::string packet =
+            "NORD-FILE-PREPARE-1 17";
+
+        assert(control.sendFileDrop(
+            waylandA, packet, transferPipe[0]
+        ));
+
+        char received[256] {};
+
+        iovec vector {
+            received, sizeof(received)
+        };
+
+        union {
+            char bytes[CMSG_SPACE(sizeof(int) * 4)];
+            cmsghdr alignment;
+        } ancillary {};
+
+        msghdr message {};
+
+        message.msg_iov = &vector;
+        message.msg_iovlen = 1;
+        message.msg_control = ancillary.bytes;
+        message.msg_controllen = sizeof(ancillary.bytes);
+
+        const ssize_t count = recvmsg(
+            controlA, &message, MSG_DONTWAIT
+        );
+
+        assert(count == static_cast<ssize_t>(packet.size()));
+
+        assert(std::string(
+            received, static_cast<size_t>(count)
+        ) == packet);
+
+        assert(!(message.msg_flags & (
+            MSG_TRUNC | MSG_CTRUNC
+        )));
+
+        int receivedDescriptor = -1;
+        unsigned descriptorCount = 0;
+
+        for (auto* header = CMSG_FIRSTHDR(&message);
+             header;
+             header = CMSG_NXTHDR(&message, header)) {
+
+            assert(header->cmsg_level == SOL_SOCKET);
+            assert(header->cmsg_type == SCM_RIGHTS);
+
+            const size_t bytes =
+                header->cmsg_len - CMSG_LEN(0);
+
+            assert(bytes % sizeof(int) == 0);
+
+            for (size_t i = 0; i < bytes / sizeof(int); ++i) {
+                int descriptor = -1;
+
+                std::memcpy(
+                    &descriptor,
+                    CMSG_DATA(header) + i * sizeof(int),
+                    sizeof(descriptor)
+                );
+
+                ++descriptorCount;
+
+                if (receivedDescriptor < 0)
+                    receivedDescriptor = descriptor;
+                else
+                    close(descriptor);
+            }
+        }
+
+        assert(descriptorCount == 1);
+        assert(receivedDescriptor >= 0);
+
+        char contentsReceived[256] {};
+
+        const ssize_t bytesRead = read(
+            receivedDescriptor,
+            contentsReceived,
+            sizeof(contentsReceived)
+        );
+
+        assert(bytesRead == static_cast<ssize_t>(contents.size()));
+
+        assert(std::string(
+            contentsReceived,
+            static_cast<size_t>(bytesRead)
+        ) == contents);
+
+        close(receivedDescriptor);
+        close(transferPipe[0]);
+
+        // The other execution must receive nothing.
+        char unexpected = 0;
+        errno = 0;
+
+        assert(recv(
+            controlB,
+            &unexpected,
+            1,
+            MSG_DONTWAIT
+        ) == -1);
+
+        assert(errno == EAGAIN || errno == EWOULDBLOCK);
+
+        close(controlA);
+        close(controlB);
+        close(clientA);
+        close(clientB);
+
+        dispatchControl(display);
+
+        control.shutdown();
+    }
+
+    wl_display_destroy(display);
+
+    unlink(pathA.c_str());
+    unlink(pathB.c_str());
+
+    assert(rmdir(directory) == 0);
+
+    std::cout
+        << "Execution-scoped file-drop packet routing passed.\n"
+        << "SCM_RIGHTS descriptor transfer passed.\n"
+        << "Cross-execution isolation passed.\n"
+        << "=== FILE DROP ROUTING TESTS PASSED ===\n";
+}
+
 static void testControlChannel()
 {
     char directory[] = "/tmp/nord-control-test-XXXXXX";
@@ -321,6 +547,7 @@ static void testControlChannel()
 int main()
 {
     testControlChannel();
+    testSendFileDropRouting();
 
     char directory[] = "/tmp/nord-execution-test-XXXXXX";
 

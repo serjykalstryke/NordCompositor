@@ -1081,6 +1081,25 @@ if(BUILD_TESTING)
         NAME nord_execution_clients
         COMMAND nord-execution-clients-test
     )
+
+    add_executable(nord-file-transfer-bridge-test
+        tests/file_transfer_bridge_test.cpp
+        src/wayland/execution_clients.cpp
+        src/wayland/execution_control.cpp
+    )
+
+    target_include_directories(
+        nord-file-transfer-bridge-test PRIVATE src
+    )
+
+    target_link_libraries(
+        nord-file-transfer-bridge-test
+        PRIVATE PkgConfig::WaylandServer
+    )
+
+    target_compile_features(
+        nord-file-transfer-bridge-test PRIVATE cxx_std_20
+    )
 endif()
 
 # Resolve native Framework clients independently of the legacy runtime.
