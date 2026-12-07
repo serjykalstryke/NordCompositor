@@ -4,7 +4,19 @@
 
 #include <linux/input-event-codes.h>
 
+#include <cerrno>
+#include <cstring>
+#include <cstdlib>
+#include <fcntl.h>
+#include <string>
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <unistd.h>
+#include <vector>
+
 #include "clipboard_test_util.h"
+#include "wayland/execution_clients.h"
+#include "wayland/execution_control.h"
 #include "cursor/cursor.h"
 #include "fake_renderer.h"
 #include "input/drag.h"
@@ -16,7 +28,333 @@
 
 using namespace clipboard_test;
 
+
 namespace {
+
+using nord::wayland::ExecutionIdentity;
+
+static sockaddr_un unixAddress(const std::string& path)
+{
+    sockaddr_un address {};
+
+    address.sun_family = AF_UNIX;
+
+    if (path.size() >= sizeof(address.sun_path))
+        throw std::runtime_error("Unix socket path is too long.");
+
+    std::memcpy(
+        address.sun_path,
+        path.c_str(),
+        path.size() + 1
+    );
+
+    return address;
+}
+
+static int createUnixListener(const std::string& path)
+{
+    const int fd = socket(
+        AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0
+    );
+
+    if (fd < 0)
+        return -1;
+
+    const auto address = unixAddress(path);
+
+    if (bind(
+            fd,
+            reinterpret_cast<const sockaddr*>(&address),
+            sizeof(address)
+        ) != 0 || listen(fd, 8) != 0) {
+        close(fd);
+        return -1;
+    }
+
+    return fd;
+}
+
+static int connectUnix(const std::string& path, int type)
+{
+    const int fd = socket(
+        AF_UNIX, type | SOCK_CLOEXEC, 0
+    );
+
+    if (fd < 0)
+        return -1;
+
+    const auto address = unixAddress(path);
+
+    if (connect(
+            fd,
+            reinterpret_cast<const sockaddr*>(&address),
+            sizeof(address)
+        ) != 0) {
+        close(fd);
+        return -1;
+    }
+
+    return fd;
+}
+
+static bool sendExecutionRegistration(
+    int fd,
+    const ExecutionIdentity& identity,
+    int listenerFd
+)
+{
+    const std::string payload =
+        "NORD-EXECUTION-1\n"
+        + identity.application + "\n"
+        + identity.session;
+
+    iovec vector {
+        const_cast<char*>(payload.data()),
+        payload.size()
+    };
+
+    union {
+        char bytes[CMSG_SPACE(sizeof(int))];
+        cmsghdr alignment;
+    } ancillary {};
+
+    msghdr message {};
+
+    message.msg_iov = &vector;
+    message.msg_iovlen = 1;
+    message.msg_control = ancillary.bytes;
+    message.msg_controllen = sizeof(ancillary.bytes);
+
+    auto* header = CMSG_FIRSTHDR(&message);
+
+    header->cmsg_level = SOL_SOCKET;
+    header->cmsg_type = SCM_RIGHTS;
+    header->cmsg_len = CMSG_LEN(sizeof(int));
+
+    std::memcpy(
+        CMSG_DATA(header),
+        &listenerFd,
+        sizeof(listenerFd)
+    );
+
+    return sendmsg(
+        fd, &message, MSG_NOSIGNAL
+    ) == static_cast<ssize_t>(payload.size());
+}
+
+struct ControlPacket {
+    std::string packet;
+    std::vector<int> descriptors;
+};
+
+static bool tryReceiveControl(int fd, ControlPacket& result)
+{
+    char payload[256] {};
+
+    union {
+        char bytes[CMSG_SPACE(sizeof(int) * 4)];
+        cmsghdr alignment;
+    } ancillary {};
+
+    iovec vector {
+        payload, sizeof(payload)
+    };
+
+    msghdr message {};
+
+    message.msg_iov = &vector;
+    message.msg_iovlen = 1;
+    message.msg_control = ancillary.bytes;
+    message.msg_controllen = sizeof(ancillary.bytes);
+
+    const ssize_t received = recvmsg(
+        fd,
+        &message,
+        MSG_DONTWAIT | MSG_CMSG_CLOEXEC
+    );
+
+    if (received <= 0 ||
+        (message.msg_flags & (MSG_TRUNC | MSG_CTRUNC)))
+        return false;
+
+    result.packet.assign(
+        payload, static_cast<size_t>(received)
+    );
+
+    for (auto* header = CMSG_FIRSTHDR(&message);
+         header;
+         header = CMSG_NXTHDR(&message, header)) {
+
+        if (header->cmsg_level != SOL_SOCKET ||
+            header->cmsg_type != SCM_RIGHTS ||
+            header->cmsg_len < CMSG_LEN(0))
+            continue;
+
+        const size_t bytes =
+            header->cmsg_len - CMSG_LEN(0);
+
+        for (size_t offset = 0;
+             offset + sizeof(int) <= bytes;
+             offset += sizeof(int)) {
+            int descriptor = -1;
+
+            std::memcpy(
+                &descriptor,
+                CMSG_DATA(header) + offset,
+                sizeof(descriptor)
+            );
+
+            result.descriptors.push_back(descriptor);
+        }
+    }
+
+    return true;
+}
+
+static std::string readDescriptor(Harness& h, int fd)
+{
+    const int flags = fcntl(fd, F_GETFL);
+
+    if (flags < 0 || fcntl(fd, F_SETFL, flags | O_NONBLOCK) < 0) {
+        ADD_FAILURE() << "Could not make transferred descriptor nonblocking.";
+        close(fd);
+        return {};
+    }
+
+    std::string result;
+
+    const bool completed = h.until([&] {
+        char buffer[4096];
+
+        const ssize_t count = read(fd, buffer, sizeof(buffer));
+
+        if (count > 0) {
+            result.append(buffer, static_cast<size_t>(count));
+            return false;
+        }
+
+        if (count == 0)
+            return true;
+
+        if (errno == EINTR ||
+            errno == EAGAIN ||
+            errno == EWOULDBLOCK)
+            return false;
+
+        ADD_FAILURE() << "Transferred descriptor read failed: "
+                      << strerror(errno);
+
+        return true;
+    });
+
+    EXPECT_TRUE(completed);
+    close(fd);
+
+    return result;
+}
+
+static bool writeDescriptor(int fd, const std::string& payload)
+{
+    size_t offset = 0;
+
+    while (offset < payload.size()) {
+        const ssize_t count = write(
+            fd,
+            payload.data() + offset,
+            payload.size() - offset
+        );
+
+        if (count < 0 && errno == EINTR)
+            continue;
+
+        if (count <= 0)
+            return false;
+
+        offset += static_cast<size_t>(count);
+    }
+
+    return true;
+}
+
+static wl_client* findExecutionClient(
+    Harness& h,
+    const ExecutionIdentity& identity
+)
+{
+    wl_client* client = nullptr;
+
+    wl_client_for_each(
+        client,
+        wl_display_get_client_list(h.server.display())
+    ) {
+        const auto current =
+            h.server.executionClients()->identity(client);
+
+        if (current && *current == identity)
+            return client;
+    }
+
+    return nullptr;
+}
+
+static Client* addExecutionClient(
+    Harness& h,
+    const std::string& path,
+    const ExecutionIdentity& identity
+)
+{
+    const int fd = connectUnix(path, SOCK_STREAM);
+
+    if (fd < 0)
+        return nullptr;
+
+    wl_client* serverClient = nullptr;
+
+    const bool accepted = h.until([&] {
+        serverClient = findExecutionClient(h, identity);
+        return serverClient != nullptr;
+    });
+
+    if (!accepted) {
+        close(fd);
+        return nullptr;
+    }
+
+    return &h.addRegisteredClient(fd, serverClient);
+}
+
+static wl_data_source* startFileDrag(
+    Harness& h,
+    Client& source,
+    const std::string& uri
+)
+{
+    h.focus(source);
+    h.seat.onPointerMotion({}, {10, 10});
+    h.seat.onPointerButton({}, {10, 10}, BTN_LEFT, true);
+    h.sync(source);
+
+    auto* dataSource = source.source({
+        {"text/uri-list", uri}
+    });
+
+    if (source.version >= 3)
+        wl_data_source_set_actions(dataSource, 1);
+
+    wl_data_device_start_drag(
+        source.devices.front(),
+        dataSource,
+        source.surface,
+        nullptr,
+        source.buttonSerial
+    );
+
+    h.sync(source);
+
+    EXPECT_TRUE(h.seat.drag()->active());
+
+    return dataSource;
+}
 
 compositor::Surface *map(Harness &h, Client &c, int x)
 {
@@ -95,6 +433,282 @@ TEST(DndProtocol, CrossClientDropRetainsOfferUntilFinishAndDoesNotChangeClipboar
     EXPECT_EQ(1u, a.finished);
     EXPECT_EQ(0u, a.cancelled);
     EXPECT_EQ(generation, h.seat.selection()->generation());
+}
+
+
+TEST(DndProtocol, ExecutionRegisteredFileDropWaitsForAuthorization)
+{
+    Harness h;
+
+    char directory[] = "/tmp/nord-mediated-dnd-XXXXXX";
+    ASSERT_NE(nullptr, mkdtemp(directory));
+
+    const std::string root(directory);
+    const std::string controlPath = root + "/control";
+    const std::string appPath = root + "/application";
+
+    struct Cleanup {
+        nord::wayland::Server& server;
+        std::string appPath;
+        std::string root;
+
+        int controlFd = -1;
+        int listenerFd = -1;
+        int preparedFd = -1;
+        int uriFd = -1;
+        int acknowledgementFd = -1;
+        int recipientReadFd = -1;
+
+        ~Cleanup()
+        {
+            auto closeDescriptor = [](int& fd) {
+                if (fd >= 0) {
+                    close(fd);
+                    fd = -1;
+                }
+            };
+
+            closeDescriptor(recipientReadFd);
+            closeDescriptor(acknowledgementFd);
+            closeDescriptor(uriFd);
+            closeDescriptor(preparedFd);
+            closeDescriptor(listenerFd);
+            closeDescriptor(controlFd);
+
+            if (server.executionControl())
+                server.executionControl()->shutdown();
+
+            unlink(appPath.c_str());
+            rmdir(root.c_str());
+        }
+    } cleanup {h.server, appPath, root};
+
+    ASSERT_NE(nullptr, h.server.executionControl());
+    ASSERT_TRUE(
+        h.server.executionControl()->listen(controlPath)
+    );
+
+    cleanup.controlFd = connectUnix(
+        controlPath, SOCK_SEQPACKET
+    );
+
+    ASSERT_GE(cleanup.controlFd, 0);
+
+    cleanup.listenerFd = createUnixListener(appPath);
+
+    ASSERT_GE(cleanup.listenerFd, 0);
+
+    const ExecutionIdentity identity {
+        "nord-file-drop-test",
+        std::string(32, 'a')
+    };
+
+    ASSERT_TRUE(sendExecutionRegistration(
+        cleanup.controlFd,
+        identity,
+        cleanup.listenerFd
+    ));
+
+    close(cleanup.listenerFd);
+    cleanup.listenerFd = -1;
+
+    char acknowledgement = 0;
+
+    ASSERT_TRUE(h.until([&] {
+        return recv(
+            cleanup.controlFd,
+            &acknowledgement,
+            1,
+            MSG_DONTWAIT
+        ) == 1;
+    }));
+
+    ASSERT_EQ('1', acknowledgement);
+
+    auto& sourceClient = h.addClient();
+
+    Client* destination = addExecutionClient(
+        h, appPath, identity
+    );
+
+    ASSERT_NE(nullptr, destination);
+
+    map(h, sourceClient, 0);
+    map(h, *destination, 150);
+
+    const std::string sourceUri =
+        "file:///home/nord/Documents/report.txt\r\n";
+
+    ASSERT_NE(nullptr, startFileDrag(
+        h, sourceClient, sourceUri
+    ));
+
+    // Entering the registered execution prepares the
+    // transfer but must not authorize it.
+    h.seat.onPointerMotion({}, {160, 10});
+    h.sync(*destination);
+
+    ControlPacket prepare;
+
+    ASSERT_TRUE(h.until([&] {
+        return tryReceiveControl(
+            cleanup.controlFd, prepare
+        );
+    }));
+
+    const std::string preparePrefix =
+        "NORD-FILE-PREPARE-1 ";
+
+    ASSERT_TRUE(prepare.packet.starts_with(preparePrefix));
+
+    const std::string token =
+        prepare.packet.substr(preparePrefix.size());
+
+    ASSERT_FALSE(token.empty());
+    ASSERT_EQ(1u, prepare.descriptors.size());
+
+    cleanup.preparedFd = prepare.descriptors.front();
+
+    EXPECT_EQ(
+        sourceUri,
+        readDescriptor(h, cleanup.preparedFd)
+    );
+
+    cleanup.preparedFd = -1;
+
+    ASSERT_NE(nullptr, destination->dragOffer);
+
+    wl_data_offer_accept(
+        destination->dragOffer,
+        destination->dragSerial,
+        "text/uri-list"
+    );
+
+    wl_data_offer_set_actions(
+        destination->dragOffer, 1, 1
+    );
+
+    h.sync(*destination);
+
+    // Requesting the URI during hover must not expose
+    // the authorized User Space resource yet.
+    int recipient[2];
+
+    ASSERT_EQ(
+        0,
+        pipe2(
+            recipient,
+            O_CLOEXEC | O_NONBLOCK
+        )
+    );
+
+    cleanup.recipientReadFd = recipient[0];
+
+    wl_data_offer_receive(
+        destination->dragOffer,
+        "text/uri-list",
+        recipient[1]
+    );
+
+    close(recipient[1]);
+
+    h.sync(*destination);
+
+    ControlPacket uriRequest;
+
+    ASSERT_TRUE(h.until([&] {
+        return tryReceiveControl(
+            cleanup.controlFd, uriRequest
+        );
+    }));
+
+    EXPECT_EQ(
+        "NORD-FILE-URI-1 " + token,
+        uriRequest.packet
+    );
+
+    ASSERT_EQ(1u, uriRequest.descriptors.size());
+
+    cleanup.uriFd = uriRequest.descriptors.front();
+
+    char unexpected = 0;
+    errno = 0;
+
+    EXPECT_EQ(
+        -1,
+        read(cleanup.recipientReadFd, &unexpected, 1)
+    );
+
+    EXPECT_TRUE(
+        errno == EAGAIN || errno == EWOULDBLOCK
+    );
+
+    // A real drop initiates the authorization commit.
+    h.seat.onPointerButton(
+        {}, {160, 10}, BTN_LEFT, false
+    );
+
+    ControlPacket commit;
+
+    ASSERT_TRUE(h.until([&] {
+        return tryReceiveControl(
+            cleanup.controlFd, commit
+        );
+    }));
+
+    EXPECT_EQ(
+        "NORD-FILE-COMMIT-1 " + token,
+        commit.packet
+    );
+
+    ASSERT_EQ(1u, commit.descriptors.size());
+
+    cleanup.acknowledgementFd =
+        commit.descriptors.front();
+
+    // Simulate the User API worker completing authorization,
+    // publishing the resource, and acknowledging the commit.
+    const std::string authorizedUri =
+        "file:///run/nord/user-space/Session/"
+        "0123456789abcdef0123456789abcdef/report.txt\r\n";
+
+    ASSERT_TRUE(writeDescriptor(
+        cleanup.uriFd, authorizedUri
+    ));
+
+    close(cleanup.uriFd);
+    cleanup.uriFd = -1;
+
+    ASSERT_TRUE(writeDescriptor(
+        cleanup.acknowledgementFd, "1"
+    ));
+
+    close(cleanup.acknowledgementFd);
+    cleanup.acknowledgementFd = -1;
+
+    EXPECT_EQ(
+        authorizedUri,
+        readDescriptor(h, cleanup.recipientReadFd)
+    );
+
+    cleanup.recipientReadFd = -1;
+
+    // The compositor must not notify the destination of
+    // the drop until the authorization acknowledgement.
+    ASSERT_TRUE(h.until([&] {
+        return destination->drops == 1;
+    }));
+
+    EXPECT_FALSE(h.seat.drag()->active());
+
+    wl_data_offer_finish(destination->dragOffer);
+
+    h.sync(*destination);
+    h.sync(sourceClient);
+
+    EXPECT_EQ(1u, sourceClient.performed);
+    EXPECT_EQ(1u, sourceClient.finished);
+    EXPECT_EQ(0u, sourceClient.cancelled);
 }
 
 TEST(DndProtocol, ViewportDestinationKeepsDragCoordinatesSurfaceLocal)

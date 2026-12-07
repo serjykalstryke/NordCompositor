@@ -95,7 +95,25 @@ struct Client {
             close(fds[1]);
             throw std::runtime_error("wl_client_create failed");
         }
-        display = wl_display_connect_to_fd(fds[1]);
+        connectDisplay(fds[1]);
+    }
+
+    explicit Client(int clientFd, wl_client* acceptedServerClient,
+                    uint32_t version = 3)
+        : serverClient(acceptedServerClient)
+        , version(version)
+    {
+        if (!serverClient) {
+            close(clientFd);
+            throw std::runtime_error("registered wl_client is missing");
+        }
+
+        connectDisplay(clientFd);
+    }
+
+    void connectDisplay(int fd)
+    {
+        display = wl_display_connect_to_fd(fd);
         registry = wl_display_get_registry(display);
         static const wl_registry_listener listener = {
             [](void* data, wl_registry* registry, uint32_t name, const char* interface,
@@ -379,11 +397,16 @@ public:
     bool until(std::function<bool()> done, int timeout = 3000)
     {
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout);
-        while (!done() && std::chrono::steady_clock::now() < deadline) {
+        while (true) {
+            if (done())
+                return true;
+
+            if (std::chrono::steady_clock::now() >= deadline)
+                return false;
+
             pump();
             std::this_thread::sleep_for(std::chrono::microseconds(100));
         }
-        return done();
     }
 
     void sync(Client& c)
@@ -412,6 +435,22 @@ public:
         sync(c);
         c.initialize(device);
         sync(c);
+        return c;
+    }
+
+    Client& addRegisteredClient(
+        int clientFd, wl_client* serverClient, uint32_t version = 3
+    )
+    {
+        clients.push_back(std::make_unique<Client>(
+            clientFd, serverClient, version
+        ));
+
+        auto& c = *clients.back();
+        sync(c);
+        c.initialize();
+        sync(c);
+
         return c;
     }
 
