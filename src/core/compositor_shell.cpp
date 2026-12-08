@@ -1400,7 +1400,9 @@ CompositorShell::~CompositorShell()
     m_scanoutTranchesUpdate.reset();
     m_scanoutPolicy.reset();
     m_dmabufGlobal.reset();
+#ifdef CUTEFISH_ENABLE_XWAYLAND
     m_xwayland.reset();
+#endif
     if (m_globals && m_globals->inputMethodLauncher())
         m_globals->inputMethodLauncher()->setCommand({});
     if (m_server)
