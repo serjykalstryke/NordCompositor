@@ -31,7 +31,7 @@
 #include "input/seat.h"
 #include "scene/scene.h"
 #include "scene/wallpaper_node.h"
-#include "shell/wallpaper/wallpaper_cache.h"
+#include "scene/wallpaper_cache.h"
 #include "scene/screen_transition_node.h"
 #include "session/applications_service.h"
 #include "session/window_debug_service.h"

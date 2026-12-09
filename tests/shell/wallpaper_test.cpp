@@ -35,7 +35,7 @@
 #include "ui/view.h"
 #include "shell/wallpaper/bar_backdrop.h"
 #include "shell/wallpaper/wallpaper.h"
-#include "shell/wallpaper/wallpaper_cache.h"
+#include "scene/wallpaper_cache.h"
 #include "shm_test_util.h"
 #include "temporary_directory.h"
 #include "ui/bitmap.h"
