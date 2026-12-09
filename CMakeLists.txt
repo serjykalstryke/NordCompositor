@@ -161,7 +161,7 @@ cutefish_wayland_protocol(input-method-unstable-v2
     ${CUTEFISH_PRIVATE_PROTOCOL_DIR}/input-method-unstable-v2.xml)
 cutefish_wayland_protocol(virtual-keyboard-unstable-v1
     ${CUTEFISH_PRIVATE_PROTOCOL_DIR}/virtual-keyboard-unstable-v1.xml)
-add_library(cutefish-protocols STATIC
+add_library(nord-protocols STATIC
     ${text-input-unstable-v1_SOURCES}
     ${text-input-unstable-v3_SOURCES}
     ${input-method-unstable-v2_SOURCES}
@@ -193,11 +193,11 @@ add_library(cutefish-protocols STATIC
     ${cursor-shape-v1_SOURCES} ${tablet-v2_SOURCES} ${linux-dmabuf-v1_SOURCES}
     ${linux-drm-syncobj-v1_SOURCES} ${cutefish-shell-v1_SOURCES}
     ${cutefish-computer-control-v1_SOURCES})
-target_include_directories(cutefish-protocols PUBLIC ${CUTEFISH_PROTOCOL_DIR})
-target_link_libraries(cutefish-protocols PUBLIC PkgConfig::WaylandServer)
-set_target_properties(cutefish-protocols PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-protocols PUBLIC ${CUTEFISH_PROTOCOL_DIR})
+target_link_libraries(nord-protocols PUBLIC PkgConfig::WaylandServer)
+set_target_properties(nord-protocols PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-core STATIC
+add_library(nord-core STATIC
     src/core/logging.cpp
     src/core/logging.h
     src/core/main_loop.cpp
@@ -207,11 +207,11 @@ add_library(cutefish-core STATIC
     src/core/process_environment.cpp
     src/core/process_environment.h
 )
-target_include_directories(cutefish-core PUBLIC src)
-target_link_libraries(cutefish-core PUBLIC Nord::ToolkitBase)
-set_target_properties(cutefish-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-core PUBLIC src)
+target_link_libraries(nord-core PUBLIC Nord::ToolkitBase)
+set_target_properties(nord-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-display STATIC
+add_library(nord-display STATIC
     src/display/callback_native_display_delegate.cpp
     src/display/callback_native_display_delegate.h
     src/display/display_configuration_controller.cpp
@@ -244,21 +244,21 @@ add_library(cutefish-display STATIC
     src/display/recommended_scale.cpp
     src/display/recommended_scale.h
 )
-target_include_directories(cutefish-display PUBLIC src)
-target_link_libraries(cutefish-display PUBLIC cutefish-core Nord::ToolkitBase)
-set_target_properties(cutefish-display PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-display PUBLIC src)
+target_link_libraries(nord-display PUBLIC nord-core Nord::ToolkitBase)
+set_target_properties(nord-display PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-display-ipc STATIC
+add_library(nord-display-ipc STATIC
     src/ipc/display_config_service.cpp
     src/ipc/display_config_service.h
     src/ipc/display_dbus_types.cpp
     src/ipc/display_dbus_types.h
 )
-target_include_directories(cutefish-display-ipc PUBLIC src)
-target_link_libraries(cutefish-display-ipc PUBLIC cutefish-display)
-set_target_properties(cutefish-display-ipc PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-display-ipc PUBLIC src)
+target_link_libraries(nord-display-ipc PUBLIC nord-display)
+set_target_properties(nord-display-ipc PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-wayland STATIC
+add_library(nord-wayland STATIC
     src/wayland/client_tracker.cpp
     src/wayland/execution_clients.cpp
     src/wayland/execution_clients.h
@@ -277,25 +277,25 @@ add_library(cutefish-wayland STATIC
     src/wayland/security_delegate.h
 )
 
-target_include_directories(cutefish-wayland PUBLIC src)
-target_link_libraries(cutefish-wayland PUBLIC cutefish-core PkgConfig::WaylandServer)
-set_target_properties(cutefish-wayland PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-wayland PUBLIC src)
+target_link_libraries(nord-wayland PUBLIC nord-core PkgConfig::WaylandServer)
+set_target_properties(nord-wayland PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-sync STATIC
+add_library(nord-sync STATIC
     src/render/sync_fence.cpp
     src/render/sync_fence.h
     src/render/drm_syncobj.cpp
     src/render/drm_syncobj.h
 )
-target_include_directories(cutefish-sync PUBLIC src)
-target_include_directories(cutefish-sync SYSTEM PUBLIC
+target_include_directories(nord-sync PUBLIC src)
+target_include_directories(nord-sync SYSTEM PUBLIC
     "${Libdrm_TOPLEVEL_INCLUDE_DIR}"
     ${Libdrm_INCLUDE_DIRS}
 )
-target_link_libraries(cutefish-sync PUBLIC cutefish-core PkgConfig::Libdrm)
-set_target_properties(cutefish-sync PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(nord-sync PUBLIC nord-core PkgConfig::Libdrm)
+set_target_properties(nord-sync PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-scene STATIC
+add_library(nord-scene STATIC
     src/scene/window_visual_node.cpp
     src/scene/motion.cpp
     src/scene/motion.h
@@ -336,11 +336,11 @@ add_library(cutefish-scene STATIC
     src/render/dmabuf.h
     src/render/texture.h
 )
-target_include_directories(cutefish-scene PUBLIC src)
-target_link_libraries(cutefish-scene PUBLIC cutefish-core cutefish-sync Nord::ToolkitBase Nord::Toolkit)
-set_target_properties(cutefish-scene PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-scene PUBLIC src)
+target_link_libraries(nord-scene PUBLIC nord-core nord-sync Nord::ToolkitBase Nord::Toolkit)
+set_target_properties(nord-scene PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-compositor-core STATIC
+add_library(nord-compositor-core STATIC
     src/compositor/buffer.cpp
     src/compositor/buffer.h
     src/compositor/dmabuf_buffer.cpp
@@ -372,16 +372,16 @@ add_library(cutefish-compositor-core STATIC
     src/wayland/protocols/wl_shm.cpp
     src/wayland/protocols/wl_shm.h
 )
-target_include_directories(cutefish-compositor-core PUBLIC src)
-target_link_libraries(cutefish-compositor-core PUBLIC cutefish-wayland cutefish-scene cutefish-protocols
+target_include_directories(nord-compositor-core PUBLIC src)
+target_link_libraries(nord-compositor-core PUBLIC nord-wayland nord-scene nord-protocols
     Nord::Toolkit)
-set_target_properties(cutefish-compositor-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(nord-compositor-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-input-dbus STATIC src/input/dbus_export.cpp src/input/dbus_export.h)
-target_include_directories(cutefish-input-dbus PUBLIC src)
-target_link_libraries(cutefish-input-dbus PUBLIC cutefish-core Nord::ToolkitBase)
+add_library(nord-input-dbus STATIC src/input/dbus_export.cpp src/input/dbus_export.h)
+target_include_directories(nord-input-dbus PUBLIC src)
+target_link_libraries(nord-input-dbus PUBLIC nord-core Nord::ToolkitBase)
 
-add_library(cutefish-mouse-settings STATIC
+add_library(nord-mouse-settings STATIC
     src/input/mouse_settings.cpp
     src/input/mouse_settings.h
     src/input/pointer_acceleration.cpp
@@ -393,24 +393,24 @@ add_library(cutefish-mouse-settings STATIC
     src/input/touchscreen_settings.cpp
     src/input/touchscreen_settings.h
 )
-target_include_directories(cutefish-mouse-settings PUBLIC src)
-target_link_libraries(cutefish-mouse-settings PUBLIC cutefish-input-dbus)
+target_include_directories(nord-mouse-settings PUBLIC src)
+target_link_libraries(nord-mouse-settings PUBLIC nord-input-dbus)
 
-add_library(cutefish-keyboard-settings STATIC
+add_library(nord-keyboard-settings STATIC
     src/input/keyboard_settings.cpp
     src/input/keyboard_settings.h
 )
-target_include_directories(cutefish-keyboard-settings PUBLIC src)
-target_link_libraries(cutefish-keyboard-settings PUBLIC cutefish-input-dbus)
+target_include_directories(nord-keyboard-settings PUBLIC src)
+target_link_libraries(nord-keyboard-settings PUBLIC nord-input-dbus)
 
-add_library(cutefish-input-method-settings STATIC
+add_library(nord-input-method-settings STATIC
     src/input/input_method_settings.cpp
     src/input/input_method_settings.h
 )
-target_include_directories(cutefish-input-method-settings PUBLIC src)
-target_link_libraries(cutefish-input-method-settings PUBLIC cutefish-input-dbus)
+target_include_directories(nord-input-method-settings PUBLIC src)
+target_link_libraries(nord-input-method-settings PUBLIC nord-input-dbus)
 
-add_library(cutefish-input STATIC
+add_library(nord-input STATIC
     src/clipboard/selection.cpp
     src/clipboard/selection.h
     src/clipboard/stored_source.cpp
@@ -449,12 +449,12 @@ add_library(cutefish-input STATIC
     src/input/input_manager.cpp
     src/input/input_manager.h
 )
-target_include_directories(cutefish-input PUBLIC src)
-target_link_libraries(cutefish-input PUBLIC cutefish-display cutefish-compositor-core Nord::ToolkitBase
+target_include_directories(nord-input PUBLIC src)
+target_link_libraries(nord-input PUBLIC nord-display nord-compositor-core Nord::ToolkitBase
     PkgConfig::Xkbcommon)
-set_target_properties(cutefish-input PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(nord-input PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-wm STATIC
+add_library(nord-wm STATIC
     src/wm/types.cpp
     src/wm/types.h
     src/wm/wm_event.cpp
@@ -539,12 +539,12 @@ add_library(cutefish-wm STATIC
     src/wm/demo_controller.cpp
     src/wm/demo_controller.h
 )
-target_include_directories(cutefish-wm PUBLIC src)
-target_link_libraries(cutefish-wm PUBLIC cutefish-input cutefish-compositor-core cutefish-display
-    cutefish-core Nord::ToolkitBase)
-set_target_properties(cutefish-wm PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-wm PUBLIC src)
+target_link_libraries(nord-wm PUBLIC nord-input nord-compositor-core nord-display
+    nord-core Nord::ToolkitBase)
+set_target_properties(nord-wm PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-decoration STATIC
+add_library(nord-decoration STATIC
     src/decoration/shadow.cpp
     src/decoration/shadow.h
     src/decoration/shadow_node.cpp
@@ -566,12 +566,12 @@ add_library(cutefish-decoration STATIC
     src/decoration/theme_preferences.cpp
     src/decoration/theme_preferences.h
 )
-target_include_directories(cutefish-decoration PUBLIC src)
-target_link_libraries(cutefish-decoration PUBLIC cutefish-wm cutefish-scene Nord::Toolkit
+target_include_directories(nord-decoration PUBLIC src)
+target_link_libraries(nord-decoration PUBLIC nord-wm nord-scene Nord::Toolkit
     PRIVATE PkgConfig::TitleText)
-set_target_properties(cutefish-decoration PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(nord-decoration PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-wayland-input STATIC
+add_library(nord-wayland-input STATIC
     src/wayland/protocols/input_method.cpp
     src/wayland/protocols/input_method.h
     src/wayland/protocols/text_input.h
@@ -607,11 +607,11 @@ add_library(cutefish-wayland-input STATIC
     src/wayland/protocols/wl_data_device_manager.cpp
     src/wayland/protocols/wl_data_device_manager.h
 )
-target_include_directories(cutefish-wayland-input PUBLIC src)
-target_link_libraries(cutefish-wayland-input PUBLIC cutefish-input cutefish-wayland)
-set_target_properties(cutefish-wayland-input PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-wayland-input PUBLIC src)
+target_link_libraries(nord-wayland-input PUBLIC nord-input nord-wayland)
+set_target_properties(nord-wayland-input PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-session STATIC
+add_library(nord-session STATIC
     src/session/applications_service.cpp
     src/session/applications_service.h
     src/session/power_button.cpp
@@ -630,11 +630,11 @@ add_library(cutefish-session STATIC
     src/session/window_debug_service.cpp
     src/session/window_debug_service.h
 )
-target_include_directories(cutefish-session PUBLIC src)
-target_link_libraries(cutefish-session PUBLIC cutefish-compositor-core cutefish-wm Nord::Toolkit)
-set_target_properties(cutefish-session PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-session PUBLIC src)
+target_link_libraries(nord-session PUBLIC nord-compositor-core nord-wm Nord::Toolkit)
+set_target_properties(nord-session PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-computer-control STATIC
+add_library(nord-computer-control STATIC
     src/computer_control/controller.cpp
     src/computer_control/controller.h
     src/computer_control/permission_consent.cpp
@@ -642,11 +642,11 @@ add_library(cutefish-computer-control STATIC
     src/computer_control/remembered_apps.cpp
     src/computer_control/remembered_apps.h
 )
-target_include_directories(cutefish-computer-control PUBLIC src)
-target_link_libraries(cutefish-computer-control PUBLIC cutefish-input cutefish-input-dbus Nord::ToolkitBase)
-set_target_properties(cutefish-computer-control PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-computer-control PUBLIC src)
+target_link_libraries(nord-computer-control PUBLIC nord-input nord-input-dbus Nord::ToolkitBase)
+set_target_properties(nord-computer-control PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-accelerators STATIC
+add_library(nord-accelerators STATIC
     src/accelerators/accelerator.cpp
     src/accelerators/accelerator.h
     src/accelerators/accelerator_actions.cpp
@@ -678,11 +678,11 @@ add_library(cutefish-accelerators STATIC
     src/accelerators/menu_shortcut.cpp
     src/accelerators/menu_shortcut.h
 )
-target_include_directories(cutefish-accelerators PUBLIC src)
-target_link_libraries(cutefish-accelerators PUBLIC cutefish-wm cutefish-session cutefish-input-dbus PkgConfig::Xkbcommon)
-set_target_properties(cutefish-accelerators PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-accelerators PUBLIC src)
+target_link_libraries(nord-accelerators PUBLIC nord-wm nord-session nord-input-dbus PkgConfig::Xkbcommon)
+set_target_properties(nord-accelerators PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-wayland-shell STATIC
+add_library(nord-wayland-shell STATIC
     src/wayland/protocols/dmabuf_scanout_policy.cpp
     src/wayland/protocols/dmabuf_scanout_policy.h
     src/wayland/protocols/xdg_activation.cpp
@@ -715,13 +715,13 @@ add_library(cutefish-wayland-shell STATIC
     src/wayland/protocols/xdg_toplevel_drag.cpp
     src/wayland/protocols/xdg_toplevel_drag.h
 )
-target_include_directories(cutefish-wayland-shell PUBLIC src)
-target_link_libraries(cutefish-wayland-shell
-    PUBLIC cutefish-wm cutefish-wayland cutefish-protocols cutefish-wayland-input
-           cutefish-wayland-dmabuf)
-set_target_properties(cutefish-wayland-shell PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-wayland-shell PUBLIC src)
+target_link_libraries(nord-wayland-shell
+    PUBLIC nord-wm nord-wayland nord-protocols nord-wayland-input
+           nord-wayland-dmabuf)
+set_target_properties(nord-wayland-shell PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-wayland-private-shell STATIC
+add_library(nord-wayland-private-shell STATIC
     src/wayland/privileged_client.cpp
     src/wayland/privileged_client.h
     src/wayland/shell_control_channel.cpp
@@ -731,12 +731,12 @@ add_library(cutefish-wayland-private-shell STATIC
     src/wayland/protocols/foreign_toplevel_list.cpp
     src/wayland/protocols/foreign_toplevel_list.h
 )
-target_include_directories(cutefish-wayland-private-shell PUBLIC src)
-target_link_libraries(cutefish-wayland-private-shell
-    PUBLIC cutefish-wm cutefish-wayland cutefish-protocols)
-set_target_properties(cutefish-wayland-private-shell PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-wayland-private-shell PUBLIC src)
+target_link_libraries(nord-wayland-private-shell
+    PUBLIC nord-wm nord-wayland nord-protocols)
+set_target_properties(nord-wayland-private-shell PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-wayland-dmabuf STATIC
+add_library(nord-wayland-dmabuf STATIC
     src/wayland/protocols/dmabuf_feedback_manager.cpp
     src/wayland/protocols/dmabuf_feedback_manager.h
     src/wayland/protocols/linux_dmabuf.cpp
@@ -744,15 +744,15 @@ add_library(cutefish-wayland-dmabuf STATIC
     src/wayland/protocols/linux_drm_syncobj.cpp
     src/wayland/protocols/linux_drm_syncobj.h
 )
-target_include_directories(cutefish-wayland-dmabuf PUBLIC src)
-target_include_directories(cutefish-wayland-dmabuf SYSTEM PUBLIC
+target_include_directories(nord-wayland-dmabuf PUBLIC src)
+target_include_directories(nord-wayland-dmabuf SYSTEM PUBLIC
     "${Libdrm_TOPLEVEL_INCLUDE_DIR}"
     ${Libdrm_INCLUDE_DIRS}
 )
-target_link_libraries(cutefish-wayland-dmabuf
-    PUBLIC cutefish-compositor-core cutefish-wayland cutefish-protocols cutefish-sync
+target_link_libraries(nord-wayland-dmabuf
+    PUBLIC nord-compositor-core nord-wayland nord-protocols nord-sync
     PRIVATE PkgConfig::Libdrm)
-set_property(TARGET cutefish-wayland-dmabuf PROPERTY POSITION_INDEPENDENT_CODE ON)
+set_property(TARGET nord-wayland-dmabuf PROPERTY POSITION_INDEPENDENT_CODE ON)
 
 set(CUTEFISH_SHADER_NAMES
     color_vertex_shader color_fragment_shader
@@ -773,7 +773,7 @@ add_custom_command(OUTPUT "${CUTEFISH_SHADER_HEADER}"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/src/render/shaders/embed.cmake"
     DEPENDS ${CUTEFISH_SHADER_FILES} src/render/shaders/embed.cmake
     VERBATIM)
-add_library(cutefish-render STATIC
+add_library(nord-render STATIC
     "${CUTEFISH_SHADER_HEADER}"
     src/render/egl_renderer.cpp
     src/render/egl_renderer.h
@@ -802,18 +802,18 @@ add_library(cutefish-render STATIC
     src/render/color_transform.h
     src/render/texture.h
 )
-target_include_directories(cutefish-render PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
-target_include_directories(cutefish-render SYSTEM PRIVATE
+target_include_directories(nord-render PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_include_directories(nord-render SYSTEM PRIVATE
     "${Libdrm_TOPLEVEL_INCLUDE_DIR}"
     ${Libdrm_INCLUDE_DIRS}
 )
-target_link_libraries(cutefish-render
-    PUBLIC cutefish-scene PkgConfig::Egl PkgConfig::GlesV2
+target_link_libraries(nord-render
+    PUBLIC nord-scene PkgConfig::Egl PkgConfig::GlesV2
     PRIVATE PkgConfig::Gbm PkgConfig::Libdrm
 )
-set_target_properties(cutefish-render PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(nord-render PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-backend STATIC
+add_library(nord-backend STATIC
     src/backend/drm/amdgpu_boost.cpp
     src/backend/drm/amdgpu_boost.h
     src/backend/drm/drm_commit_coordinator.cpp
@@ -857,57 +857,57 @@ add_library(cutefish-backend STATIC
     src/backend/input/touchpad_contacts.cpp
     src/backend/input/touchpad_contacts.h
 )
-target_link_libraries(cutefish-backend
-    PUBLIC cutefish-core cutefish-render cutefish-input cutefish-mouse-settings PkgConfig::Libdrm
+target_link_libraries(nord-backend
+    PUBLIC nord-core nord-render nord-input nord-mouse-settings PkgConfig::Libdrm
     PRIVATE PkgConfig::Libseat PkgConfig::Gbm PkgConfig::Libinput PkgConfig::Libudev
 )
-target_include_directories(cutefish-backend SYSTEM PUBLIC
+target_include_directories(nord-backend SYSTEM PUBLIC
     "${Libdrm_TOPLEVEL_INCLUDE_DIR}"
     ${Libdrm_INCLUDE_DIRS}
 )
-set_target_properties(cutefish-backend PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(nord-backend PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-output-scheduler STATIC src/render/output_scheduler.cpp)
-target_include_directories(cutefish-output-scheduler PUBLIC src)
-target_link_libraries(cutefish-backend PUBLIC cutefish-output-scheduler)
+add_library(nord-output-scheduler STATIC src/render/output_scheduler.cpp)
+target_include_directories(nord-output-scheduler PUBLIC src)
+target_link_libraries(nord-backend PUBLIC nord-output-scheduler)
 
-add_library(cutefish-display-runtime STATIC src/display/display_runtime.cpp)
-target_link_libraries(cutefish-display-runtime PUBLIC cutefish-backend cutefish-wayland-shell
-    cutefish-wm cutefish-display cutefish-wayland-input cutefish-cursor)
-add_library(cutefish-toolkit-host STATIC
+add_library(nord-display-runtime STATIC src/display/display_runtime.cpp)
+target_link_libraries(nord-display-runtime PUBLIC nord-backend nord-wayland-shell
+    nord-wm nord-display nord-wayland-input nord-cursor)
+add_library(nord-toolkit-host STATIC
     src/toolkit/toolkit_host.cpp src/toolkit/toolkit_host.h
     src/toolkit/compositor_colors.cpp src/toolkit/compositor_colors.h)
-target_include_directories(cutefish-toolkit-host PUBLIC src)
-target_link_libraries(cutefish-toolkit-host PUBLIC Nord::Toolkit cutefish-render)
+target_include_directories(nord-toolkit-host PUBLIC src)
+target_link_libraries(nord-toolkit-host PUBLIC Nord::Toolkit nord-render)
 
-add_library(cutefish-switcher STATIC
+add_library(nord-switcher STATIC
     src/switcher/application_info.cpp src/switcher/application_info.h
     src/switcher/switcher_view.cpp src/switcher/switcher_view.h)
-target_include_directories(cutefish-switcher PUBLIC src)
-target_link_libraries(cutefish-switcher PUBLIC cutefish-wm cutefish-decoration cutefish-scene
-    cutefish-toolkit-host)
+target_include_directories(nord-switcher PUBLIC src)
+target_link_libraries(nord-switcher PUBLIC nord-wm nord-decoration nord-scene
+    nord-toolkit-host)
 
-add_library(cutefish-headless STATIC
+add_library(nord-headless STATIC
     src/backend/headless/headless_backend.cpp
     src/backend/headless/headless_backend.h
 )
-target_include_directories(cutefish-headless PUBLIC src)
-target_link_libraries(cutefish-headless PUBLIC cutefish-compositor-core)
-set_target_properties(cutefish-headless PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-headless PUBLIC src)
+target_link_libraries(nord-headless PUBLIC nord-compositor-core)
+set_target_properties(nord-headless PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(cutefish-wayland-globals STATIC
+add_library(nord-wayland-globals STATIC
     src/wayland/protocol_globals.cpp
     src/wayland/protocol_globals.h
     src/wayland/protocols/cutefish_computer_control.cpp
     src/wayland/protocols/cutefish_computer_control.h
 )
-target_include_directories(cutefish-wayland-globals PUBLIC src)
-target_link_libraries(cutefish-wayland-globals
-    PUBLIC cutefish-wayland cutefish-compositor-core cutefish-wayland-input
-           cutefish-wayland-shell cutefish-wayland-private-shell cutefish-wm
-           cutefish-input cutefish-input-method-settings cutefish-computer-control
+target_include_directories(nord-wayland-globals PUBLIC src)
+target_link_libraries(nord-wayland-globals
+    PUBLIC nord-wayland nord-compositor-core nord-wayland-input
+           nord-wayland-shell nord-wayland-private-shell nord-wm
+           nord-input nord-input-method-settings nord-computer-control
 )
-set_target_properties(cutefish-wayland-globals PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(nord-wayland-globals PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_executable(cutefish-compositor
     src/scene/wallpaper_cache.cpp
@@ -919,24 +919,24 @@ add_executable(cutefish-compositor
     src/core/compositor_shell.cpp
     src/core/compositor_shell.h
 )
-target_link_libraries(cutefish-compositor PRIVATE cutefish-display-runtime
-    cutefish-switcher cutefish-wayland-globals cutefish-headless)
+target_link_libraries(cutefish-compositor PRIVATE nord-display-runtime
+    nord-switcher nord-wayland-globals nord-headless)
 target_compile_definitions(cutefish-compositor PRIVATE
     CUTEFISH_PORTAL_BACKEND="${CMAKE_INSTALL_FULL_LIBEXECDIR}/xdg-desktop-portal-cutefish"
     CUTEFISH_SCREEN_RECORDER="${CMAKE_INSTALL_FULL_LIBEXECDIR}/cutefish-screenrecorder")
 target_link_libraries(cutefish-compositor
-    PRIVATE cutefish-wayland cutefish-compositor-core cutefish-backend cutefish-scene
-            cutefish-input cutefish-wayland-input cutefish-wm
-            cutefish-wayland-shell cutefish-decoration cutefish-wayland-dmabuf
-            cutefish-wayland-private-shell cutefish-display-ipc cutefish-input-method-settings
-            cutefish-keyboard-settings cutefish-accelerators)
+    PRIVATE nord-wayland nord-compositor-core nord-backend nord-scene
+            nord-input nord-wayland-input nord-wm
+            nord-wayland-shell nord-decoration nord-wayland-dmabuf
+            nord-wayland-private-shell nord-display-ipc nord-input-method-settings
+            nord-keyboard-settings nord-accelerators)
 
 pkg_check_modules(WaylandCaptureClient REQUIRED IMPORTED_TARGET wayland-client)
 add_executable(cutefish-screenshot src/tools/screenshot.cpp)
 target_link_libraries(cutefish-screenshot PRIVATE PkgConfig::WaylandCaptureClient Nord::ToolkitBase)
 
 add_executable(cutefish-displayctl src/tools/displayctl.cpp)
-target_link_libraries(cutefish-displayctl PRIVATE cutefish-display-ipc Nord::ToolkitBase)
+target_link_libraries(cutefish-displayctl PRIVATE nord-display-ipc Nord::ToolkitBase)
 
 option(CUTEFISH_ENABLE_XWAYLAND "Build the native Xwayland frontend" ON)
 if(CUTEFISH_ENABLE_XWAYLAND)
@@ -946,7 +946,7 @@ if(CUTEFISH_ENABLE_XWAYLAND)
         ${WAYLAND_PROTOCOLS_DATADIR}/staging/xwayland-shell/xwayland-shell-v1.xml)
     cutefish_wayland_protocol(xwayland-keyboard-grab-unstable-v1
         ${WAYLAND_PROTOCOLS_DATADIR}/unstable/xwayland-keyboard-grab/xwayland-keyboard-grab-unstable-v1.xml)
-    add_library(cutefish-xwayland STATIC
+    add_library(nord-xwayland STATIC
         src/xwayland/surface_association.cpp
         src/xwayland/xwayland_shell.cpp
         src/xwayland/xwayland_keyboard_grab.cpp
@@ -956,10 +956,10 @@ if(CUTEFISH_ENABLE_XWAYLAND)
         src/xwayland/dnd_bridge.cpp
         ${xwayland-shell-v1_SOURCES}
         ${xwayland-keyboard-grab-unstable-v1_SOURCES})
-    target_include_directories(cutefish-xwayland PUBLIC src ${CUTEFISH_PROTOCOL_DIR})
-    target_link_libraries(cutefish-xwayland PUBLIC cutefish-wayland-private-shell cutefish-cursor PkgConfig::Xcb
+    target_include_directories(nord-xwayland PUBLIC src ${CUTEFISH_PROTOCOL_DIR})
+    target_link_libraries(nord-xwayland PUBLIC nord-wayland-private-shell nord-cursor PkgConfig::Xcb
         Threads::Threads Nord::ToolkitBase)
-    target_link_libraries(cutefish-compositor PRIVATE cutefish-xwayland)
+    target_link_libraries(cutefish-compositor PRIVATE nord-xwayland)
     target_compile_definitions(cutefish-compositor PRIVATE CUTEFISH_ENABLE_XWAYLAND)
     install(FILES ${WAYLAND_PROTOCOLS_DATADIR}/staging/xwayland-shell/xwayland-shell-v1.xml
         DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/cutefish-compositor)
@@ -996,14 +996,14 @@ if(BUILD_TESTING AND CUTEFISH_MSGFMT)
 endif()
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cutefish-screenshot.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
-target_link_libraries(cutefish-wayland-input PUBLIC cutefish-protocols)
+target_link_libraries(nord-wayland-input PUBLIC nord-protocols)
 
-add_library(cutefish-cursor STATIC src/cursor/theme.cpp src/cursor/cursor.cpp
+add_library(nord-cursor STATIC src/cursor/theme.cpp src/cursor/cursor.cpp
     src/cursor/output_cursor_router.cpp src/cursor/output_cursor_router.h)
-target_include_directories(cutefish-cursor PUBLIC src)
-target_sources(cutefish-cursor PRIVATE src/cursor/preferences.cpp src/cursor/preferences.h)
-target_link_libraries(cutefish-cursor PUBLIC cutefish-input cutefish-display Nord::Toolkit)
-target_link_libraries(cutefish-compositor PRIVATE cutefish-cursor)
+target_include_directories(nord-cursor PUBLIC src)
+target_sources(nord-cursor PRIVATE src/cursor/preferences.cpp src/cursor/preferences.h)
+target_link_libraries(nord-cursor PUBLIC nord-input nord-display Nord::Toolkit)
+target_link_libraries(cutefish-compositor PRIVATE nord-cursor)
 
 
 if(BUILD_TESTING)
