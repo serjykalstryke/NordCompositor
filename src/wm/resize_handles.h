@@ -19,7 +19,7 @@ class Window;
 
 constexpr int kResizeOutsideBoundsSize = 6;
 constexpr int kResizeOutsideBoundsScaleForTouch = 5;
-constexpr int kResizeInsideBoundsSize = 1;
+constexpr int kResizeInsideBoundsSize = 5;
 constexpr int kResizeAreaCornerSize = 16;
 
 // The caller bounds the outside.

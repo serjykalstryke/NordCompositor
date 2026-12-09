@@ -20,8 +20,6 @@
 #include "accelerators/accelerator_service.h"
 #include "accelerators/hot_corner_controller.h"
 #include "accelerators/hot_corner_settings.h"
-#include "accelerators/menu_shortcut.h"
-#include "auth/login_sessions.h"
 #include "backend/drm/drm_backend.h"
 #include "backend/drm/drm_output.h"
 #include "backend/headless/headless_backend.h"
@@ -57,32 +55,10 @@
 #include "scene/overview_node.h"
 #include "scene/slide_out_node.h"
 #include "session/session_state.h"
-#include "shell/clipboard/clipboard_history.h"
-#include "shell/clipboard/clipboard_picker.h"
-#include "shell/common/task_manager.h"
-#include "shell/controlcenter/control_center.h"
-#include "shell/dock/dock.h"
-#include "shell/dock/dock_window.h"
-#include "shell/notresponding/not_responding_sheets.h"
-#include "shell/notification/notification_ui.h"
-#include "shell/notification/notifications.h"
-#include "shell/launchpad/launchpad.h"
-#include "shell/launchpad/launchpad_window.h"
-#include "shell/menubar/app_menus_view.h"
-#include "shell/osd/osd.h"
-#include "shell/screenshot/screen_capture.h"
-#include "shell/screenshot/screen_grabber.h"
-#include "shell/secrets/secret_prompts.h"
-#include "shell/shell.h"
-#include "shell/shell_window.h"
-#include "shell/menubar/device_usage.h"
-#include "shell/menubar/menu_bar.h"
-#include "shell/menubar/menu_bar_window.h"
-#include "shell/menubar/vpn_notifier.h"
-#include "shell/wallpaper/wallpaper.h"
 #include "switcher/switcher_view.h"
 #include "toolkit/toolkit_host.h"
 #include "ui/event.h"
+#include "ui/bitmap.h"
 #include "wayland/idle_inhibition.h"
 #include "wayland/input_method_launcher.h"
 #include "wayland/privileged_client.h"
@@ -155,7 +131,7 @@ double mib(uint64_t bytes)
     return double(bytes) / (1 << 20);
 }
 
-std::vector<std::string> memoryStats(shell::Wallpaper *wallpaper)
+std::vector<std::string> memoryStats()
 {
     std::vector<std::string> lines;
     const struct mallinfo2 heap = mallinfo2();
@@ -188,10 +164,6 @@ std::vector<std::string> memoryStats(shell::Wallpaper *wallpaper)
     const ui::EmbeddedGpu::CacheUsage skia = toolkit::gpuCacheUsage();
     lines.push_back(formatted("skia: %d resources, %.1f MiB, purgeable %.1f MiB", skia.resources, mib(skia.bytes),
                               mib(skia.purgeableBytes)));
-    if (wallpaper) {
-        const auto [images, bytes] = wallpaper->cache().memory();
-        lines.push_back(formatted("wallpaper decodes: %d, %.1f MiB", images, mib(bytes)));
-    }
     return lines;
 }
 
@@ -282,24 +254,15 @@ CompositorShell::CompositorShell(const CompositorOptions &options)
     , m_decorationProvider(&m_decorationTheme)
     , m_shadowProvider(&m_decorationTheme)
     , m_shadowController(&m_windowManager, &m_shadowProvider, &m_shadowDelegate)
-    , m_dockLayout(&m_windowManager)
-    , m_dockPreferences(m_dockLayout, m_windowManager)
     , m_secureScene(m_secureContainer)
     , m_sessionTeardown(&m_seat, &m_windowManager)
     , m_sessionController(&m_secureScene, &m_sessionTeardown,
                           options.login ? session::SessionState::Login
                                         : session::SessionState::Active)
-    , m_authUi(&m_sessionController, m_seat.xkbTracker())
     , m_screenSaver(&m_sessionController)
     , m_sleepLock(&m_sessionController)
     , m_compositorInstanceId(base::Uuid::generate().toString())
 {
-    // The live medium is mounted there; its user was logged in without typing a password.
-    m_authUi.setPasswordRequired(!std::filesystem::exists("/run/live/medium"));
-
-    // Before any output is up, so the preselected account's wallpaper is decoded first.
-    if (m_options.login && !auth::lastLoginUser().empty())
-        m_secureScene.setSettingsFile(auth::loginBackgroundFile(auth::lastLoginUser()), false);
     m_compositor.setOutputScale(m_options.scale);
     m_compositor.setInputMethodContainer(m_inputMethodContainer);
     m_seat.setDragIconContainer(m_dragIconContainer);
@@ -310,7 +273,6 @@ CompositorShell::CompositorShell(const CompositorOptions &options)
     m_decorationTheme.addObserver(this);
     m_compositorSubscriptions.push_back(
             m_compositor.frameStarted.connect([this](double frameTimeMs) {
-                m_dockLayout.advance(frameTimeMs);
                 if (wm::OverviewController *overview = m_windowManager.overview())
                     overview->advance(frameTimeMs);
             }));
@@ -361,7 +323,6 @@ void CompositorShell::initKeyboard()
         settings.delay = std::chrono::milliseconds(m_keyboardSettings.repeatDelay());
         settings.interval = std::chrono::milliseconds(m_keyboardSettings.repeatInterval());
         m_seat.setKeyRepeatSettings(settings);
-        m_authUi.setKeyRepeatSettings(settings);
         if (m_acceleratorFilter)
             m_acceleratorFilter->setKeyRepeatSettings(settings);
     };
@@ -376,42 +337,6 @@ void CompositorShell::initKeyboard()
 
     if (!m_options.noDrm && !m_options.login)
         m_keyboardSettings.registerService();
-}
-
-void CompositorShell::initComputerControl()
-{
-    if (m_options.login || m_options.noDrm)
-        return;
-
-    const auto showsSystemDialogs = [this](int64_t pid) {
-        return m_security && m_security->showsSystemDialogs(pid);
-    };
-    m_computerControlApps =
-            std::make_unique<computer_control::RememberedApps>(preferencesFile("compositor"));
-    m_computerControlApps->registerService();
-    m_computerControlConsent = std::make_unique<computer_control::PermissionConsent>(
-            showsSystemDialogs, m_computerControlApps.get());
-
-    ComputerControlHosts hosts;
-    hosts.windowManager = &m_windowManager;
-    hosts.seat = &m_seat;
-    hosts.session = &m_sessionController;
-    hosts.consent = m_computerControlConsent.get();
-    hosts.inputMethod = [this]() -> wayland::InputMethodManager * {
-        return m_globals ? m_globals->inputMethod() : nullptr;
-    };
-    hosts.showsSystemDialogs = showsSystemDialogs;
-    hosts.windowApplication = [this](uint64_t id) {
-        const shell::DesktopEntryPtr entry = m_shell ? m_shell->tasks().entryForWindow(id) : nullptr;
-        return entry ? entry->id : std::string();
-    };
-    m_computerControl = std::make_unique<computer_control::Controller>(
-            &m_inputManager, computerControlEnvironment(std::move(hosts)));
-    m_computerControlPolicy.setController(m_computerControl.get());
-    m_computerControlDrawn = m_compositor.outputDrawn.connect([this](uint64_t, uint64_t) {
-        if (m_computerControl)
-            m_computerControl->drawn();
-    });
 }
 
 void CompositorShell::initAccelerators()
@@ -543,18 +468,17 @@ void CompositorShell::onThemeChanged()
 
 bool CompositorShell::init()
 {
+    if (m_options.login) {
+        CF_CRITICAL(cfWayland) << "Nord-Wayland core does not provide a login shell";
+        return false;
+    }
+
     m_sessionTeardown.setCursorReset([this] {
         m_cursor.refresh();
     });
     m_sessionController.addObserver(&m_secureScanoutPolicy);
     m_sessionController.addObserver(&m_idleInhibitionPolicy);
     m_sessionController.addObserver(&m_computerControlPolicy);
-    m_authCursor = m_authUi.cursorShapeChanged.connect([this](input::CursorShape shape) {
-        m_seat.setCompositorCursorShape(shape);
-    });
-    m_authUi.setPointerLocator([this] {
-        return m_seat.cursorPosition();
-    });
     m_screenSaver.registerService();
     if (!m_options.noDrm && !m_options.login)
         m_sleepLock.start();
@@ -577,8 +501,6 @@ bool CompositorShell::init()
     }
     // Before the accelerators, which read the layout once to pick the lookup.
     initKeyboard();
-    // Before Wayland, whose control global and capture filter read it.
-    initComputerControl();
     initAccelerators();
 
     if (!m_options.login && !m_options.appliance) {
@@ -607,14 +529,6 @@ bool CompositorShell::init()
         m_powerButton->start();
 
     if (!m_options.login) {
-        m_quitAll = std::make_unique<wm::QuitAll>(&m_windowManager);
-        m_applicationsService = std::make_unique<session::ApplicationsService>(
-                m_quitAll.get(), [this](bool ending) {
-                    m_dockLayout.setSessionEnding(ending);
-                });
-        if (!m_applicationsService->registerService())
-            CF_WARNING(cfWayland) << "The applications service is unavailable";
-
         m_windowDebugService = std::make_unique<session::WindowDebugService>(&m_windowManager);
         m_windowDebugService->setInput(&m_inputManager);
         if (!m_options.noDrm)
@@ -627,7 +541,7 @@ bool CompositorShell::init()
             }
             return lines;
         });
-        m_windowDebugService->setMemoryStats([this] { return memoryStats(m_wallpaper); });
+        m_windowDebugService->setMemoryStats([this] { return memoryStats(); });
         if (!m_windowDebugService->registerService())
             CF_WARNING(cfWayland) << "The window debug service is unavailable";
     }
@@ -682,161 +596,7 @@ bool CompositorShell::init()
 
     if (!initDisplay())
         return false;
-    // After the ready byte, so the session does not wait for the toolkit's start.
-    mainLoop()->post([this] { initShell(); });
     return true;
-}
-
-std::string CompositorShell::shortcutText(const std::string &key, uint32_t modifiers, bool activeWindow)
-{
-    const wm::Window *window = activeWindow ? m_windowManager.activation()->activeWindow() : nullptr;
-    const bool bindsCommand = window && m_security && m_security->bindsCommandKey(window->processId());
-    const bool terminal = window && input::isTerminal(window->applicationId()) && !bindsCommand;
-    return accelerators::menuShortcutText(key, modifiers, m_seat.shortcutConvention(), terminal, bindsCommand,
-                                          m_acceleratorConfiguration.get());
-}
-
-void CompositorShell::initShell()
-{
-    if (m_options.login)
-        return;
-    shell::ShellEnvironment environment;
-    environment.compositor = &m_compositor;
-    environment.windowManager = &m_windowManager;
-    environment.seat = &m_seat;
-    environment.bus = base::dbus::Connection::session(mainLoop());
-    if (m_globals && m_globals->inputMethod())
-        environment.inputMethod = m_globals->inputMethod()->relay();
-    if (m_globals && m_globals->xdgActivation()) {
-        wayland::WaylandXdgActivation *activation = m_globals->xdgActivation();
-        environment.createActivationToken = [activation] { return activation->createShellToken(); };
-    }
-    environment.theme = &m_decorationTheme;
-    environment.shortcutText = [this](const std::string &key, uint32_t modifiers, bool activeWindow) {
-        return shortcutText(key, modifiers, activeWindow);
-    };
-    m_shell = std::make_unique<shell::Shell>(environment);
-
-    // First, so the components that share its decode go before it.
-    auto *wallpaper = m_shell->addComponent(std::make_unique<shell::Wallpaper>(m_shell.get()));
-    m_wallpaper = wallpaper;
-    m_secureScene.setPictureLoader([wallpaper](const std::string &path, const base::Size &deviceSize,
-                                               std::function<void(const ui::Bitmap &)> done) {
-        return wallpaper->cache().load(path, deviceSize, std::move(done));
-    });
-    auto *osd = m_shell->addComponent(std::make_unique<shell::Osd>(
-            m_shell.get(), shell::createSessionOsdLevels(environment.bus)));
-    shell::Dock *dockService = nullptr;
-    shell::DockWindow *dockWindow = nullptr;
-
-    if (!m_options.appliance) {
-        auto dock = std::make_unique<shell::Dock>(
-                environment.bus, m_shell->tasks(), m_shell->launcher(),
-                preferencesFile("shell"));
-        dockService = dock.get();
-        dockWindow = m_shell->addComponent(
-                std::make_unique<shell::DockWindow>(
-                        m_shell.get(), std::move(dock)));
-    }
-    auto *clipboard = m_shell->addComponent(std::make_unique<shell::ClipboardPicker>(
-            m_shell.get(), std::make_unique<shell::ClipboardHistory>(environment.bus, *m_seat.selection())));
-    m_shell->addComponent(std::make_unique<shell::NotRespondingSheets>(m_shell.get()));
-    auto *screenshot = m_shell->addComponent(std::make_unique<shell::ScreenCapture>(
-            m_shell.get(), screenCaptureServices(dockWindow, wallpaper)));
-    auto *secrets = m_shell->addComponent(shell::SecretPrompts::create(m_shell.get()));
-    auto *notifications = m_shell->addComponent(std::make_unique<shell::NotificationUi>(
-            m_shell.get(), std::make_unique<shell::Notifications>(
-                                    environment.bus, m_shell->applications(), &m_shell->tasks(),
-                                    shell::Notifications::Files::defaults(), &m_shell->launcher())));
-    shell::Launchpad *launchpadService = nullptr;
-    if (dockService) {
-        auto launchpad = std::make_unique<shell::Launchpad>(environment.bus, m_shell->tasks(), m_shell->launcher(),
-                                                            dockService, preferencesFile("shell"));
-        launchpadService = launchpad.get();
-        m_shell->addComponent(std::make_unique<shell::LaunchpadWindow>(m_shell.get(), std::move(launchpad),
-                                                                       dockService, wallpaper));
-        dockService->applications().hideLaunchpad = [launchpadService] { launchpadService->hide(); };
-        dockService->applications().toggleLaunchpad = [launchpadService] { launchpadService->toggle(); };
-        dockService->minimizedWindows().hideLaunchpad = [launchpadService] { launchpadService->hide(); };
-        if (m_acceleratorDelegate)
-            m_acceleratorDelegate->launchpadToggle = [launchpadService] { launchpadService->toggle(); };
-    }
-    auto menuBar = std::make_unique<shell::MenuBar>(
-            environment.bus, environment.bus ? base::dbus::Connection::system(mainLoop()) : nullptr,
-            &m_shell->tasks(), preferencesFile("shell"));
-    shell::MenuBar *menuBarService = menuBar.get();
-    auto *bar = m_shell->addComponent(
-            std::make_unique<shell::MenuBarWindow>(m_shell.get(), std::move(menuBar)));
-    bar->setWallpaper(wallpaper);
-    if (m_computerControl) {
-        bar->setAgentControl(m_computerControl->isActive());
-        bar->onStopAgentControl = [this] { m_computerControl->stop(); };
-        m_menuBarAgentControl = m_computerControl->activeChanged.connect(
-                [bar](bool active) { bar->setAgentControl(active); });
-    }
-    bar->setAppMenus(std::make_unique<shell::AppMenusView>(m_shell.get(), bar->appMenusHost()));
-    bar->setRecording(screenshot->isRecording());
-    bar->onStopRecording = [screenshot] { screenshot->stopRecording(); };
-    m_shellSubscriptions.push_back(screenshot->recordingChanged.connect(
-            [bar, screenshot] { bar->setRecording(screenshot->isRecording()); }));
-    auto *controlCenter = m_shell->addComponent(
-            shell::ControlCenter::create(m_shell.get(), bar->menuBar(), &notifications->notifications().settings()));
-    bar->addPanels(controlCenter);
-    bar->setIndicators(controlCenter);
-    m_shellSubscriptions.push_back(controlCenter->vpnFailed.connect(
-            [bar](const std::string &name, const std::string &message) { bar->vpnNotifier().vpnFailed(name, message); }));
-    if (shell::DeviceUsage *usage = bar->deviceUsage()) {
-        controlCenter->setDeviceUsersSource([usage] {
-            std::vector<shell::DeviceUser> users;
-            for (const shell::DeviceUsage::Application &application : usage->applications())
-                users.push_back({application.name, application.icon, application.camera, application.microphone,
-                                 application.systemAudio});
-            return users;
-        });
-        m_shellSubscriptions.push_back(
-                usage->applicationsChanged.connect([controlCenter] { controlCenter->deviceUsersChanged(); }));
-    }
-    bar->addPanels(notifications);
-    if (!m_options.noDrm) {
-        osd->registerService();
-        if (dockService)
-            dockService->registerService();
-        clipboard->history().registerService();
-        screenshot->registerService();
-        secrets->start();
-        notifications->registerServices();
-        if (launchpadService)
-            launchpadService->registerService();
-        menuBarService->registerServices();
-    }
-}
-
-shell::ScreenCaptureServices CompositorShell::screenCaptureServices(shell::DockWindow *dockWindow,
-                                                                    shell::Wallpaper *wallpaper)
-{
-    shell::ScreenCaptureServices services;
-    if (m_globals)
-        services.grabber = shell::createScreenGrabber(m_globals->imageCapture(), m_globals->toplevelList());
-    services.selection = m_seat.selection();
-    services.settingsPath = preferencesFile("shell");
-    services.recorder = CUTEFISH_SCREEN_RECORDER;
-    services.recorderEnvironment = childEnvironment();
-    services.recorderConnection = [this] {
-        return m_globals ? m_globals->privileged()->createCaptureConnection() : -1;
-    };
-    services.dock = [dockWindow]() -> std::optional<shell::CaptureDock> {
-        if (!dockWindow)
-            return std::nullopt;
-        shell::ShellWindow *window = dockWindow->window();
-        if (!window || !window->wmWindow())
-            return std::nullopt;
-        return shell::CaptureDock {window->wmWindow(), dockWindow->primaryGeometry(), dockWindow->cornerRadius(),
-                                   dockWindow->dock().settings().direction() == shell::DockSettings::Bottom};
-    };
-    services.desktop = [wallpaper](wm::Window *desktop, const std::string &output) {
-        return wallpaper->desktopCaptureSource(desktop, output);
-    };
-    return services;
 }
 
 bool CompositorShell::initWayland()
@@ -851,7 +611,7 @@ bool CompositorShell::initWayland()
             std::vector<std::string> {"/usr/bin/cutefish-services",
                                       "/usr/bin/cutefish-polkit-agent"},
             !m_options.noDrm,
-            withExecutables({"/usr/bin/cutefish-computer-use"}, m_options.computerControlClients),
+            std::vector<std::string>{},
             withExecutables({"/usr/bin/reef"}, m_options.windowPlacementClients));
 
     wayland::ProtocolGlobals::Dependencies dependencies;
@@ -1243,24 +1003,14 @@ bool CompositorShell::initDisplay()
             m_startupCover,
             {m_surfaceContainer, m_inputMethodContainer, m_switcherContainer, m_screenTransition,
              m_secureContainer},
-            m_options.login ? std::function<bool()>([this] {
-                return m_secureScene.isWallpaperReady() && m_authUi.isPanelDrawn();
-            })
-                            : std::function<bool()>([this] { return m_wallpaper && m_wallpaper->isReady(); }));
-    if (!m_options.login && m_displayRuntime->isStartupCoverShowing()) {
-        m_dockLayout.setSessionStarting(true);
-        m_compositorSubscriptions.push_back(m_compositor.frameStarted.connect([this](double) {
-            if (m_displayRuntime && !m_displayRuntime->isStartupCoverShowing())
-                m_dockLayout.setSessionStarting(false);
-        }));
-    }
+            [] { return true; });
 #ifdef CUTEFISH_ENABLE_XWAYLAND
     m_displayRuntime->maximumScaleChanged = [this](double scale) {
         if (m_xwayland)
             m_xwayland->setScale(scale);
     };
 #endif
-    m_displayRuntime->backgroundReady = [this] { return !m_wallpaper || m_wallpaper->isReady(); };
+    m_displayRuntime->backgroundReady = [] { return true; };
     m_displayRuntime->lockRequested = [this] {
         m_sessionController.requestLock();
         m_secureScene.finishTransition();
@@ -1369,8 +1119,6 @@ CompositorShell::~CompositorShell()
     m_displayDelegate.reset();
     m_inputManager.setEventSink(nullptr);
     m_windowDebugService.reset();
-    m_applicationsService.reset();
-    m_quitAll.reset();
     m_powerButton.reset();
     m_acceleratorService.reset();
     m_acceleratorFilter.reset();
@@ -1378,7 +1126,6 @@ CompositorShell::~CompositorShell()
     // With input stopped, so what the agent holds is left to the seat's teardown.
     m_computerControlPolicy.setController(nullptr);
     m_computerControlDrawn.reset();
-    m_menuBarAgentControl.reset();
     m_computerControl.reset();
     if (m_windowCycle)
         m_windowCycle->setView(nullptr);
@@ -1386,8 +1133,6 @@ CompositorShell::~CompositorShell()
     // Its windows' input client goes before the seat shuts down, and their
     // textures before the renderer.
     m_secureScene.setPictureLoader({});
-    m_wallpaper = nullptr;
-    m_shell.reset();
     m_windowCycle.reset();
     m_inputManager.setGestureFilter(nullptr);
     m_gestureHandler.reset();

@@ -880,69 +880,12 @@ add_library(cutefish-toolkit-host STATIC
 target_include_directories(cutefish-toolkit-host PUBLIC src)
 target_link_libraries(cutefish-toolkit-host PUBLIC Nord::Toolkit cutefish-render)
 
-find_library(PAM_LIBRARY pam REQUIRED)
-add_executable(cutefish-auth-helper src/auth/auth_helper.cpp)
-target_link_libraries(cutefish-auth-helper PRIVATE ${PAM_LIBRARY})
-install(TARGETS cutefish-auth-helper RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
-# Fedora/RHEL use authselect's system-auth rather than Debian's common-*.
-set(_cutefish_pam_default "${CMAKE_CURRENT_SOURCE_DIR}/data/cutefish-auth")
-if(EXISTS "/etc/pam.d/system-auth" AND NOT EXISTS "/etc/pam.d/common-auth")
-    set(_cutefish_pam_default "${CMAKE_CURRENT_SOURCE_DIR}/data/cutefish-auth-fedora")
-endif()
-set(CUTEFISH_PAM_CONFIG "${_cutefish_pam_default}" CACHE FILEPATH
-    "PAM service file for Cutefish lock-screen authentication")
-install(FILES "${CUTEFISH_PAM_CONFIG}"
-        DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/pam.d RENAME cutefish-auth)
-# The fingerprint half runs beside cutefish-auth; it carries pam_fprintd alone.
-set(_cutefish_pam_fingerprint_default
-    "${CMAKE_CURRENT_SOURCE_DIR}/data/cutefish-auth-fingerprint")
-if(EXISTS "/etc/pam.d/system-auth" AND NOT EXISTS "/etc/pam.d/common-auth")
-    set(_cutefish_pam_fingerprint_default
-        "${CMAKE_CURRENT_SOURCE_DIR}/data/cutefish-auth-fingerprint-fedora")
-endif()
-set(CUTEFISH_PAM_FINGERPRINT_CONFIG "${_cutefish_pam_fingerprint_default}" CACHE FILEPATH
-    "PAM service file for Cutefish fingerprint unlock")
-install(FILES "${CUTEFISH_PAM_FINGERPRINT_CONFIG}"
-        DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/pam.d RENAME cutefish-auth-fingerprint)
-add_library(cutefish-auth STATIC
-    src/auth/auth_status.cpp src/auth/auth_status.h
-    src/auth/auth_ui.cpp src/auth/auth_ui.h
-    src/auth/auth_view.cpp src/auth/auth_view.h
-    src/auth/auth_controller.cpp src/auth/auth_controller.h src/auth/auth_backend.h
-    src/auth/pam_backend.cpp src/auth/pam_backend.h
-    src/auth/greetd_backend.cpp src/auth/greetd_backend.h
-    src/auth/login_sessions.cpp src/auth/login_sessions.h)
-target_include_directories(cutefish-auth PUBLIC src)
-# The menu bar's items and backdrop rules come from the shell's libraries,
-# defined further down.
-find_package(CutefishClients REQUIRED COMPONENTS accounts)
-target_link_libraries(cutefish-auth PUBLIC cutefish-session cutefish-toolkit-host
-    cutefish-shell-bar-items cutefish-shell-wallpaper PRIVATE PkgConfig::TitleText Cutefish::AccountsClient)
-target_compile_definitions(cutefish-auth PRIVATE
-    CUTEFISH_AUTH_HELPER="${CMAKE_INSTALL_FULL_LIBEXECDIR}/cutefish-auth-helper")
-
 add_library(cutefish-switcher STATIC
     src/switcher/application_info.cpp src/switcher/application_info.h
     src/switcher/switcher_view.cpp src/switcher/switcher_view.h)
 target_include_directories(cutefish-switcher PUBLIC src)
 target_link_libraries(cutefish-switcher PUBLIC cutefish-wm cutefish-decoration cutefish-scene
     cutefish-toolkit-host)
-
-add_library(cutefish-shell STATIC
-    src/shell/shell.cpp src/shell/shell.h
-    src/shell/shell_data.cpp src/shell/shell_data.h
-    src/shell/shell_drag.cpp src/shell/shell_drag.h
-    src/shell/shell_host.cpp src/shell/shell_host.h
-    src/shell/shell_input.cpp src/shell/shell_input.h
-    src/shell/shell_text_input.cpp src/shell/shell_text_input.h
-    src/shell/shell_window.cpp src/shell/shell_window.h
-    src/shell/window_renderer.cpp src/shell/window_renderer.h)
-target_include_directories(cutefish-shell PUBLIC src)
-target_link_libraries(cutefish-shell PUBLIC cutefish-wm cutefish-input cutefish-display
-    cutefish-decoration cutefish-toolkit-host cutefish-shell-common PRIVATE cutefish-wayland-shell)
-target_compile_definitions(cutefish-shell PRIVATE
-    CUTEFISH_SHELL_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/cutefish-compositor/shell")
-install(DIRECTORY data/shell/ DESTINATION ${CMAKE_INSTALL_DATADIR}/cutefish-compositor/shell)
 
 add_library(cutefish-headless STATIC
     src/backend/headless/headless_backend.cpp
@@ -976,7 +919,7 @@ add_executable(cutefish-compositor
     src/core/compositor_shell.h
 )
 target_link_libraries(cutefish-compositor PRIVATE cutefish-display-runtime
-    cutefish-auth cutefish-switcher cutefish-shell cutefish-wayland-globals cutefish-headless)
+    cutefish-switcher cutefish-wayland-globals cutefish-headless)
 target_compile_definitions(cutefish-compositor PRIVATE
     CUTEFISH_PORTAL_BACKEND="${CMAKE_INSTALL_FULL_LIBEXECDIR}/xdg-desktop-portal-cutefish"
     CUTEFISH_SCREEN_RECORDER="${CMAKE_INSTALL_FULL_LIBEXECDIR}/cutefish-screenrecorder")
@@ -1031,7 +974,7 @@ install(FILES ${DISPLAY_CONFIG_XML} DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/
 # Register the translation check explicitly so it uses our test launcher.
 block(SCOPE_FOR VARIABLES)
     set(BUILD_TESTING OFF)
-    nord_add_translations(cutefish-compositor SOURCES src/shell src/auth src/wm/overview
+    nord_add_translations(cutefish-compositor SOURCES src/wm/overview
         DESKTOP_FILES data/cutefish-screenshot.desktop)
 endblock()
 
@@ -1061,8 +1004,6 @@ target_sources(cutefish-cursor PRIVATE src/cursor/preferences.cpp src/cursor/pre
 target_link_libraries(cutefish-cursor PUBLIC cutefish-input cutefish-display Nord::Toolkit)
 target_link_libraries(cutefish-compositor PRIVATE cutefish-cursor)
 
-include(src/shell/backends.cmake)
-include(src/shell/components.cmake)
 
 if(BUILD_TESTING)
     add_subdirectory(tests)
@@ -1113,6 +1054,7 @@ endif()
 
 # Resolve native Framework clients independently of the legacy runtime.
 set_target_properties(cutefish-compositor PROPERTIES
-    INSTALL_RPATH "/usr/lib/nord-desktop-native"
+    OUTPUT_NAME nord-wayland
+    INSTALL_RPATH ""
     INSTALL_RPATH_USE_LINK_PATH FALSE
 )

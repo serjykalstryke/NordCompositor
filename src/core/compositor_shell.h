@@ -9,7 +9,6 @@
 #include <string>
 #include <vector>
 
-#include "auth/auth_ui.h"
 #include "base/signal.h"
 #include "base/timer.h"
 #include "compositor/compositor.h"
@@ -39,8 +38,6 @@
 #include "session/session_controller.h"
 #include "session/session_teardown.h"
 #include "session/sleep_lock.h"
-#include "wm/dock_layout_manager.h"
-#include "wm/dock_preferences.h"
 #include "wm/shadow_controller.h"
 #include "wm/window_manager.h"
 #include "wm/wm_shadow_controller_delegate.h"
@@ -149,14 +146,10 @@ private:
     bool initWayland();
     bool initHeadless();
     void initKeyboard();
-    void initComputerControl();
     void initAccelerators();
     bool initDrm();
     bool initDisplay();
     void initXwayland();
-    void initShell();
-    std::string shortcutText(const std::string &key, uint32_t modifiers, bool activeWindow);
-    shell::ScreenCaptureServices screenCaptureServices(shell::DockWindow *dockWindow, shell::Wallpaper *wallpaper);
     std::vector<compositor::Output *> outputModels() const;
     void publishDisplayState();
     void probeCursor();
@@ -248,16 +241,12 @@ private:
     decoration::ShadowProvider m_shadowProvider;
     wm::WmShadowControllerDelegate m_shadowDelegate;
     wm::ShadowController m_shadowController;
-    wm::DockLayoutManager m_dockLayout;
-    wm::DockPreferences m_dockPreferences;
     session::SecureContainer m_secureScene;
     session::SessionTeardown m_sessionTeardown;
     session::SessionController m_sessionController;
     SecureScanoutPolicy m_secureScanoutPolicy;
     IdleInhibitionPolicy m_idleInhibitionPolicy;
     ComputerControlPolicy m_computerControlPolicy;
-    auth::AuthUi m_authUi;
-    base::Subscription m_authCursor;
     session::ScreenSaverService m_screenSaver;
     session::SleepLock m_sleepLock;
     input::KeyboardSettings m_keyboardSettings;
@@ -275,8 +264,6 @@ private:
     std::unique_ptr<wm::WindowCycleController> m_windowCycle;
     std::unique_ptr<switcher::SwitcherView> m_switcherView;
     // None in the greeter.
-    std::unique_ptr<shell::Shell> m_shell;
-    shell::Wallpaper *m_wallpaper = nullptr;
     std::unique_ptr<accelerators::AcceleratorConfiguration> m_acceleratorConfiguration;
     std::unique_ptr<accelerators::DBusAcceleratorDelegate> m_acceleratorDelegate;
     std::unique_ptr<accelerators::AcceleratorController> m_acceleratorController;
@@ -290,8 +277,6 @@ private:
     base::Subscription m_hotCornerPointer;
     // In front of the whole chain, so the key reaches neither a shortcut nor a client.
     std::unique_ptr<session::PowerButton> m_powerButton;
-    std::unique_ptr<wm::QuitAll> m_quitAll;
-    std::unique_ptr<session::ApplicationsService> m_applicationsService;
     std::unique_ptr<session::WindowDebugService> m_windowDebugService;
     // The consent outlives the controller, which goes before the input manager it
     // injects into.
@@ -341,8 +326,6 @@ private:
 
     // Last, so they go before any receiver they call.
     base::Subscription m_computerControlDrawn;
-    base::Subscription m_menuBarAgentControl;
-    std::vector<base::Subscription> m_shellSubscriptions;
     std::vector<base::Subscription> m_compositorSubscriptions;
 };
 
