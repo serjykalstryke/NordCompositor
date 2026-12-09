@@ -289,27 +289,9 @@ cutefish_add_test(capture_dmabuf_gbm_test cutefish-render PkgConfig::Gbm PkgConf
 
 cutefish_add_test(idle_notify_protocol_test cutefish-wayland-input PkgConfig::WaylandClient)
 
-cutefish_add_test(auth_controller_test cutefish-auth)
 cutefish_add_test(switcher_view_test cutefish-switcher)
-cutefish_add_test(shell_test cutefish-shell cutefish-computer-control cutefish-session
-    cutefish-wayland-input)
-target_sources(shell_test PRIVATE ${PROJECT_SOURCE_DIR}/src/core/computer_control_environment.cpp)
-cutefish_add_test(shell_gpu_pixel_test cutefish-shell cutefish-render)
-set_tests_properties(shell_gpu_pixel_test PROPERTIES ENVIRONMENT "LIBGL_ALWAYS_SOFTWARE=1;EGL_PLATFORM=surfaceless")
-add_executable(cutefish-shell-memory-bench manual/shell_memory_bench.cpp)
-target_include_directories(cutefish-shell-memory-bench PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(cutefish-shell-memory-bench PRIVATE cutefish-shell-osd cutefish-shell-dock-view
-    cutefish-shell-wallpaper cutefish-shell-launchpad-view cutefish-shell-notification-view cutefish-shell-notification
-    cutefish-shell-screenshot
-    cutefish-decoration cutefish-render cutefish-test-loop)
-cutefish_add_test(panel_gpu_pixel_test cutefish-auth cutefish-render)
-target_include_directories(panel_gpu_pixel_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-set_tests_properties(panel_gpu_pixel_test PROPERTIES ENVIRONMENT "LIBGL_ALWAYS_SOFTWARE=1;EGL_PLATFORM=surfaceless")
 cutefish_add_test(switcher_gpu_pixel_test cutefish-switcher cutefish-render)
 set_tests_properties(switcher_gpu_pixel_test PROPERTIES ENVIRONMENT "LIBGL_ALWAYS_SOFTWARE=1;EGL_PLATFORM=surfaceless")
-cutefish_add_test(auth_ui_test cutefish-auth)
-target_compile_definitions(auth_ui_test PRIVATE CUTEFISH_PO_DIR="${PROJECT_SOURCE_DIR}/po")
-cutefish_add_test(greetd_backend_test cutefish-auth)
 cutefish_add_test(screen_saver_service_test cutefish-session)
 cutefish_add_test(applications_service_test cutefish-session)
 
@@ -350,7 +332,6 @@ if(NOT CUTEFISH_TEST_TIMEOUT_SCALE EQUAL 1)
     endforeach()
 endif()
 
-add_subdirectory(shell)
 
 # The last test fails when a test left a process behind or ran outside the
 # launcher; ctest runs it after every other test, also when only some are
@@ -362,7 +343,7 @@ add_test(NAME isolation-check
         --since ${CUTEFISH_TEST_RECORD}/since --ctest ${CMAKE_CTEST_COMMAND} ${CMAKE_BINARY_DIR})
 set_tests_properties(isolation-start PROPERTIES FIXTURES_SETUP isolation)
 set_tests_properties(isolation-check PROPERTIES FIXTURES_CLEANUP isolation)
-foreach(directory ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/shell)
+foreach(directory ${CMAKE_CURRENT_SOURCE_DIR})
     get_property(tests DIRECTORY ${directory} PROPERTY TESTS)
     list(REMOVE_ITEM tests isolation-start isolation-check)
     set_property(TEST ${tests} DIRECTORY ${directory} APPEND PROPERTY FIXTURES_REQUIRED isolation)

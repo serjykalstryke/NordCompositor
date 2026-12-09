@@ -89,12 +89,6 @@ class HotCornerController;
 class HotCornerSettings;
 } // namespace accelerators
 
-namespace shell {
-class DockWindow;
-class Wallpaper;
-class Shell;
-struct ScreenCaptureServices;
-}
 
 namespace switcher {
 class SwitcherView;
