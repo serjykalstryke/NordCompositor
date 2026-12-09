@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "decoration/decoration_theme.h"
+#include "ui/theme.h"
 
 #include "render/renderer.h"
 #include "render/rounded_shape.h"
@@ -53,6 +54,38 @@ void Theme::removeObserver(ThemeObserver* observer)
 {
     m_observers.erase(std::remove(m_observers.begin(), m_observers.end(), observer),
                       m_observers.end());
+}
+
+void Theme::setNordAppearance(const ui::Theme &theme)
+{
+    const auto color = [](const ui::Color &value) {
+        return render::Color {
+            value.r / 255.0f,
+            value.g / 255.0f,
+            value.b / 255.0f,
+            value.a / 255.0f
+        };
+    };
+
+    m_nordPalette = Palette {
+        color(theme.secondBackground),
+        color(theme.text),
+        color(theme.disabledText),
+        color(theme.background)
+    };
+
+    m_darkMode = theme.darkMode;
+    m_reduceTransparency = theme.reduceTransparency;
+
+    m_metrics.textPixelSize = std::clamp(
+        base::roundToInt(theme.fontPointSize * 96.0 / 72.0),
+        1, 128);
+
+    render::setContinuousCorners(theme.continuousCorners);
+
+    applyOpaqueBackdrop();
+    clearTextures();
+    notifyObservers();
 }
 
 void Theme::setDarkMode(bool dark)
@@ -127,6 +160,8 @@ void Theme::notifyObservers()
 
 const Palette& Theme::palette() const
 {
+    if (m_nordPalette)
+        return *m_nordPalette;
     return m_darkMode ? kDark : kLight;
 }
 

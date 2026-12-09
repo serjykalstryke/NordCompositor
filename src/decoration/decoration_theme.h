@@ -9,6 +9,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <optional>
 #include <vector>
 
 #include <string>
@@ -22,6 +23,8 @@
 #include "ui/window_controls.h"
 #include "wm/shadow_types.h"
 #include "wm/types.h"
+
+namespace nord::ui { struct Theme; }
 
 namespace nord::decoration {
 
@@ -116,6 +119,7 @@ public:
     bool darkMode() const { return m_darkMode; }
 
     void setDarkMode(bool dark);
+    void setNordAppearance(const ui::Theme &theme);
 
     // Frames re-raster their caption on the next paint, so this only notifies
     // observers.
@@ -151,6 +155,7 @@ private:
     void applyOpaqueBackdrop();
 
     Metrics m_metrics;
+    std::optional<Palette> m_nordPalette;
     TextRenderer m_textRenderer;
     bool m_darkMode = false;
     int m_accentColor = 0;

@@ -6,9 +6,7 @@
 
 #include <vector>
 
-#include "base/dbus.h"
 #include "base/file_watcher.h"
-#include "base/settings.h"
 
 namespace nord::decoration {
 class Theme;
@@ -34,11 +32,7 @@ public:
 
 private:
     Theme &m_theme;
-    base::Settings m_settings;
     base::FileWatch m_watch;
-    base::dbus::Proxy m_appearance;
-    std::vector<base::dbus::Match> m_signals;
-    base::dbus::PendingCall m_captionPointSizeRead;
 };
 
 } // namespace cutefish::decoration
