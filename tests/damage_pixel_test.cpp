@@ -1,3 +1,4 @@
+#include <iostream>
 // Copyright 2026 Reion Wong <reionwong@gmail.com>
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
@@ -900,4 +901,330 @@ TEST(DamagePixels, ABlurOverChildrenBelowRedoneInPartMatchesTheCompleteFrame)
         renderer->cancelFrame();
     }
     renderer->releaseTarget(target.get());
+}
+
+TEST(DamagePixels, FractionalScaleCaptureMatchesSameTargetRedraw)
+{
+    auto renderer = render::EglRendererTestAccess::create();
+    ASSERT_TRUE(renderer);
+    const base::Size size(100, 100);
+    const EGLint attributes[] = {EGL_WIDTH, 100, EGL_HEIGHT, 100, EGL_NONE};
+    const auto surface =
+            eglCreatePbufferSurface(renderer->eglDisplay(), renderer->eglConfig(), attributes);
+    ASSERT_NE(surface, EGL_NO_SURFACE);
+    auto target = std::make_unique<render::EglRenderTarget>(renderer->eglDisplay(), surface,
+                                                            nullptr, size);
+    for (double scale : {1.0, 1.25, 1.5, 1.75}) {
+        for (uint32_t rotation = 0; rotation < 4; ++rotation) {
+            scene::Scene scene;
+            scene.setSize({200, 200});
+            auto *moving = scene.root()->addChild(
+                    std::make_unique<scene::ColorNode>(render::Color {1, 0, 0, 1}));
+            auto *glass = scene.root()->addChild(
+                    std::make_unique<scene::ColorNode>(render::Color {0, 1, 0, 0.5}));
+            glass->setGeometry({-30, 20, 40, 40});
+            render::OutputRenderContext context {"test", base::Rect(-40, 10, 100, 100), size, scale,
+                                                 rotation};
+            renderer->setOutputContext(context);
+            ASSERT_TRUE(renderer->beginFrame(target.get()));
+            scene::DamageTracker tracker;
+            for (int frame = 0; frame < 1; ++frame) {
+                moving->setGeometry({-35 + frame, 15 + frame, 10 + frame, 15});
+                if (frame == 5)
+                    moving->setVisible(false);
+                if (frame == 6)
+                    moving->setVisible(true);
+                const auto damage = tracker.update(*scene.root(), context.logicalViewport);
+                const auto physical = render::physicalDamage(damage, context, size);
+                render::EglRendererTestAccess::applyRepaint(*renderer, physical);
+                renderer->clear(scene.background());
+                scene.root()->render(*renderer);
+                ui::Bitmap partial(size, ui::Bitmap::Format::Rgba8888Premultiplied);
+                glReadPixels(0, 0, 100, 100, GL_RGBA, GL_UNSIGNED_BYTE, partial.bits());
+                partial = partial.mirrored(false, true).converted(ui::Bitmap::Format::Argb32Premultiplied);
+                const auto complete = renderer->captureFrame([&] {
+                    scene.render(*renderer);
+                });
+                EXPECT_EQ(partial, complete)
+                        << "scale=" << scale << " rotation=" << rotation << " frame=" << frame;
+                EXPECT_TRUE(glIsEnabled(GL_SCISSOR_TEST));
+
+                ASSERT_TRUE(renderer->beginFrame(target.get()));
+
+                scene.render(*renderer);
+
+                ui::Bitmap fullRedraw(
+                    size, ui::Bitmap::Format::Rgba8888Premultiplied);
+
+                glReadPixels(0, 0, 100, 100, GL_RGBA,
+                             GL_UNSIGNED_BYTE, fullRedraw.bits());
+
+                fullRedraw = fullRedraw.mirrored(false, true)
+                    .converted(ui::Bitmap::Format::Argb32Premultiplied);
+
+                EXPECT_EQ(partial, fullRedraw)
+                    << "PARTIAL VS SAME TARGET: scale="
+                    << scale << " rotation=" << rotation;
+
+                EXPECT_EQ(fullRedraw, complete)
+                    << "SAME TARGET VS CAPTURE: scale="
+                    << scale << " rotation=" << rotation;
+
+            }
+            renderer->cancelFrame();
+        }
+    }
+    renderer->releaseTarget(target.get());
+}
+
+TEST(DamagePixels, FractionalScaleNativeFramebufferParity)
+{
+    auto renderer = render::EglRendererTestAccess::create();
+    ASSERT_TRUE(renderer);
+    for (double scale : {1.0, 1.25, 1.5, 1.75}) {
+        const int pixels = base::roundToInt(100 * scale);
+        const base::Size size(pixels, pixels);
+        const EGLint attributes[] = {
+            EGL_WIDTH, pixels,
+            EGL_HEIGHT, pixels,
+            EGL_NONE
+        };
+        const auto surface = eglCreatePbufferSurface(
+            renderer->eglDisplay(), renderer->eglConfig(),
+            attributes);
+        ASSERT_NE(surface, EGL_NO_SURFACE);
+
+        auto target = std::make_unique<render::EglRenderTarget>(
+            renderer->eglDisplay(), surface, nullptr, size);
+
+        for (uint32_t rotation = 0; rotation < 4; ++rotation) {
+            scene::Scene scene;
+            scene.setSize({200, 200});
+            auto *moving = scene.root()->addChild(
+                    std::make_unique<scene::ColorNode>(render::Color {1, 0, 0, 1}));
+            auto *glass = scene.root()->addChild(
+                    std::make_unique<scene::ColorNode>(render::Color {0, 1, 0, 0.5}));
+            glass->setGeometry({-30, 20, 40, 40});
+            render::OutputRenderContext context {"test", base::Rect(-40, 10, 100, 100), size, scale,
+                                                 rotation};
+            renderer->setOutputContext(context);
+            ASSERT_TRUE(renderer->beginFrame(target.get()));
+            scene::DamageTracker tracker;
+            for (int frame = 0; frame < 1; ++frame) {
+                moving->setGeometry({-35 + frame, 15 + frame, 10 + frame, 15});
+                if (frame == 5)
+                    moving->setVisible(false);
+                if (frame == 6)
+                    moving->setVisible(true);
+                const auto damage = tracker.update(*scene.root(), context.logicalViewport);
+                const auto physical = render::physicalDamage(damage, context, size);
+                render::EglRendererTestAccess::applyRepaint(*renderer, physical);
+                renderer->clear(scene.background());
+                scene.root()->render(*renderer);
+                ui::Bitmap partial(size, ui::Bitmap::Format::Rgba8888Premultiplied);
+                glReadPixels(0, 0, pixels, pixels, GL_RGBA, GL_UNSIGNED_BYTE, partial.bits());
+                partial = partial.mirrored(false, true).converted(ui::Bitmap::Format::Argb32Premultiplied);
+                GLint targetSamples = 0;
+                GLint captureSamples = 0;
+
+                glGetIntegerv(GL_SAMPLES, &targetSamples);
+
+                const auto complete = renderer->captureFrame([&] {
+                    glGetIntegerv(GL_SAMPLES, &captureSamples);
+                    renderer->clear(scene.background());
+                    scene.root()->render(*renderer);
+                });
+
+                std::cout << "FRAMEBUFFER: scale=" << scale
+                          << " rotation=" << rotation
+                          << " target samples=" << targetSamples
+                          << " capture samples=" << captureSamples
+                          << std::endl;
+                EXPECT_EQ(partial, complete)
+                        << "scale=" << scale << " rotation=" << rotation << " frame=" << frame;
+                EXPECT_TRUE(glIsEnabled(GL_SCISSOR_TEST));
+
+                ASSERT_TRUE(renderer->beginFrame(target.get()));
+
+                renderer->clear(scene.background());
+                scene.root()->render(*renderer);
+
+                ui::Bitmap fullRedraw(
+                    size, ui::Bitmap::Format::Rgba8888Premultiplied);
+
+                glReadPixels(0, 0, pixels, pixels, GL_RGBA,
+                             GL_UNSIGNED_BYTE, fullRedraw.bits());
+
+                fullRedraw = fullRedraw.mirrored(false, true)
+                    .converted(ui::Bitmap::Format::Argb32Premultiplied);
+
+                EXPECT_EQ(partial, fullRedraw)
+                    << "PARTIAL VS SAME TARGET: scale="
+                    << scale << " rotation=" << rotation;
+
+
+                ASSERT_FALSE(complete.isNull());
+
+                int differences = 0;
+
+                for (int y = 0; y < pixels; ++y) {
+                    for (int x = 0; x < pixels; ++x) {
+                        const auto direct = fullRedraw.pixel(x, y);
+                        const auto captured = complete.pixel(x, y);
+
+                        if (direct == captured)
+                            continue;
+
+                        if (differences < 8) {
+                            std::cout << "PIXEL MISMATCH: "
+                                      << x << "," << y
+                                      << " direct=0x" << std::hex
+                                      << direct
+                                      << " capture=0x" << captured
+                                      << std::dec << std::endl;
+                        }
+
+                        ++differences;
+                    }
+                }
+
+                std::cout << "DIFFERING PIXELS: "
+                          << differences << "/" << pixels * pixels
+                          << std::endl;
+
+                EXPECT_EQ(fullRedraw, complete)
+                    << "SAME TARGET VS CAPTURE: scale="
+                    << scale << " rotation=" << rotation;
+
+            }
+            renderer->cancelFrame();
+        }
+        renderer->releaseTarget(target.get());
+    }
+}
+
+TEST(DamagePixels, FractionalScaleAlignedFramebufferParity)
+{
+    auto renderer = render::EglRendererTestAccess::create();
+    ASSERT_TRUE(renderer);
+    for (double scale : {1.0, 1.25, 1.5, 1.75}) {
+        const int pixels = base::roundToInt(100 * scale);
+        const base::Size size(pixels, pixels);
+        const EGLint attributes[] = {
+            EGL_WIDTH, pixels,
+            EGL_HEIGHT, pixels,
+            EGL_NONE
+        };
+        const auto surface = eglCreatePbufferSurface(
+            renderer->eglDisplay(), renderer->eglConfig(),
+            attributes);
+        ASSERT_NE(surface, EGL_NO_SURFACE);
+
+        auto target = std::make_unique<render::EglRenderTarget>(
+            renderer->eglDisplay(), surface, nullptr, size);
+
+        for (uint32_t rotation = 0; rotation < 4; ++rotation) {
+            scene::Scene scene;
+            scene.setSize({200, 200});
+            auto *moving = scene.root()->addChild(
+                    std::make_unique<scene::ColorNode>(render::Color {1, 0, 0, 1}));
+            auto *glass = scene.root()->addChild(
+                    std::make_unique<scene::ColorNode>(render::Color {0, 1, 0, 0.5}));
+            glass->setGeometry({-28, 22, 40, 40});
+            render::OutputRenderContext context {"test", base::Rect(-40, 10, 100, 100), size, scale,
+                                                 rotation};
+            renderer->setOutputContext(context);
+            ASSERT_TRUE(renderer->beginFrame(target.get()));
+            scene::DamageTracker tracker;
+            for (int frame = 0; frame < 1; ++frame) {
+                moving->setGeometry({-32, 18, 12, 16});
+                if (frame == 5)
+                    moving->setVisible(false);
+                if (frame == 6)
+                    moving->setVisible(true);
+                const auto damage = tracker.update(*scene.root(), context.logicalViewport);
+                const auto physical = render::physicalDamage(damage, context, size);
+                render::EglRendererTestAccess::applyRepaint(*renderer, physical);
+                renderer->clear(scene.background());
+                scene.root()->render(*renderer);
+                ui::Bitmap partial(size, ui::Bitmap::Format::Rgba8888Premultiplied);
+                glReadPixels(0, 0, pixels, pixels, GL_RGBA, GL_UNSIGNED_BYTE, partial.bits());
+                partial = partial.mirrored(false, true).converted(ui::Bitmap::Format::Argb32Premultiplied);
+                GLint targetSamples = 0;
+                GLint captureSamples = 0;
+
+                glGetIntegerv(GL_SAMPLES, &targetSamples);
+
+                const auto complete = renderer->captureFrame([&] {
+                    glGetIntegerv(GL_SAMPLES, &captureSamples);
+                    renderer->clear(scene.background());
+                    scene.root()->render(*renderer);
+                });
+
+                std::cout << "FRAMEBUFFER: scale=" << scale
+                          << " rotation=" << rotation
+                          << " target samples=" << targetSamples
+                          << " capture samples=" << captureSamples
+                          << std::endl;
+                EXPECT_EQ(partial, complete)
+                        << "scale=" << scale << " rotation=" << rotation << " frame=" << frame;
+                EXPECT_TRUE(glIsEnabled(GL_SCISSOR_TEST));
+
+                ASSERT_TRUE(renderer->beginFrame(target.get()));
+
+                renderer->clear(scene.background());
+                scene.root()->render(*renderer);
+
+                ui::Bitmap fullRedraw(
+                    size, ui::Bitmap::Format::Rgba8888Premultiplied);
+
+                glReadPixels(0, 0, pixels, pixels, GL_RGBA,
+                             GL_UNSIGNED_BYTE, fullRedraw.bits());
+
+                fullRedraw = fullRedraw.mirrored(false, true)
+                    .converted(ui::Bitmap::Format::Argb32Premultiplied);
+
+                EXPECT_EQ(partial, fullRedraw)
+                    << "PARTIAL VS SAME TARGET: scale="
+                    << scale << " rotation=" << rotation;
+
+
+                ASSERT_FALSE(complete.isNull());
+
+                int differences = 0;
+
+                for (int y = 0; y < pixels; ++y) {
+                    for (int x = 0; x < pixels; ++x) {
+                        const auto direct = fullRedraw.pixel(x, y);
+                        const auto captured = complete.pixel(x, y);
+
+                        if (direct == captured)
+                            continue;
+
+                        if (differences < 8) {
+                            std::cout << "PIXEL MISMATCH: "
+                                      << x << "," << y
+                                      << " direct=0x" << std::hex
+                                      << direct
+                                      << " capture=0x" << captured
+                                      << std::dec << std::endl;
+                        }
+
+                        ++differences;
+                    }
+                }
+
+                std::cout << "DIFFERING PIXELS: "
+                          << differences << "/" << pixels * pixels
+                          << std::endl;
+
+                EXPECT_EQ(fullRedraw, complete)
+                    << "SAME TARGET VS CAPTURE: scale="
+                    << scale << " rotation=" << rotation;
+
+            }
+            renderer->cancelFrame();
+        }
+        renderer->releaseTarget(target.get());
+    }
 }

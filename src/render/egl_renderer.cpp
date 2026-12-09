@@ -618,7 +618,35 @@ void EglRenderer::clear(const Color &color)
 
 void EglRenderer::quadFor(const base::RectF &rect, float *vertices) const
 {
-    quadFor({rect.topLeft(), rect.topRight(), rect.bottomLeft(), rect.bottomRight()}, vertices);
+    // Resolve exact half-pixel ties consistently across render targets.
+    // Keep ordinary fractional coordinates and transformed quads intact.
+    const double scale = rasterScale();
+
+    const auto stableEdge = [scale](double logical) {
+        if (scale <= 0.0)
+            return logical;
+
+        const double physical = logical * scale;
+        const double midpoint = std::floor(physical) + 0.5;
+
+        if (std::abs(physical - midpoint) < 0.000001)
+            return (midpoint + 0.125) / scale;
+
+        return logical;
+    };
+
+    const auto stablePoint = [&](const base::PointF &point) {
+        return base::PointF(
+            stableEdge(point.x()),
+            stableEdge(point.y()));
+    };
+
+    quadFor({
+        stablePoint(rect.topLeft()),
+        stablePoint(rect.topRight()),
+        stablePoint(rect.bottomLeft()),
+        stablePoint(rect.bottomRight())
+    }, vertices);
 }
 
 void EglRenderer::quadFor(const std::array<base::PointF, 4> &corners, float *vertices) const
