@@ -33,13 +33,6 @@ namespace nord::switcher {
 
 namespace {
 
-void setApplicationIconTheme(const std::string &name)
-{
-    ui::Theme theme = ui::Theme::current();
-    theme.iconTheme = name;
-    ui::Theme::setCurrent(theme);
-}
-
 void preloadApplicationIcon(const std::string &name, int pixels)
 {
     if (!ui::IconImage::preload(name, pixels))
@@ -326,16 +319,6 @@ int SwitcherView::iconPixels(double scale)
     return base::roundToInt(kCellSize * kIconRatio * scale);
 }
 
-void SwitcherView::followIconTheme()
-{
-    const base::Settings settings(preferencesFile("services"));
-    const std::string theme = settings.stringValue("Appearance/IconTheme", "Cutefish");
-    if (theme == m_iconTheme)
-        return;
-    m_iconTheme = theme;
-    setApplicationIconTheme(theme);
-}
-
 void SwitcherView::warmNext()
 {
     if (m_warmQueue.empty())
@@ -393,7 +376,6 @@ void SwitcherView::showWindowCycle(const std::vector<wm::Window *> &entries, int
 void SwitcherView::layout(const std::vector<ApplicationInfo> &entries, int selected,
                           const base::Rect &area, double scale)
 {
-    followIconTheme();
 
     m_count = static_cast<int>(entries.size());
     const int step = pixelStep(scale);

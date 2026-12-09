@@ -102,13 +102,11 @@ private:
     double rowY() const { return (m_bounds.height() - m_cellSize) / 2; }
     // In device pixels: icons are made once at it and scaled into shrunken cells.
     static int iconPixels(double scale);
-    void followIconTheme();
     void warmNext();
 
     wm::WindowManager *m_manager;
     const decoration::Theme *m_theme;
     ApplicationInfoCache m_applications;
-    std::string m_iconTheme;
     std::deque<uint64_t> m_warmQueue;
     base::Timer m_warmTimer;
     base::Timer m_preloadTimer;

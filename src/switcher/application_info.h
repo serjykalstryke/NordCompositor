@@ -16,7 +16,7 @@
 
 namespace nord::switcher {
 
-inline const std::string kFallbackIcon = "application-x-desktop";
+inline const std::string kFallbackIcon = "/ApplicationSpace/NordOS/System/Resources/Icons/application-fallback.png";
 
 struct ApplicationInfo {
     std::string name;

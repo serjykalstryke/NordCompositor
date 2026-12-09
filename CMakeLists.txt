@@ -1059,3 +1059,7 @@ set_target_properties(nord-wayland PROPERTIES
     INSTALL_RPATH ""
     INSTALL_RPATH_USE_LINK_PATH FALSE
 )
+
+
+install(FILES resources/icons/application-fallback.png
+    DESTINATION "/ApplicationSpace/NordOS/System/Resources/Icons")
