@@ -7,6 +7,7 @@
 #include <cutefish-shell-v1-server-protocol.h>
 
 #include <algorithm>
+#include <limits>
 #include <memory>
 #include <optional>
 
@@ -143,6 +144,66 @@ public:
         return true;
     }
 
+    bool setDockLayout(uint32_t reservedWidth,
+                       uint32_t surfaceWidth,
+                       uint32_t expanded)
+    {
+        if (m_metadata.role != WindowRole::Dock
+            || reservedWidth == 0
+            || surfaceWidth < reservedWidth
+            || surfaceWidth > uint32_t(
+                std::numeric_limits<int>::max())
+            || expanded > 1
+            || (!expanded && surfaceWidth != reservedWidth))
+            return false;
+
+        const bool wasExpanded = m_dockExpanded;
+
+        if (expanded && !wasExpanded) {
+            auto* active =
+                m_manager->activation()->activeWindow();
+
+            m_previousActiveId =
+                active && active != m_window
+                    ? active->id()
+                    : 0;
+        }
+
+        m_reservedWidth = int(reservedWidth);
+        m_dockExpanded = expanded != 0;
+
+        m_metadata.focusPolicy = m_dockExpanded
+            ? FocusPolicy::Normal
+            : FocusPolicy::NoFocus;
+
+        apply();
+
+
+        if (m_window) {
+            auto* activation = m_manager->activation();
+
+            if (m_dockExpanded && !wasExpanded) {
+                activation->activate(m_window);
+            } else if (!m_dockExpanded && wasExpanded) {
+                if (activation->activeWindow() == m_window) {
+                    auto* previous =
+                        m_manager->windowById(m_previousActiveId);
+
+                    if (previous
+                        && activation->canActivate(previous)) {
+                        activation->activate(previous);
+                    } else {
+                        activation->deactivate(m_window);
+                    }
+                }
+
+                m_previousActiveId = 0;
+            }
+        }
+
+        return true;
+    }
+
     void activate()
     {
         if (!m_surface)
@@ -213,7 +274,9 @@ private:
                 continue;
 
             const int width = std::clamp(
-                m_window->bounds().width(),
+                m_reservedWidth > 0
+                    ? m_reservedWidth
+                    : m_window->bounds().width(),
                 0,
                 std::max(0, output.bounds.width() - 1));
 
@@ -292,6 +355,10 @@ private:
     wl_resource* m_resource = nullptr;
     ShellWindowMetadata m_metadata;
     std::optional<base::Rect> m_sentWorkArea;
+    int m_reservedWidth = 0;
+    bool m_dockExpanded = false;
+    uint64_t m_previousActiveId = 0;
+
     wm::Window* m_window = nullptr;
     base::Subscription m_windowAdded;
     base::Subscription m_windowRemoved;
@@ -349,12 +416,29 @@ void shellSurfaceSetOutput(wl_client*, wl_resource* resource, const char* name)
     }
 }
 
+void shellSurfaceSetDockLayout(
+    wl_client*, wl_resource* resource,
+    uint32_t reservedWidth, uint32_t surfaceWidth,
+    uint32_t expanded)
+{
+    if (!getUserDataAs<CutefishShellSurface>(resource)
+             ->setDockLayout(reservedWidth,
+                             surfaceWidth,
+                             expanded)) {
+        wl_resource_post_error(
+            resource,
+            CUTEFISH_SHELL_SURFACE_V1_ERROR_INVALID_DOCK_LAYOUT,
+            "Invalid trusted dock layout");
+    }
+}
+
 const struct cutefish_shell_surface_v1_interface kShellSurfaceImplementation = {
     shellSurfaceDestroy,
     shellSurfaceSetRole,
     shellSurfaceSetFocusPolicy,
     shellSurfaceActivate,
     shellSurfaceSetOutput,
+    shellSurfaceSetDockLayout,
 };
 
 void shellDestroy(wl_client*, wl_resource* resource)

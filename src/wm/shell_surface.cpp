@@ -796,9 +796,14 @@ void ShellSurface::configure()
 
     if (m_window) {
         // Zero lets the client pick its own size, as at the initial configure.
-        state.size = m_clientChoosesNormalSize && m_window->state()->isNormal()
-                ? base::Size(0, 0)
-                : m_window->contentBounds().size();
+        const bool clientSized =
+            m_clientChoosesNormalSize
+            || m_window->role() == WindowRole::Dock;
+
+        state.size = clientSized
+                && m_window->state()->isNormal()
+                 ? base::Size(0, 0)
+                 : m_window->contentBounds().size();
         m_configuredContentBounds = m_window->contentBounds();
         state.stateType = m_window->presentedStateType();
         state.restoreStateType = m_window->state()->restoreStateType();
@@ -1135,7 +1140,9 @@ void ShellSurface::updateWindowBoundsFromClient()
     } else {
         const base::Size oldSize = bounds.size();
         bounds.setSize(m_window->frameInsets().outset(size));
-        if (m_surface->resizeAnchor() == compositor::ResizeAnchor::Center) {
+        if (m_window->role() != WindowRole::Dock
+            && m_surface->resizeAnchor()
+                == compositor::ResizeAnchor::Center) {
             // Halves of the difference: an integer centre would drift a pixel on every odd-sized step.
             bounds.translate((oldSize.width() - bounds.width()) / 2,
                              (oldSize.height() - bounds.height()) / 2);

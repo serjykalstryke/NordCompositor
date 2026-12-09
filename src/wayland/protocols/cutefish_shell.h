@@ -17,7 +17,7 @@ namespace nord::wayland {
 
 class PrivilegedClients;
 
-constexpr uint32_t kCutefishShellVersion = 2;
+constexpr uint32_t kCutefishShellVersion = 3;
 
 class WaylandCutefishShell
 {

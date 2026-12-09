@@ -20,7 +20,7 @@
     bumping the interface version.
   </description>
 
-  <interface name="cutefish_shell_v1" version="2">
+  <interface name="cutefish_shell_v1" version="3">
     <description summary="private shell interface">
       A factory for cutefish_shell_surface_v1 objects.
     </description>
@@ -52,7 +52,7 @@
     </request>
   </interface>
 
-  <interface name="cutefish_shell_surface_v1" version="2">
+  <interface name="cutefish_shell_surface_v1" version="3">
     <description summary="shell metadata attached to a wl_surface">
       Describes what the compositor should make of a shell surface. All state
       here takes effect immediately rather than on the next wl_surface.commit:
@@ -64,6 +64,8 @@
       <entry name="invalid_role" value="0" summary="unknown role value"/>
       <entry name="invalid_focus_policy" value="3" summary="unknown focus policy"/>
       <entry name="invalid_output" value="4" summary="unknown logical output"/>
+      <entry name="invalid_dock_layout" value="5" since="3"
+             summary="invalid dock geometry"/>
     </enum>
 
     <enum name="role">
@@ -136,5 +138,16 @@
       <arg name="width" type="int"/>
       <arg name="height" type="int"/>
     </event>
+
+    <request name="set_dock_layout" since="3">
+      <description summary="configure an expandable trusted dock">
+        The reserved width is independent of the rendered width.
+        An expanded dock may temporarily acquire keyboard focus.
+        Dimensions are in logical pixels.
+      </description>
+      <arg name="reserved_width" type="uint"/>
+      <arg name="surface_width" type="uint"/>
+      <arg name="expanded" type="uint"/>
+    </request>
   </interface>
 </protocol>
