@@ -172,7 +172,17 @@ render::Color Theme::captionColor(bool active) const
 
 WindowVisualStyle Theme::visualStyle() const
 {
-    return WindowVisualStyle(m_darkMode, m_accentColor);
+    WindowVisualStyle style(m_darkMode, m_accentColor);
+
+    if (m_nordPalette) {
+        const auto accent = ui::Theme::current().highlight;
+
+        style.snapPreviewFill.r = accent.r / 255.0f;
+        style.snapPreviewFill.g = accent.g / 255.0f;
+        style.snapPreviewFill.b = accent.b / 255.0f;
+    }
+
+    return style;
 }
 
 render::Texture* Theme::texture(render::Renderer& renderer, const std::string& key,

@@ -179,7 +179,7 @@ WallpaperCache::~WallpaperCache() = default;
 
 std::string WallpaperCache::defaultDirectory()
 {
-    return base::paths::cacheHome() + "/cutefish/wallpapers";
+    return base::paths::cacheHome() + "/nordos/wallpapers";
 }
 
 std::string WallpaperCache::cacheKey(const std::string &path, const base::Size &deviceSize)

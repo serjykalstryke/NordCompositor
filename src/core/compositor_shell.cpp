@@ -3,6 +3,9 @@
 // found in the LICENSE file.
 
 #include "core/compositor_shell.h"
+#include "ui/nord_appearance.h"
+#include "base/settings.h"
+#include <filesystem>
 
 #include <malloc.h>
 #include <unistd.h>
@@ -459,8 +462,147 @@ void CompositorShell::initAccelerators()
             m_keyboardSettings.shortcutConventionChanged.connect(applyConvention));
 }
 
+void CompositorShell::updateWallpapers()
+{
+    if (!m_wallpaperCache)
+        return;
+
+    const auto &theme = ui::Theme::current();
+    const base::Settings settings(ui::nordAppearancePath());
+
+    const auto fallback = theme.background;
+
+    const render::Color color {
+        fallback.r / 255.0f,
+        fallback.g / 255.0f,
+        fallback.b / 255.0f,
+        1.0f
+    };
+
+    std::string path = settings.stringValue("Wallpaper");
+
+    // Wallpapers are installed system resources in this
+    // minimal session. User-selected imports will be brokered
+    // through NordOS appearance infrastructure later.
+
+    if (!path.empty()) {
+        std::error_code error;
+        const auto root = std::filesystem::canonical(
+            "/ApplicationSpace/NordOS/System/Resources/Wallpapers",
+            error);
+
+        if (error) {
+            path.clear();
+        } else {
+            const auto file = std::filesystem::canonical(path, error);
+
+            if (error ||
+                !file.string().starts_with(root.string() + "/") ||
+                !std::filesystem::is_regular_file(file, error)) {
+                path.clear();
+            } else {
+                path = file.string();
+            }
+        }
+    }
+
+    const auto &outputs = m_compositor.outputViews();
+
+    // Invalidate overview references before removing nodes.
+
+    if (auto *overview = m_windowManager.overview())
+        overview->setWallpaperNodes({});
+
+    for (auto it = m_wallpapers.begin();
+         it != m_wallpapers.end();) {
+
+        const bool present = std::any_of(
+            outputs.begin(), outputs.end(),
+            [&](const auto &output) {
+                return output.id == it->first;
+            });
+
+        if (present) {
+            ++it;
+            continue;
+        }
+
+        it->second.request.reset();
+        m_surfaceContainer->removeChild(it->second.node);
+        it = m_wallpapers.erase(it);
+    }
+
+    std::vector<const scene::Node *> nodes;
+    std::vector<std::pair<std::string, base::Size>> pictures;
+
+    for (const auto &output : outputs) {
+        if (output.bounds.isEmpty())
+            continue;
+
+        auto &entry = m_wallpapers[output.id];
+
+        if (!entry.node) {
+            entry.node = static_cast<scene::WallpaperNode *>(
+                m_surfaceContainer->addChild(
+                    std::make_unique<scene::WallpaperNode>()));
+
+            m_surfaceContainer->lower(entry.node);
+        }
+
+        entry.node->setGeometry(output.bounds);
+        entry.node->setColor(color);
+
+        const auto size = output.bounds.size();
+
+        if (entry.path != path || entry.size != size) {
+            entry.request.reset();
+            entry.path = path;
+            entry.size = size;
+
+            if (path.empty()) {
+                entry.node->setPicture({});
+            } else {
+                auto *node = entry.node;
+
+                entry.request = m_wallpaperCache->load(
+                    path, size,
+                    [node](const ui::Bitmap &image) {
+                        node->setPicture(image);
+                    });
+            }
+        }
+
+        nodes.push_back(entry.node);
+
+        if (!path.empty())
+            pictures.emplace_back(path, size);
+    }
+
+    m_wallpaperCache->setShown(pictures);
+
+    if (auto *overview = m_windowManager.overview())
+        overview->setWallpaperNodes(nodes);
+}
+
+void CompositorShell::clearWallpapers()
+{
+    m_wallpaperOutputsChanged.reset();
+
+    if (auto *overview = m_windowManager.overview())
+        overview->setWallpaperNodes({});
+
+    for (auto &[id, entry] : m_wallpapers) {
+        entry.request.reset();
+        m_surfaceContainer->removeChild(entry.node);
+    }
+
+    m_wallpapers.clear();
+    m_wallpaperCache.reset();
+}
+
 void CompositorShell::onThemeChanged()
 {
+    updateWallpapers();
     m_windowManager.setVisualStyle(m_decorationTheme.visualStyle());
     // Shadows and silhouettes are shaped at paint time, so the whole scene repaints.
     m_scene.root()->notifyChanged();
@@ -596,6 +738,16 @@ bool CompositorShell::init()
 
     if (!initDisplay())
         return false;
+
+    m_wallpaperCache = std::make_unique<shell::WallpaperCache>();
+
+    m_wallpaperOutputsChanged =
+        m_compositor.outputViewsChanged.connect([this] {
+            updateWallpapers();
+        });
+
+    updateWallpapers();
+
     return true;
 }
 
@@ -1108,6 +1260,7 @@ bool CompositorShell::notifyReady()
 CompositorShell::~CompositorShell()
 {
     m_decorationTheme.removeObserver(this);
+    clearWallpapers();
     m_seat.removeObserver(this);
     // Input stops before the clients do: a pointer or keyboard must not be
     // dispatched to while its client is being torn down.

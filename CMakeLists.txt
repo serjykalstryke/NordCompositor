@@ -910,6 +910,7 @@ target_link_libraries(cutefish-wayland-globals
 set_target_properties(cutefish-wayland-globals PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_executable(cutefish-compositor
+    src/shell/wallpaper/wallpaper_cache.cpp
     src/main.cpp
     src/core/compositor_options.cpp
     src/core/compositor_options.h

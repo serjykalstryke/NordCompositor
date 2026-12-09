@@ -29,7 +29,9 @@ ThemePreferences::ThemePreferences(Theme &theme)
 
 void ThemePreferences::reload()
 {
-    m_theme.setNordAppearance(ui::loadNordAppearance());
+    const auto theme = ui::loadNordAppearance();
+    ui::Theme::setCurrent(theme);
+    m_theme.setNordAppearance(theme);
 }
 
 void ThemePreferences::reloadCaptionPointSize()

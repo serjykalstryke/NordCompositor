@@ -6,6 +6,7 @@
 #define CUTEFISH_CORE_COMPOSITOR_SHELL_H_
 
 #include <memory>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -29,6 +30,8 @@
 #include "input/keyboard_settings.h"
 #include "input/seat.h"
 #include "scene/scene.h"
+#include "scene/wallpaper_node.h"
+#include "shell/wallpaper/wallpaper_cache.h"
 #include "scene/screen_transition_node.h"
 #include "session/applications_service.h"
 #include "session/window_debug_service.h"
@@ -136,6 +139,16 @@ public:
 
 private:
     void onThemeChanged() override;
+
+    void updateWallpapers();
+    void clearWallpapers();
+
+    struct WallpaperEntry {
+        scene::WallpaperNode *node = nullptr;
+        std::string path;
+        base::Size size;
+        std::shared_ptr<void> request;
+    };
 
     bool initWayland();
     bool initHeadless();
@@ -321,6 +334,10 @@ private:
     // Last, so they go before any receiver they call.
     base::Subscription m_computerControlDrawn;
     std::vector<base::Subscription> m_compositorSubscriptions;
+
+    std::unique_ptr<shell::WallpaperCache> m_wallpaperCache;
+    std::map<std::string, WallpaperEntry> m_wallpapers;
+    base::Subscription m_wallpaperOutputsChanged;
 };
 
 } // namespace core
