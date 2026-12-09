@@ -20,7 +20,7 @@
     bumping the interface version.
   </description>
 
-  <interface name="cutefish_shell_v1" version="1">
+  <interface name="cutefish_shell_v1" version="2">
     <description summary="private shell interface">
       A factory for cutefish_shell_surface_v1 objects.
     </description>
@@ -52,7 +52,7 @@
     </request>
   </interface>
 
-  <interface name="cutefish_shell_surface_v1" version="1">
+  <interface name="cutefish_shell_surface_v1" version="2">
     <description summary="shell metadata attached to a wl_surface">
       Describes what the compositor should make of a shell surface. All state
       here takes effect immediately rather than on the next wl_surface.commit:
@@ -72,6 +72,8 @@
         compositor's wallpaper, and covering the output.
       </description>
       <entry name="desktop" value="0" summary="the desktop, below everything"/>
+      <entry name="dock" value="1" since="2"
+             summary="trusted dock anchored to the left output edge"/>
     </enum>
 
     <enum name="focus_policy">

@@ -19,6 +19,7 @@
 #include "wayland/server_util.h"
 #include "wm/activation.h"
 #include "wm/window.h"
+#include "wm/window_observer.h"
 #include "wm/window_manager.h"
 
 namespace nord::wayland {
@@ -34,13 +35,17 @@ std::optional<WindowRole> roleFromWayland(uint32_t role)
     switch (role) {
     case CUTEFISH_SHELL_SURFACE_V1_ROLE_DESKTOP:
         return WindowRole::Desktop;
+    case CUTEFISH_SHELL_SURFACE_V1_ROLE_DOCK:
+        return WindowRole::Dock;
     default:
         return std::nullopt;
     }
 }
 
 // Owns no window and no surface: the window manager outlives a client restart.
-class CutefishShellSurface : public compositor::SurfaceObserver
+class CutefishShellSurface
+    : public compositor::SurfaceObserver
+    , public wm::WindowObserver
 {
 public:
     CutefishShellSurface(wm::WindowManager* manager, compositor::Surface* surface,
@@ -52,9 +57,28 @@ public:
         m_surface->addSurfaceObserver(this);
         m_outputsChanged = m_manager->outputsChanged.connect([this] {
             placeOnOutput();
+            updateDockReservation();
             sendWorkArea();
         });
         m_zonesChanged = m_manager->exclusiveZonesChanged.connect([this] { sendWorkArea(); });
+
+        m_windowAdded = m_manager->windowAdded.connect(
+            [this](wm::Window* window) {
+                if (window->rootSurface() != m_surface)
+                    return;
+
+                observeWindow(window);
+                updateDockReservation();
+            });
+
+        m_windowRemoved = m_manager->windowRemoved.connect(
+            [this](wm::Window* window) {
+                if (window != m_window)
+                    return;
+
+                observeWindow(nullptr);
+                m_manager->clearExclusiveZone(this);
+            });
     }
 
     ~CutefishShellSurface() override
@@ -63,6 +87,12 @@ public:
         m_outputsChanged.reset();
         m_zonesChanged.reset();
         m_resource = nullptr;
+        m_windowAdded.reset();
+        m_windowRemoved.reset();
+
+        observeWindow(nullptr);
+        m_manager->clearExclusiveZone(this);
+
         if (m_surface) {
             m_surface->removeSurfaceObserver(this);
             // Only the stored metadata is dropped: a client may recreate this object with its
@@ -76,6 +106,10 @@ public:
     void setRole(WindowRole role)
     {
         m_metadata.role = role;
+
+        if (role == WindowRole::Dock)
+            m_metadata.focusPolicy = FocusPolicy::NoFocus;
+
         placeOnOutput();
         apply();
         sendWorkArea();
@@ -83,7 +117,11 @@ public:
 
     void setFocusPolicy(FocusPolicy policy)
     {
-        m_metadata.focusPolicy = policy;
+        m_metadata.focusPolicy =
+            m_metadata.role == WindowRole::Dock
+                ? FocusPolicy::NoFocus
+                : policy;
+
         apply();
     }
 
@@ -119,15 +157,85 @@ public:
     {
         if (surface != m_surface)
             return;
+        observeWindow(nullptr);
+        m_manager->clearExclusiveZone(this);
         m_manager->clearShellMetadata(m_surface);
         m_surface = nullptr;
     }
 
+    void onWindowBoundsChanged(
+        wm::Window* window,
+        const base::Rect& oldBounds) override
+    {
+        if (window == m_window
+            && window->bounds().width() != oldBounds.width())
+            updateDockReservation();
+    }
+
+    void onWindowDestroying(wm::Window* window) override
+    {
+        if (window == m_window) {
+            m_window = nullptr;
+            m_manager->clearExclusiveZone(this);
+        }
+    }
+
 private:
+    void observeWindow(wm::Window* window)
+    {
+        if (m_window == window)
+            return;
+
+        if (m_window)
+            m_window->removeObserver(this);
+
+        m_window = window;
+
+        if (m_window)
+            m_window->addObserver(this);
+    }
+
+    void updateDockReservation()
+    {
+        if (!m_surface || !m_window
+            || m_metadata.role != WindowRole::Dock) {
+            m_manager->clearExclusiveZone(this);
+            return;
+        }
+
+        for (const auto& output : m_manager->outputAreas()) {
+            const bool selected =
+                m_metadata.outputName.empty()
+                    ? output.primary
+                    : output.name == m_metadata.outputName;
+
+            if (!selected)
+                continue;
+
+            const int width = std::clamp(
+                m_window->bounds().width(),
+                0,
+                std::max(0, output.bounds.width() - 1));
+
+            m_manager->setExclusiveZone(
+                this,
+                wm::ScreenEdge::Left,
+                width,
+                output.name,
+                false);
+
+            return;
+        }
+
+        m_manager->clearExclusiveZone(this);
+    }
+
     void apply()
     {
         if (m_surface)
             m_manager->setShellMetadata(m_surface, m_metadata);
+
+        updateDockReservation();
     }
 
     // The bounds of the desktop's output: the one named, else the primary.
@@ -149,7 +257,8 @@ private:
 
     void placeOnOutput()
     {
-        if (m_metadata.role != WindowRole::Desktop)
+        if (m_metadata.role != WindowRole::Desktop
+            && m_metadata.role != WindowRole::Dock)
             return;
         const base::Rect output = outputBounds();
         if (output.isEmpty() || (m_metadata.hasPosition && m_metadata.position == output.topLeft()))
@@ -183,6 +292,9 @@ private:
     wl_resource* m_resource = nullptr;
     ShellWindowMetadata m_metadata;
     std::optional<base::Rect> m_sentWorkArea;
+    wm::Window* m_window = nullptr;
+    base::Subscription m_windowAdded;
+    base::Subscription m_windowRemoved;
     base::Subscription m_outputsChanged;
     base::Subscription m_zonesChanged;
 };
@@ -195,7 +307,9 @@ void shellSurfaceDestroy(wl_client*, wl_resource* resource)
 void shellSurfaceSetRole(wl_client*, wl_resource* resource, uint32_t role)
 {
     const std::optional<WindowRole> parsed = roleFromWayland(role);
-    if (!parsed) {
+    if (!parsed
+        || (*parsed == WindowRole::Dock
+            && wl_resource_get_version(resource) < 2)) {
         wl_resource_post_error(resource, CUTEFISH_SHELL_SURFACE_V1_ERROR_INVALID_ROLE,
                                "unknown role %u", role);
         return;

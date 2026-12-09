@@ -307,8 +307,35 @@ WindowStateType Window::stateType() const
     return m_state->stateType();
 }
 
-void Window::setBounds(const base::Rect &bounds)
+void Window::setBounds(const base::Rect &requestedBounds)
 {
+    base::Rect bounds = requestedBounds;
+
+    // A reserved left edge is a hard application boundary.
+    // Shell surfaces and true fullscreen windows are exempt.
+    if (m_manager && m_role == WindowRole::Normal
+        && !isPopup() && !m_state->isFullscreen()) {
+
+        const base::Rect area =
+            m_manager->workAreaFor(this, bounds);
+
+        base::Rect output = m_manager->outputBounds();
+
+        if (auto* displays = m_manager->displayManager()) {
+            if (const auto* logical =
+                    displays->displayForRect(bounds))
+                output = logical->bounds;
+        }
+
+        if (!area.isEmpty()
+            && !output.isEmpty()
+            && area.left() > output.left()
+            && bounds.left() < area.left()) {
+
+            bounds.moveLeft(area.left());
+        }
+    }
+
     if (bounds == m_bounds)
         return;
 

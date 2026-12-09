@@ -34,6 +34,9 @@ std::optional<CompositorOptions> CompositorOptions::parse(int argc, char **argv)
                       "path"});
     parser.addOption({"login", "Start the internal login screen for greetd session handoff."});
     parser.addOption({"appliance", "Disable desktop navigation and multitasking."});
+    parser.addOption({"shell-client-fd",
+                      "Inherited trusted shell connection descriptor.",
+                      "fd"});
     parser.addOption({"ready-fd", "Session startup notification file descriptor.", "fd"});
     parser.addOption({"clipboard-client",
                       "Executable permitted to manage clipboard contents; may be repeated.", "path"});
@@ -94,6 +97,22 @@ std::optional<CompositorOptions> CompositorOptions::parse(int argc, char **argv)
             return std::nullopt;
         }
         options.readyFd = *fd;
+    }
+
+    if (parser.isSet("shell-client-fd")) {
+        const auto fd =
+            base::strings::toNumber<int>(
+                parser.value("shell-client-fd"));
+
+        if (!fd || *fd < 3 || *fd == options.readyFd
+            || parser.isSet("shell-control-socket")
+            || fcntl(*fd, F_SETFD, FD_CLOEXEC) < 0) {
+            CF_CRITICAL(base::LogCategory::defaultCategory())
+                << "Invalid trusted shell descriptor";
+            return std::nullopt;
+        }
+
+        options.shellClientFd = *fd;
     }
 
     options.noDrm = parser.isSet("no-drm");

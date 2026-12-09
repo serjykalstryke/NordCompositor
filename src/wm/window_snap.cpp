@@ -24,8 +24,8 @@ base::Rect nonSnapArea(const base::Rect &workArea, const base::Rect &outputBound
     int right = 0;
     if (outputBounds.isEmpty() || area.top() == outputBounds.top())
         top = kTopTolerance;
-    if (outputBounds.isEmpty() || area.left() == outputBounds.left())
-        left = kSideTolerance;
+    // The reserved dock boundary is also a snapping edge.
+    left = kSideTolerance;
     if (outputBounds.isEmpty() || area.right() == outputBounds.right())
         right = kSideTolerance;
     return area.adjusted(left, top, -right, 0);

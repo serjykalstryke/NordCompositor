@@ -28,6 +28,7 @@ struct CompositorOptions {
     bool appliance = false;
     // -1 when the session passed none.
     int readyFd = -1;
+    int shellClientFd = -1;
     std::vector<std::string> clipboardClients;
     std::vector<std::string> captureClients;
     std::vector<std::string> computerControlClients;

@@ -701,6 +701,12 @@ bool CompositorShell::init()
     if (!initWayland())
         return false;
 
+    if (m_options.shellClientFd >= 0) {
+        if (!m_globals->privileged()->adoptShellConnection(
+                m_options.shellClientFd))
+            return false;
+    }
+
     initXwayland();
 
     if (!m_options.shellControlSocket.empty()) {
