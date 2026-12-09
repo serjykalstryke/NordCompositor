@@ -25,9 +25,9 @@ target_compile_definitions(core_test PRIVATE
     CUTEFISH_BINDIR="${CMAKE_INSTALL_FULL_BINDIR}")
 
 nord_add_test(image_capture_test nord-compositor-core nord-session PkgConfig::WaylandClient)
-nord_add_test(serial_tracker_test nord-wayland)
-nord_add_test(client_tracker_test nord-wayland)
-nord_add_test(wayland_server_test nord-wayland PkgConfig::WaylandClient)
+nord_add_test(serial_tracker_test nord-wayland-core)
+nord_add_test(client_tracker_test nord-wayland-core)
+nord_add_test(wayland_server_test nord-wayland-core PkgConfig::WaylandClient)
 nord_add_test(scene_test nord-scene)
 nord_add_test(shm_pool_test nord-compositor-core)
 nord_add_test(buffer_test nord-compositor-core)

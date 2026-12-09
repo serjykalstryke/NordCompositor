@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(cutefish-compositor
+project(nord-wayland
     VERSION 1.0
-    DESCRIPTION "Cutefish Wayland compositor and window manager"
+    DESCRIPTION "Nord-Wayland compositor and window manager"
     LANGUAGES C CXX
 )
 
@@ -258,7 +258,7 @@ target_include_directories(nord-display-ipc PUBLIC src)
 target_link_libraries(nord-display-ipc PUBLIC nord-display)
 set_target_properties(nord-display-ipc PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(nord-wayland STATIC
+add_library(nord-wayland-core STATIC
     src/wayland/client_tracker.cpp
     src/wayland/execution_clients.cpp
     src/wayland/execution_clients.h
@@ -277,9 +277,9 @@ add_library(nord-wayland STATIC
     src/wayland/security_delegate.h
 )
 
-target_include_directories(nord-wayland PUBLIC src)
-target_link_libraries(nord-wayland PUBLIC nord-core PkgConfig::WaylandServer)
-set_target_properties(nord-wayland PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(nord-wayland-core PUBLIC src)
+target_link_libraries(nord-wayland-core PUBLIC nord-core PkgConfig::WaylandServer)
+set_target_properties(nord-wayland-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(nord-sync STATIC
     src/render/sync_fence.cpp
@@ -373,7 +373,7 @@ add_library(nord-compositor-core STATIC
     src/wayland/protocols/wl_shm.h
 )
 target_include_directories(nord-compositor-core PUBLIC src)
-target_link_libraries(nord-compositor-core PUBLIC nord-wayland nord-scene nord-protocols
+target_link_libraries(nord-compositor-core PUBLIC nord-wayland-core nord-scene nord-protocols
     Nord::Toolkit)
 set_target_properties(nord-compositor-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
@@ -608,7 +608,7 @@ add_library(nord-wayland-input STATIC
     src/wayland/protocols/wl_data_device_manager.h
 )
 target_include_directories(nord-wayland-input PUBLIC src)
-target_link_libraries(nord-wayland-input PUBLIC nord-input nord-wayland)
+target_link_libraries(nord-wayland-input PUBLIC nord-input nord-wayland-core)
 set_target_properties(nord-wayland-input PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(nord-session STATIC
@@ -717,7 +717,7 @@ add_library(nord-wayland-shell STATIC
 )
 target_include_directories(nord-wayland-shell PUBLIC src)
 target_link_libraries(nord-wayland-shell
-    PUBLIC nord-wm nord-wayland nord-protocols nord-wayland-input
+    PUBLIC nord-wm nord-wayland-core nord-protocols nord-wayland-input
            nord-wayland-dmabuf)
 set_target_properties(nord-wayland-shell PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
@@ -733,7 +733,7 @@ add_library(nord-wayland-private-shell STATIC
 )
 target_include_directories(nord-wayland-private-shell PUBLIC src)
 target_link_libraries(nord-wayland-private-shell
-    PUBLIC nord-wm nord-wayland nord-protocols)
+    PUBLIC nord-wm nord-wayland-core nord-protocols)
 set_target_properties(nord-wayland-private-shell PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(nord-wayland-dmabuf STATIC
@@ -750,7 +750,7 @@ target_include_directories(nord-wayland-dmabuf SYSTEM PUBLIC
     ${Libdrm_INCLUDE_DIRS}
 )
 target_link_libraries(nord-wayland-dmabuf
-    PUBLIC nord-compositor-core nord-wayland nord-protocols nord-sync
+    PUBLIC nord-compositor-core nord-wayland-core nord-protocols nord-sync
     PRIVATE PkgConfig::Libdrm)
 set_property(TARGET nord-wayland-dmabuf PROPERTY POSITION_INDEPENDENT_CODE ON)
 
@@ -903,13 +903,13 @@ add_library(nord-wayland-globals STATIC
 )
 target_include_directories(nord-wayland-globals PUBLIC src)
 target_link_libraries(nord-wayland-globals
-    PUBLIC nord-wayland nord-compositor-core nord-wayland-input
+    PUBLIC nord-wayland-core nord-compositor-core nord-wayland-input
            nord-wayland-shell nord-wayland-private-shell nord-wm
            nord-input nord-input-method-settings nord-computer-control
 )
 set_target_properties(nord-wayland-globals PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_executable(cutefish-compositor
+add_executable(nord-wayland
     src/scene/wallpaper_cache.cpp
     src/main.cpp
     src/core/compositor_options.cpp
@@ -919,13 +919,13 @@ add_executable(cutefish-compositor
     src/core/compositor_shell.cpp
     src/core/compositor_shell.h
 )
-target_link_libraries(cutefish-compositor PRIVATE nord-display-runtime
+target_link_libraries(nord-wayland PRIVATE nord-display-runtime
     nord-switcher nord-wayland-globals nord-headless)
-target_compile_definitions(cutefish-compositor PRIVATE
+target_compile_definitions(nord-wayland PRIVATE
     CUTEFISH_PORTAL_BACKEND="${CMAKE_INSTALL_FULL_LIBEXECDIR}/xdg-desktop-portal-cutefish"
     CUTEFISH_SCREEN_RECORDER="${CMAKE_INSTALL_FULL_LIBEXECDIR}/cutefish-screenrecorder")
-target_link_libraries(cutefish-compositor
-    PRIVATE nord-wayland nord-compositor-core nord-backend nord-scene
+target_link_libraries(nord-wayland
+    PRIVATE nord-wayland-core nord-compositor-core nord-backend nord-scene
             nord-input nord-wayland-input nord-wm
             nord-wayland-shell nord-decoration nord-wayland-dmabuf
             nord-wayland-private-shell nord-display-ipc nord-input-method-settings
@@ -959,13 +959,13 @@ if(CUTEFISH_ENABLE_XWAYLAND)
     target_include_directories(nord-xwayland PUBLIC src ${CUTEFISH_PROTOCOL_DIR})
     target_link_libraries(nord-xwayland PUBLIC nord-wayland-private-shell nord-cursor PkgConfig::Xcb
         Threads::Threads Nord::ToolkitBase)
-    target_link_libraries(cutefish-compositor PRIVATE nord-xwayland)
-    target_compile_definitions(cutefish-compositor PRIVATE CUTEFISH_ENABLE_XWAYLAND)
+    target_link_libraries(nord-wayland PRIVATE nord-xwayland)
+    target_compile_definitions(nord-wayland PRIVATE CUTEFISH_ENABLE_XWAYLAND)
     install(FILES ${WAYLAND_PROTOCOLS_DATADIR}/staging/xwayland-shell/xwayland-shell-v1.xml
         DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/cutefish-compositor)
 endif()
 
-install(TARGETS cutefish-compositor cutefish-displayctl cutefish-screenshot RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS nord-wayland cutefish-displayctl cutefish-screenshot RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES
     ${CUTEFISH_PRIVATE_PROTOCOL_DIR}/input-method-unstable-v2.xml
     ${CUTEFISH_PRIVATE_PROTOCOL_DIR}/virtual-keyboard-unstable-v1.xml
@@ -975,7 +975,7 @@ install(FILES ${DISPLAY_CONFIG_XML} DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/
 # Register the translation check explicitly so it uses our test launcher.
 block(SCOPE_FOR VARIABLES)
     set(BUILD_TESTING OFF)
-    nord_add_translations(cutefish-compositor SOURCES src/wm/overview
+    nord_add_translations(nord-wayland SOURCES src/wm/overview
         DESKTOP_FILES data/cutefish-screenshot.desktop)
 endblock()
 
@@ -1003,7 +1003,7 @@ add_library(nord-cursor STATIC src/cursor/theme.cpp src/cursor/cursor.cpp
 target_include_directories(nord-cursor PUBLIC src)
 target_sources(nord-cursor PRIVATE src/cursor/preferences.cpp src/cursor/preferences.h)
 target_link_libraries(nord-cursor PUBLIC nord-input nord-display Nord::Toolkit)
-target_link_libraries(cutefish-compositor PRIVATE nord-cursor)
+target_link_libraries(nord-wayland PRIVATE nord-cursor)
 
 
 if(BUILD_TESTING)
@@ -1054,7 +1054,7 @@ if(BUILD_TESTING)
 endif()
 
 # Resolve native Framework clients independently of the legacy runtime.
-set_target_properties(cutefish-compositor PROPERTIES
+set_target_properties(nord-wayland PROPERTIES
     OUTPUT_NAME nord-wayland
     INSTALL_RPATH ""
     INSTALL_RPATH_USE_LINK_PATH FALSE
